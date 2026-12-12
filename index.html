@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Email Recieptent</title>
-<meta name="description" content="Email Recieptent: news, workplace announcements and community discussions in one place.">
+<title>My Signal</title>
+<meta name="description" content="My Signal: news, workplace announcements and community discussions in one place.">
 <meta name="theme-color" content="#AA91EF">
+<meta name="apple-mobile-web-app-title" content="My Signal">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<canvas id="shd" aria-hidden="true"></canvas>
 <style>
 #app{display:flex;min-height:100vh}
 #nav{position:fixed;inset:auto 0 0 0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -62,14 +66,14 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 </style>
 <div id="app">
 <nav id="nav" aria-label="Main">
-<div class="nb"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#AA91EF" stroke-width="2"/><rect x="10" y="13" width="20" height="14" rx="3" fill="#AA91EF"/><path d="M11.5 15.5l8.5 6 8.5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email Recieptent</div>
+<div class="nb"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mk0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#mk0)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>My Signal</div>
 <a href="#home" data-r="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
 <a href="#explore" data-r="explore"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
 <a href="#forums" data-r="forums"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Forums</a>
 <a href="#updates" data-r="updates"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg>Updates</a>
 <a href="#profile" data-r="profile"><svg class="ic" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
 </nav>
-<main id="main"><div class="empty" role="status"><span class="spin"></span><p style="margin-top:10px">Loading Email Recieptent…</p><noscript><p>Please turn on JavaScript to use Email Recieptent.</p></noscript></div></main>
+<main id="main"><div class="empty" role="status"><span class="spin"></span><p style="margin-top:10px">Loading My Signal…</p><noscript><p>Please turn on JavaScript to use My Signal.</p></noscript></div></main>
 </div>
 
 <style>
@@ -149,8 +153,59 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 ol.steps{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:14px;display:grid;gap:4px}
 </style>
 
+<style>
+/* ---------- My Signal: vibrant theme layer ---------- */
+:root{--p:#AA91EF;--g1:#8257EC;--g2:#6534D9;--glow:rgba(130,87,236,.38);--bg:light-dark(#F5F1FF,#0E0A1C);--glass:light-dark(rgba(255,255,255,.8),rgba(30,22,56,.72));--glass2:light-dark(rgba(255,255,255,.62),rgba(30,22,56,.55));--gb:light-dark(rgba(255,255,255,.9),rgba(170,145,239,.2));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));--hink:light-dark(#1E1145,#F6F1FF);--hd2:light-dark(#6534D9,#CDBBFA);--line:light-dark(#E4DBFA,#2F2650)}
+body{background:radial-gradient(1100px 620px at 105% 28%,light-dark(#EBE1FF,#1F1446),transparent 62%),radial-gradient(900px 560px at -5% 75%,light-dark(#F4EAFF,#180F36),transparent 62%),var(--bg)}
+#shd{position:absolute;top:0;left:0;width:100%;height:300px;z-index:0;pointer-events:none;display:block;background:light-dark(linear-gradient(135deg,#F0E6FE,#C9B1F9 50%,#9D6DF6),linear-gradient(135deg,#2A1A57,#4B2E9C 55%,#7448E6));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#app{position:relative;z-index:1}
+#nav{background:light-dark(rgba(255,255,255,.72),rgba(18,12,38,.74));backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-color:var(--gb)}
+#nav a[aria-current=page]{background:linear-gradient(135deg,rgba(170,145,239,.38),rgba(130,87,236,.22));color:var(--lk);box-shadow:inset 0 0 0 1px rgba(170,145,239,.45),0 6px 18px -8px var(--glow)}
+#nav .nb .logo{width:36px;height:36px;filter:drop-shadow(0 4px 12px var(--glow))}
+.hero{background:transparent;color:var(--hink);padding:26px 0 46px}
+.hero .wrap{position:relative}
+.hero h1{font-weight:800;letter-spacing:-.025em;text-shadow:0 2px 28px light-dark(rgba(255,255,255,.7),rgba(15,8,40,.6))}
+.hero p{opacity:.9}
+.brand{font-size:20px;letter-spacing:-.01em}
+.brand .logo{width:42px;height:42px;filter:drop-shadow(0 6px 16px var(--glow))}
+.orb{display:none}
+@media(min-width:760px){.orb{display:block;position:absolute;right:16px;top:50%;width:190px;height:190px;transform:translateY(-46%)}.orb .big{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 22px 44px rgba(101,52,217,.5)) drop-shadow(0 0 24px rgba(255,255,255,.55));animation:flt 6s ease-in-out infinite}.orb span{position:absolute;inset:0;border-radius:26%;border:2px solid rgba(255,255,255,.75);animation:pls 3.4s ease-out infinite}.orb span+span{animation-delay:1.7s}.hero h1,.hero>.wrap>p{max-width:calc(100% - 230px)}}
+@keyframes pls{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.65);opacity:0}}
+@keyframes flt{50%{transform:translateY(-9px)}}
+.srch{background:var(--glass);color:var(--ink);border:1px solid var(--gb);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 34px -14px var(--glow),inset 0 1px 0 var(--hi)}
+.srch input{color:var(--ink)}
+.srch:focus-within{outline:3px solid rgba(170,145,239,.7)}
+.card,.ct,.ul,.an,.sk,.demo,.tabs button{background:var(--glass);border:1px solid var(--gb);box-shadow:0 16px 38px -22px rgba(91,44,200,.45),inset 0 1px 0 var(--hi)}
+.panel,.pn{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 44px -22px rgba(91,44,200,.45),inset 0 1px 0 var(--hi)}
+.card{transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover,.ct:hover{transform:translateY(-4px);border-color:rgba(170,145,239,.75);box-shadow:0 24px 48px -20px rgba(109,63,224,.55),inset 0 1px 0 var(--hi)}
+.cimg{overflow:hidden}.cimg svg{transition:transform .6s}.card:hover .cimg svg{transform:scale(1.05)}
+.ct i,.dot,.an .pi{background:linear-gradient(135deg,#BEA7F8,#7C4DEB);color:#fff;box-shadow:0 8px 18px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.4)}
+.li:hover{background:light-dark(rgba(170,145,239,.12),rgba(170,145,239,.1))}
+.btn{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 12px 26px -12px rgba(101,52,217,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:hover{filter:brightness(1.08)}
+.btn.gh{background:light-dark(rgba(170,145,239,.2),rgba(170,145,239,.16));color:var(--lk);box-shadow:inset 0 0 0 1px rgba(170,145,239,.35)}
+.btn.ln{background:var(--glass2);color:var(--ink);box-shadow:none}
+.btn.dg{background:linear-gradient(135deg,#E8506A,#B42332);color:#fff}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff;box-shadow:0 10px 22px -12px rgba(101,52,217,.85)}
+.seg{background:light-dark(rgba(170,145,239,.18),rgba(170,145,239,.12))}
+.seg button[aria-pressed=true]{background:var(--glass);box-shadow:0 6px 14px -8px var(--glow)}
+.tag{background:light-dark(rgba(170,145,239,.2),rgba(170,145,239,.18))}
+.tag.tm{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.ph h1{background:linear-gradient(120deg,var(--hink) 30%,var(--hd2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:-.02em}
+.ph{position:relative}
+.av{background:linear-gradient(135deg,#CDB8FB,#7C4DEB);color:#fff}
+.sw input:checked{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.chk input{accent-color:#7C4DEB}
+.toast{background:linear-gradient(135deg,#5531BF,#2A1A5E);box-shadow:0 16px 32px -12px rgba(75,42,168,.65)}
+.adh{background:linear-gradient(120deg,#2E1872,#6534D9);box-shadow:0 10px 30px -12px rgba(76,40,190,.6)}
+#sheet{background:rgba(26,14,60,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+input,select,textarea{background:light-dark(rgba(255,255,255,.85),rgba(20,14,42,.7))}
+input:focus,select:focus,textarea:focus{border-color:#AA91EF;box-shadow:0 0 0 4px rgba(170,145,239,.25);outline:none}
+@media (prefers-reduced-motion:reduce){.orb .big,.orb span{animation:none!important}.orb span{display:none}}
+</style>
 <script type="text/plain" id="sql">
--- Email Recieptent: database setup for Supabase
+-- My Signal: database setup for Supabase
 -- Paste all of this into Supabase > SQL Editor > New query, then tap Run.
 -- It is safe to run again later: it only adds what is missing.
 
@@ -182,7 +237,7 @@ create table if not exists public.articles (
   title text not null check (char_length(title) between 3 and 300),
   summary text not null default '',
   body text not null default '',
-  source text not null default 'Email Recieptent Team',
+  source text not null default 'My Signal Team',
   url text not null default '',
   region text not null default '',
   origin text not null default 'team' check (origin in ('api','team')),
@@ -557,11 +612,11 @@ select cron.schedule('er-process-news', '*/5 * * * *', 'select private.process_n
 
 -- 8. A first entry for the Updates page and a welcome announcement
 insert into public.changelog (title, body)
-select 'Email Recieptent launched', 'News, announcements and community forums in one place.'
+select 'My Signal launched', 'News, announcements and community forums in one place.'
 where not exists (select 1 from public.changelog);
 
 insert into public.articles (cat, type, title, summary, body, origin, pinned, author)
-select 'Online', 'announcement', 'Welcome to Email Recieptent',
+select 'Online', 'announcement', 'Welcome to My Signal',
   'External articles show their original source and date. Reports written by our team carry the Team label.',
   'External articles show their original source and date, with a link to read the full story. Reports written by our team carry the Team label, and pinned announcements stay at the top of Home. Join the forums to ask questions and talk about the news.',
   'team', true, null
@@ -582,7 +637,8 @@ const CINFO={Global:['International news and major world events','globe'],Local:
 const LOCS=['Australia','Saudi Arabia','United Kingdom','United States'];
 const IC={search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',flag:'M5 21V4h12l-2.5 4L17 12H5',mark:'M6 3h12v18l-6-4-6 4z',pinned:'M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z',refresh:'M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',chat:'M4 5h16v11H9l-5 4z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',mail:'M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',screen:'M3 5h18v11H3zM8 20h8M12 16v4',case:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',q:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',tool:'M14 7l3-3 3 3-3 3M17 4l-9 9M4 20l4-1 9-9-3-3-9 9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',copy:'M8 8h12v12H8zM4 16V4h12'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
-const LOGO=$('.nb svg').outerHTML;
+let mkN=0;
+const mark=(c='logo')=>{const i='mk'+(++mkN);return `<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><radialGradient id="${i}l" cx=".5" cy=".56" r=".5"><stop offset="0" stop-color="#6D3FE0" stop-opacity=".5"/><stop offset="1" stop-color="#6D3FE0" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="24" fill="url(#${i})"/><rect width="100" height="100" rx="24" fill="url(#${i}l)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`};
 const CFG=window.ER_CONFIG||null;
 const READY=!!(CFG&&/^https:\/\/[^\s]+$/.test(CFG.url||'')&&CFG.key&&!/PASTE/i.test(CFG.url+CFG.key));
 const SITE=location.origin+location.pathname;
@@ -619,16 +675,14 @@ function ferr(e){const m=String((e&&(e.message||e.error_description||e.msg))||''
 async function q(p){const {data,error}=await p;if(error)throw error;return data}
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();toast(ok?'Copied':'Couldn’t copy automatically. Press and hold the text to copy it.',!ok)}}
 
-// flat category illustrations
-function art(a){const r=hsh(a.id),x=60+r%200,y=40+r%60;
-  const bg={Global:'#AA91EF',Local:'#D9CCFA',Online:'#6A4FC9',Work:'#EFE9FD'}[a.cat];let g='';
-  if(a.cat==='Global')g=`<circle cx="${x+20}" cy="86" r="${46+r%14}" fill="#fff"/><path d="M${x-30} 86h100M${x+20} 36v100" stroke="#AA91EF" stroke-width="4"/><ellipse cx="${x+20}" cy="86" rx="22" ry="${46+r%14}" fill="none" stroke="#AA91EF" stroke-width="4"/><circle cx="${300-x/3}" cy="30" r="8" fill="#D9CCFA"/>`;
-  else if(a.cat==='Local')g=[0,1,2,3,4].map(i=>{const h=40+((r>>i)%5)*16;return `<rect x="${30+i*54}" y="${160-h}" width="38" height="${h}" rx="4" fill="${i%2?'#4B3698':'#fff'}"/><rect x="${42+i*54}" y="${172-h}" width="14" height="10" rx="2" fill="${i%2?'#D9CCFA':'#AA91EF'}"/>`}).join('')+`<circle cx="${y+200}" cy="34" r="14" fill="#fff"/>`;
-  else if(a.cat==='Online'){const p=[[60,50],[140,y+20],[230,44],[280,120],[110,128],[190,140]];g=p.map((q,i)=>`<path d="M${q[0]} ${q[1]}L${p[(i+1)%6][0]} ${p[(i+1)%6][1]}" stroke="#D9CCFA" stroke-width="3"/>`).join('')+p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===r%6?16:9}" fill="${i===r%6?'#fff':'#D9CCFA'}"/>`).join('')}
-  else{const dx=x+150>270?x-90:x+140;g=`<rect x="${x}" y="58" width="120" height="78" rx="12" fill="#AA91EF"/><rect x="${x+38}" y="42" width="44" height="18" rx="6" fill="none" stroke="#AA91EF" stroke-width="6"/><path d="M${x} 90h120" stroke="#fff" stroke-width="4"/><rect x="${dx}" y="34" width="62" height="84" rx="8" fill="#fff"/><path d="M${dx+12} 54h38M${dx+12} 70h38M${dx+12} 86h24" stroke="#D9CCFA" stroke-width="5"/>`}
-  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${a.cat} illustration"><rect width="320" height="160" fill="${bg}"/>${g}</svg>`}
+// glowing category illustrations
+let artN=0;
+const PAL={Global:['#8B5CF6','#D8C8FD','#5B2BC9'],Local:['#A879F2','#F5C9FB','#7A35D8'],Online:['#7C7CF4','#D4D7FE','#4C2CB8'],Work:['#B57AF0','#EADBFF','#6B2FC4']};
+const ICO={Global:'<circle cx="160" cy="80" r="28"/><ellipse cx="160" cy="80" rx="12" ry="28"/><path d="M132 80H188"/>',Local:'<path d="M160 112s-24-21-24-40a24 24 0 0 1 48 0c0 19-24 40-24 40z"/><circle cx="160" cy="72" r="8"/>',Online:'<path d="M148.7 92.7A16 16 0 0 1 171.3 92.7M137.4 81.4A32 32 0 0 1 182.6 81.4M126.1 70.1A48 48 0 0 1 193.9 70.1"/><circle cx="160" cy="104" r="4" fill="#fff"/>',Work:'<rect x="132" y="62" width="56" height="42" rx="9"/><path d="M148 62v-8h24v8M132 82h56"/>'};
+function art(a){const r=hsh(a.id),k='ar'+(++artN),[c1,c2,c3]=PAL[a.cat]||PAL.Global,lx=(.15+(r%60)/100).toFixed(2),ly=(.15+(r%30)/100).toFixed(2);
+  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${a.cat} illustration"><defs><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c3}"/></linearGradient><radialGradient id="${k}l" cx="${lx}" cy="${ly}" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="${k}f" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="160" fill="url(#${k}b)"/><rect width="320" height="160" fill="url(#${k}l)"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".22"><circle cx="160" cy="80" r="44"/><circle cx="160" cy="80" r="64"/><circle cx="160" cy="80" r="86"/></g><g filter="url(#${k}f)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${ICO[a.cat]||ICO.Global}</g></svg>`}
 
-const srcName=a=>a.origin==='team'?'Email Recieptent Team':a.source;
+const srcName=a=>a.origin==='team'?'My Signal Team':a.source;
 const badge=a=>`<span class="tag">${a.cat}</span>${a.type==='announcement'?'<span class="tag tm">Announcement</span>':a.origin==='team'?`<span class="tag tm">${ic('mail')}Team report</span>`:'<span class="tag">External</span>'}${a.pinned?`<span class="tag">${ic('pinned')}Pinned</span>`:''}`;
 function card(a,big){const sv=D.saved.has(a.id);return `<article class="card${big?' big':''}"><button class="cimg" data-a="art" data-id="${a.id}" tabindex="-1" aria-hidden="true">${art(a)}</button><div class="cb"><div class="meta">${badge(a)}</div><h3><button data-a="art" data-id="${a.id}">${esc(a.title)}</button></h3><p class="sum">${esc(a.summary)}</p><div class="cf"><span>${esc(srcName(a))} · <time datetime="${new Date(a.at).toISOString()}">${ago(a.at)}</time>${a.region?' · '+esc(a.region):''}</span><button class="ib${sv?' on':''}" data-a="save" data-id="${a.id}" aria-label="${sv?'Remove from saved':'Save article'}" aria-pressed="${sv}">${ic('mark')}</button></div></div></article>`}
 function tRow(t){return `<button class="li" data-a="th" data-id="${t.id}"><span class="dot">${ic(t.kind==='question'?'q':'chat')}</span><span><b>${esc(t.title)}</b><small>${t.cat} · ${esc(t.authorName)} · ${ago(t.at)}${t.locked?' · Locked':''}${t.hidden?' · Hidden':''}</small><span class="stat"><span>${ic('heart')}${t.like_count}</span><span>${ic('chat')}${t.reply_count}</span></span></span></button>`}
@@ -689,7 +743,7 @@ async function reloadAll(quiet){try{await loadPublic();D.err=''}catch(e){D.err=f
 // ---------- views ----------
 function vSetup(){
   const libMissing=READY&&!window.supabase;
-  return `<section class="hero"><div class="wrap"><div class="brand">${LOGO}Email Recieptent</div><h1>${libMissing?'We couldn’t load a part of the app.':'Almost there. Let’s connect your database.'}</h1><p>${libMissing?'Check your internet connection and reload the page.':'Your website is online. Follow these two steps from the guide, then reload this page.'}</p></div></section>
+  return `<section class="hero"><div class="wrap"><div class="brand">${mark()}My Signal</div><div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div><h1>${libMissing?'We couldn’t load a part of the app.':'Almost there. Let’s connect your database.'}</h1><p>${libMissing?'Check your internet connection and reload the page.':'Your website is online. Follow these two steps from the guide, then reload this page.'}</p></div></section>
   ${libMissing?'':`<div class="wrap"><div class="panel sec"><h2>A. Copy the database code</h2><p class="mut" style="margin:8px 0 14px">Tap the button, then paste it into Supabase: SQL Editor → New query → paste → Run.</p><div class="acts" style="margin:0"><button class="btn" data-a="copysql">${ic('copy')}Copy database code</button><a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a></div></div>
   <form class="panel sec fm" data-f="cfg" novalidate><h2>B. Make your config.js file</h2><p class="mut">In Supabase, open Project Settings → API Keys (or Data API). Copy the Project URL and the publishable key (it may be called the anon key). Paste them here.</p>
   <label class="f">Project URL<input name="url" placeholder="https://abcd1234.supabase.co" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -704,7 +758,7 @@ function vHome(){
   if(u&&D.prefs.cats.length)feed=feed.filter(a=>D.prefs.cats.includes(a.cat));
   const ann=arts.filter(a=>a.pinned||a.type==='announcement').sort((a,b)=>(b.pinned-a.pinned)||(b.at-a.at)).slice(0,3);
   const tr=[...D.ths].sort((a,b)=>score(b)-score(a)).slice(0,4);
-  return `<section class="hero"><div class="wrap"><div class="brand">${LOGO}Email Recieptent</div>
+  return `<section class="hero"><div class="wrap"><div class="brand">${mark()}My Signal</div><div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div>
   <h1>${u?'Hello, '+esc(u.name.split(' ')[0])+'. ':''}News, announcements and discussions in one place.</h1>
   <p>${u&&D.prefs.cats.length?'Your feed shows '+D.prefs.cats.join(', ')+' news.':'Read, search and join the conversation. No account needed to browse.'}</p>
   <form class="srch" data-f="search" role="search">${ic('search')}<label class="sr" for="hq">Search news and forums</label><input id="hq" name="q" placeholder="Search news and discussions" autocomplete="off"><button class="btn">Search</button></form></div></section>
@@ -780,11 +834,11 @@ function pubForm(type){const e=U.edit?D.admin.arts.find(a=>a.id===U.edit):null,t
   <label class="chk"><input type="checkbox" name="pinned" ${e?.pinned||(!e&&t==='announcement')?'checked':''}>Pin to the top of Home</label>
   <p class="err" id="perr" role="alert"></p>
   <div class="acts" style="margin:0"><button class="btn">${e?'Save changes':'Publish'}</button>${e?'<button type="button" class="btn ln" data-a="canceledit">Cancel</button>':''}</div>
-  <p class="mut">Shown as “Email Recieptent Team” with the Team label, so readers can tell it apart from external articles.</p></form>`}
+  <p class="mut">Shown as “My Signal Team” with the Team label, so readers can tell it apart from external articles.</p></form>`}
 const st=a=>a.at>now()?`<span class="tag wr">Scheduled · ${full(a.at)}</span>`:'<span class="tag">Published</span>';
 function artRow(a){const c=U.confirm===a.id;return `<div class="row"><div class="t"><b>${esc(a.title)}</b><div class="meta" style="margin-top:4px">${badge(a)}${st(a)}</div><small class="mut">${esc(srcName(a))} · ${ago(a.at)}</small></div><div class="bs">${a.origin==='team'?`<button class="btn sm ln" data-a="edit" data-id="${a.id}">Edit</button>`:''}<button class="btn sm ln" data-a="pin" data-id="${a.id}">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm ${c?'dg':'ln'}" data-a="del" data-id="${a.id}">${c?'Confirm delete':'Delete'}</button></div></div>`}
 function vAdmin(){
-  const u=me(),bar=`<div class="adh"><div class="wrap"><span style="display:flex;gap:10px;align-items:center">${LOGO}<b>Admin dashboard</b><span class="tag">Private</span></span><a href="#home">Back to app</a></div></div>`;
+  const u=me(),bar=`<div class="adh"><div class="wrap"><span style="display:flex;gap:10px;align-items:center">${mark()}<b>Admin dashboard</b><span class="tag">Private</span></span><a href="#home">Back to app</a></div></div>`;
   if(!isAdmin())return bar+`<div class="wrap"><div class="panel sec" style="text-align:center"><h2>Authorised team members only</h2><p class="mut" style="margin:8px 0 16px">${u?'Your account does not have administrator permission.':'Sign in with an administrator account to continue.'}</p>${u?'':'<button class="btn" data-a="auth">Sign in</button>'}</div></div>`;
   if(!D.admin){if(!U.busy){U.busy=true;setTimeout(adminLoad,0)}return bar+'<div class="wrap empty"><span class="spin"></span><p>Loading dashboard…</p></div>'}
   const A=D.admin;let body='';
@@ -813,7 +867,7 @@ const hd=t=>`<div class="pt"><span class="mut">${t}</span><button class="ib" dat
 const findArt=id=>D.arts.find(x=>x.id===id)||D.savedArts?.find(x=>x.id===id)||D.admin?.arts.find(x=>x.id===id);
 function sArt(id,keep){const a=findArt(id);if(!a)return toast('That article is no longer available.',1);U.sheet=['art',id];const sv=D.saved.has(a.id),url=safeUrl(a.url);
   openSheet(`${hd(a.cat+' news')}<article class="rd"><div class="cimg">${art(a)}</div><div class="meta" style="margin-top:14px">${badge(a)}</div><h2>${esc(a.title)}</h2>
-  <p class="by">${a.origin==='team'?'Published by the Email Recieptent Team':'Source: '+esc(a.source)} · ${full(a.at)}${a.region?' · '+esc(a.region):''}</p>
+  <p class="by">${a.origin==='team'?'Published by the My Signal Team':'Source: '+esc(a.source)} · ${full(a.at)}${a.region?' · '+esc(a.region):''}</p>
   <div class="bd">${paras(a.body||a.summary)}</div>
   <div class="acts"><button class="btn ${sv?'gh':''}" data-a="save" data-id="${a.id}">${ic('mark')}${sv?'Saved':'Save article'}</button>${url?`<a class="btn ln" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Read the full story at ${esc(a.source)}</a>`:''}</div></article>`,keep)}
 const curThread=id=>D.ths.find(x=>x.id===id)||D.admin?.ths.find(x=>x.id===id);
@@ -837,7 +891,7 @@ function sCompose(){U.sheet=['new'];openSheet(`${hd('New post')}<form class="fm"
   <label class="f">Title<input name="title" maxlength="120" autofocus required></label><label class="f">Details<textarea name="body" maxlength="4000" required></textarea></label>
   <p class="mut">Be kind and stay on topic. Posts can be reported and reviewed by moderators.</p><p class="err" id="nerr" role="alert"></p><button class="btn" style="justify-self:start">Post</button></form>`)}
 function sAuth(mode='login',msg=''){U.sheet=['auth'];const r=mode==='register',f=mode==='forgot';
-  openSheet(`${hd('Account')}<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">${LOGO}<h2>${r?'Create your account':f?'Reset your password':'Sign in'}</h2></div>${msg?`<p class="mut" style="margin-bottom:12px">${esc(msg)}</p>`:''}
+  openSheet(`${hd('Account')}<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">${mark()}<h2>${r?'Create your account':f?'Reset your password':'Sign in'}</h2></div>${msg?`<p class="mut" style="margin-bottom:12px">${esc(msg)}</p>`:''}
   <form class="fm" data-f="${mode}" novalidate>${r?'<label class="f">Display name<input name="name" maxlength="40" autocomplete="name" autofocus required></label>':''}
   <label class="f">Email<input name="email" type="email" autocomplete="email" autocapitalize="off" ${r?'':'autofocus'} required></label>
   ${f?'':`<label class="f">Password<input name="pw" type="password" autocomplete="${r?'new-password':'current-password'}" required>${r?'<span class="mut" style="font-weight:400">At least 8 characters, with a letter and a number.</span>':''}</label>`}
@@ -850,7 +904,7 @@ function render(){const r=READY&&window.supabase?route():'setup';document.body.c
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const v={setup:vSetup,home:vHome,explore:vExplore,forums:vForums,updates:vUpdates,profile:vProfile,admin:vAdmin}[r];
   try{$('#main').innerHTML=v()}catch(e){console.error(e);$('#main').innerHTML='<div class="wrap empty"><h2>Something went wrong</h2><p>Please reload the page.</p></div>'}
-  document.title=(r==='home'||r==='setup'?'':r[0].toUpperCase()+r.slice(1)+' · ')+'Email Recieptent'}
+  document.title=(r==='home'||r==='setup'?'':r[0].toUpperCase()+r.slice(1)+' · ')+'My Signal';shdSize()}
 function rerenderSheet(){if(!U.sheet)return;const[k,id]=U.sheet;if(k==='art'&&findArt(id))sArt(id,true);else if(k==='th'){const t=curThread(id);if(t&&t.replies)drawThread(t,true)}}
 function needAuth(msg,fn){const u=me();if(!u){U.after=fn;sAuth('login',msg);return}if(u.banned)return toast('Your account is restricted from posting.',1);fn()}
 async function adminDo(p,ok){try{await q(p);if(ok)toast(ok);U.confirm=null;await loadAdmin();await loadPublic()}catch(e){toast(e.code==='23505'?'An article with this headline already exists.':ferr(e),1)}if(!typing())render()}
@@ -924,7 +978,7 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!
     const {data,error}=await sb.auth.signUp({email:em,password:v.pw,options:{data:{name:nm},emailRedirectTo:SITE}});
     if(error)return err(/registered|exists/i.test(error.message)?'An account with this email already exists. Try signing in.':ferr(error));
     if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return err('An account with this email already exists. Try signing in.');
-    if(data.session){closeSheet();toast('Welcome to Email Recieptent, '+nm.split(' ')[0]);return}
+    if(data.session){closeSheet();toast('Welcome to My Signal, '+nm.split(' ')[0]);return}
     f.querySelector('#aok').textContent='Almost done! We sent a link to '+em+'. Open it on this device to confirm your account.';f.reset();return}
   if(k==='forgot'){const em=(v.email||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err('Please enter a valid email address.');
     const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)return err(ferr(error));f.querySelector('#aok').textContent='If that email has an account, a reset link is on its way.';return}
@@ -938,12 +992,41 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!
   if(k==='pub'){const ti=(v.title||'').trim(),sm=(v.summary||'').trim();if(ti.length<5)return err('Please add a headline of at least 5 characters.');if(sm.length<10)return err('Please add a short summary (at least 10 characters).');
     let at=now();if(v.when==='later'){at=new Date(v.at).getTime();if(!(at>now()))return err('Choose a date and time in the future to schedule.')}
     const data={cat:v.cat,region:v.region||'',title:ti,summary:sm,body:(v.body||'').trim()||sm,pinned:!!v.pinned,published_at:new Date(at).toISOString(),type:f.dataset.type};
-    const p=U.edit?sb.from('articles').update(data).eq('id',U.edit):sb.from('articles').insert({...data,source:'Email Recieptent Team'});
+    const p=U.edit?sb.from('articles').update(data).eq('id',U.edit):sb.from('articles').insert({...data,source:'My Signal Team'});
     const wasEdit=!!U.edit;U.edit=null;await adminDo(p,wasEdit?'Changes saved':at>now()+6e4?'Scheduled for '+full(at):(data.type==='announcement'?'Announcement':'Report')+' published');return}
   if(k==='log'){if(!(v.title||'').trim())return err('Please add a title.');await adminDo(sb.from('changelog').insert({title:v.title.trim(),body:(v.body||'').trim()}),'App change posted to Updates');return}
   if(k==='api'){const key=(v.key||'').trim();if(key.length<10)return err('Please paste your whole GNews API key.');await q(sb.rpc('set_news_key',{new_key:key}));toast('Key saved. Tap “Fetch news now” to get your first articles.');await adminLoad();return}
   }catch(x){err(ferr(x))}finally{delete f.dataset.locked;if(document.body.contains(f))busy(f,false)}
 });
+
+
+// ---------- light shader for the header ----------
+const SH={};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision mediump float;uniform vec2 r;uniform float t;uniform float dk;
+void main(){vec2 uv=gl_FragCoord.xy/r;float a=r.x/r.y;vec2 p=vec2(uv.x*a,uv.y);
+vec3 c1=mix(vec3(.94,.89,1.),vec3(.16,.10,.34),dk);vec3 c2=mix(vec3(.80,.70,.98),vec3(.29,.18,.60),dk);vec3 c3=mix(vec3(.62,.43,.97),vec3(.46,.28,.89),dk);
+float d=clamp((1.-uv.y)*.55+uv.x*.6+.08*sin(uv.x*3.+t*.2),0.,1.);
+vec3 col=mix(c1,c2,smoothstep(0.,.5,d));col=mix(col,c3,smoothstep(.4,1.,d));
+vec2 l1=vec2(a*(.22+.10*sin(t*.31)),.78+.08*cos(t*.27));vec2 l2=vec2(a*(.80+.08*cos(t*.23)),.40+.12*sin(t*.37));vec2 l3=vec2(a*(.50+.18*sin(t*.17+1.)),.12+.06*cos(t*.29));
+col+=mix(vec3(1.,.98,1.),vec3(.72,.58,1.),dk)*.38*exp(-dot(p-l1,p-l1)*6.);
+col+=vec3(.86,.76,1.)*mix(.30,.18,dk)*exp(-dot(p-l2,p-l2)*5.);
+col+=vec3(.62,.40,1.)*.35*exp(-dot(p-l3,p-l3)*4.);
+vec2 o=vec2(a*.84,.5);float q=length(p-o);float w=smoothstep(.75,1.,sin(q*22.-t*1.6)*.5+.5);
+col+=vec3(1.)*.07*w*smoothstep(.95,.05,q);
+gl_FragColor=vec4(min(col,vec3(1.)),1.);}`;
+function shdInit(){const c=$('#shd');if(!c)return;let gl=null;try{gl=c.getContext('webgl',{antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){}
+  if(gl)try{const mk=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+    const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,VS));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');gl.useProgram(p);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    Object.assign(SH,{gl,c,ur:gl.getUniformLocation(p,'r'),ut:gl.getUniformLocation(p,'t'),ud:gl.getUniformLocation(p,'dk'),t0:performance.now()})}catch(e){console.warn('Shader off:',e);SH.gl=null}
+  addEventListener('resize',shdSize);shdSize();
+  if(SH.gl&&!still()){const loop=()=>{requestAnimationFrame(loop);if(document.hidden||scrollY>SH.h)return;shdDraw()};loop()}}
+function shdSize(){const c=$('#shd');if(!c)return;const hero=$('#main .hero'),h=Math.round(Math.max(hero?hero.offsetHeight+70:0,250));c.style.height=h+'px';SH.h=h;if(!SH.gl)return;
+  const s=Math.min(devicePixelRatio||1,2)*.5,w=Math.max(1,Math.round(innerWidth*s)),hh=Math.max(1,Math.round(h*s));if(c.width!==w||c.height!==hh){c.width=w;c.height=hh;SH.gl.viewport(0,0,w,hh)}if(still())shdDraw()}
+function shdDraw(){const g=SH.gl;if(!g)return;g.uniform2f(SH.ur,SH.c.width,SH.c.height);g.uniform1f(SH.ut,(performance.now()-SH.t0)/1000);g.uniform1f(SH.ud,isDark()?1:0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 
 // ---------- start ----------
 addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;scrollTo(0,0);if(route()!=='admin')D.admin=null;render()});
@@ -961,6 +1044,7 @@ async function init(){
   render();
   setInterval(()=>{if(document.visibilityState==='visible'&&!U.loading)reloadAll(true)},3*60e3);
 }
+shdInit();
 init().catch(e=>{console.error(e);$('#main').innerHTML='<div class="wrap empty"><h2>We couldn’t start the app</h2><p>Please reload the page.</p></div>'});
 }
 </script>
