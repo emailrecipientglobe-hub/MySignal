@@ -615,19 +615,22 @@ grant delete on public.changelog to authenticated;
 -- 7. News from GNews. Your key is stored in a private table the website cannot read.
 create or replace function private.fetch_news() returns int
 language plpgsql security definer set search_path = public, private, extensions as $$
-declare api_key text; r record; rid bigint; n int := 0;
+declare api_key text; r record; rid bigint; n int := 0; slot int := extract(hour from now() at time zone 'utc')::int % 4;
 begin
   select v into api_key from private.config where k = 'gnews_key';
   if api_key is null or api_key = '' then return 0; end if;
-  for r in select * from (values
+  for r in
+    select x.cat, x.q, x.region from (values
       ('Global', 'category=world', ''),
       ('Online', 'category=technology', ''),
-      ('Work',   'category=business', ''),
-      ('Local',  'category=nation&country=gb', 'United Kingdom'),
-      ('Local',  'category=nation&country=us', 'United States'),
-      ('Local',  'category=nation&country=sa', 'Saudi Arabia'),
-      ('Local',  'category=nation&country=au', 'Australia')
-    ) as x(cat, q, region)
+      ('Work',   'category=business', '')) as x(cat, q, region)
+    union all
+    select 'Local', l.q, l.region from (values
+      (0, 'category=nation&country=gb', 'United Kingdom'),
+      (1, 'category=nation&country=us', 'United States'),
+      (2, 'category=nation&country=sa', 'Saudi Arabia'),
+      (3, 'category=nation&country=au', 'Australia')) as l(i, q, region)
+    where l.i = slot
   loop
     rid := net.http_get(
       url := 'https://gnews.io/api/v4/top-headlines?lang=en&max=10&' || r.q || '&apikey=' || api_key,
@@ -712,15 +715,16 @@ begin
     'configured', exists (select 1 from private.config where k = 'gnews_key'),
     'last_fetch', (select v from private.config where k = 'last_fetch'),
     'last_added', (select v from private.config where k = 'last_added'),
-    'last_error', (select v from private.config where k = 'last_error'));
+    'last_error', (select v from private.config where k = 'last_error'),
+    'schedule', 'hourly');
 end $$;
 
 revoke all on function private.fetch_news(), private.process_news() from public, anon, authenticated;
 revoke all on function public.set_news_key(text), public.refresh_news(), public.process_news_now(), public.news_status() from public, anon;
 grant execute on function public.set_news_key(text), public.refresh_news(), public.process_news_now(), public.news_status() to authenticated;
 
--- Check for news every 2 hours (7 requests each time, 84 a day, under the free 100)
-select cron.schedule('er-fetch-news', '7 */2 * * *', 'select private.fetch_news()');
+-- Check for news every hour (4 requests each time, 96 a day, under the free 100)
+select cron.schedule('er-fetch-news', '7 * * * *', 'select private.fetch_news()');
 select cron.schedule('er-process-news', '*/5 * * * *', 'select private.process_news()');
 
 -- 8. A first entry for the Updates page and a welcome announcement
@@ -965,6 +969,60 @@ end $$;
 revoke all on function public.send_feedback(text, text, text), public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) from public;
 grant execute on function public.send_feedback(text, text, text) to anon, authenticated;
 grant execute on function public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) to authenticated;
+</script>
+<script type="text/plain" id="sqlnews">
+-- My Signal update: latest news every hour (version 4)
+-- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+-- Each hourly check uses 4 GNews requests (96 a day, under the free plan's 100):
+-- World, Technology and Business every hour, plus one country's local news in turn.
+
+create or replace function private.fetch_news() returns int
+language plpgsql security definer set search_path = public, private, extensions as $$
+declare api_key text; r record; rid bigint; n int := 0; slot int := extract(hour from now() at time zone 'utc')::int % 4;
+begin
+  select v into api_key from private.config where k = 'gnews_key';
+  if api_key is null or api_key = '' then return 0; end if;
+  for r in
+    select x.cat, x.q, x.region from (values
+      ('Global', 'category=world', ''),
+      ('Online', 'category=technology', ''),
+      ('Work',   'category=business', '')) as x(cat, q, region)
+    union all
+    select 'Local', l.q, l.region from (values
+      (0, 'category=nation&country=gb', 'United Kingdom'),
+      (1, 'category=nation&country=us', 'United States'),
+      (2, 'category=nation&country=sa', 'Saudi Arabia'),
+      (3, 'category=nation&country=au', 'Australia')) as l(i, q, region)
+    where l.i = slot
+  loop
+    rid := net.http_get(
+      url := 'https://gnews.io/api/v4/top-headlines?lang=en&max=10&' || r.q || '&apikey=' || api_key,
+      timeout_milliseconds := 15000);
+    insert into private.news_requests (id, cat, region) values (rid, r.cat, r.region) on conflict do nothing;
+    n := n + 1;
+  end loop;
+  insert into private.config (k, v) values ('last_fetch', now()::text) on conflict (k) do update set v = excluded.v;
+  return n;
+end $$;
+
+create or replace function public.news_status() returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  return jsonb_build_object(
+    'configured', exists (select 1 from private.config where k = 'gnews_key'),
+    'last_fetch', (select v from private.config where k = 'last_fetch'),
+    'last_added', (select v from private.config where k = 'last_added'),
+    'last_error', (select v from private.config where k = 'last_error'),
+    'schedule', 'hourly');
+end $$;
+
+revoke all on function private.fetch_news() from public, anon, authenticated;
+revoke all on function public.news_status() from public, anon;
+grant execute on function public.news_status() to authenticated;
+
+-- Check for news every hour, at 7 minutes past
+select cron.schedule('er-fetch-news', '7 * * * *', 'select private.fetch_news()');
 </script>
 <script type="text/plain" id="sqlfb">
 -- My Signal update: Feedback (version 3)
@@ -1748,8 +1806,8 @@ function vAdmin(){
     else{const fl=U.fbF||'new',L=F.filter(x=>fl==='all'||x.status===fl),nn=F.filter(x=>x.status==='new').length;
     body=`<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Feedback</h2><span class="mut">${nn} new</span></div><div class="seg" style="max-width:420px;margin:10px 0 6px">${[['new','New'],['done','Done'],['all','All']].map(([k,l])=>`<button aria-pressed="${fl===k}" data-a="fbf" data-id="${k}">${l}</button>`).join('')}</div>
     ${L.map(x=>`<div class="row"><div class="t"><b style="white-space:normal">${esc(x.body)}</b><small class="mut">${KL[x.kind]||'Other'} · ${x.author_name?esc(x.author_name):'Guest'} · ${ago(Date.parse(x.created_at))}${x.page?' · from '+esc(x.page):''}${x.status==='done'?' · Done':''}</small></div><div class="bs"><button class="btn sm ln" data-a="fbst" data-id="${x.id}">${x.status==='done'?'Reopen':'Mark done'}</button><button class="btn sm ${U.confirm==='fb'+x.id?'dg':'ln'}" data-a="fbdel" data-id="${x.id}">${U.confirm==='fb'+x.id?'Confirm delete':'Delete'}</button></div></div>`).join('')||`<p class="empty">${fl==='new'?'No new feedback.':'Nothing here yet.'}</p>`}</section>`}}
-  else if(U.ad==='api'){const s=A.status||{};body=`<form class="fm panel" data-f="api"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>GNews connection</h2>${s.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>'}</div>
-    <p class="mut">News is fetched automatically every 2 hours. Your key is stored in a private part of the database that the website and visitors can’t read.</p>
+  else if(U.ad==='api'){const s=A.status||{};body=(A.status&&s.schedule!=='hourly'?`<section class="panel sec"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Hourly news</h2><span class="pill off">Update needed</span></div><p class="mut" style="margin:6px 0 12px">Run this database update once so news is checked every hour instead of every 2 hours. Copy it, open Supabase, go to SQL Editor, paste it and tap Run. Then tap Reload here.</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="copynews">${ic('copy')}Copy database update</button><a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a></div></section>`:'')+`<form class="fm panel" data-f="api"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>GNews connection</h2>${s.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>'}</div>
+    <p class="mut">News is fetched automatically every hour. Your key is stored in a private part of the database that the website and visitors can’t read.</p>
     <label class="f">GNews API key<input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${s.configured?'A key is saved. Paste a new one to replace it.':'Paste your key from gnews.io'}"></label>
     <p class="err" id="aerr" role="alert"></p>
     <div class="acts" style="margin:0"><button class="btn">Save key</button><button type="button" class="btn gh" data-a="fetchnow" ${s.configured?'':'disabled'}>Fetch news now</button>${s.configured?'<button type="button" class="btn ln" data-a="rmkey">Remove key</button>':''}</div>
@@ -1841,6 +1899,7 @@ const ACT={
   ytretry:id=>{delete D.ytRes[id.toLowerCase()];ytFetch(id)},
   copyyt:()=>copyText($('#sqlyt').textContent.trim()),
   copyfb:()=>copyText($('#sqlfb').textContent.trim()),
+  copynews:()=>copyText($('#sqlnews').textContent.trim()),
   fbk:id=>{const ta=$('#fbp textarea');U.fbDraft=ta?ta.value:(U.fbDraft||'');U.fbk=id;render();const t=$('#fbp textarea');if(t){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}},
   fbagain:()=>{U.fbSent=false;render();const t=$('#fbp textarea');t&&t.focus()},
   gofb:()=>{U.goFb=true;if(route()==='profile'){render();goFb()}else location.hash='profile'},
