@@ -682,7 +682,7 @@ begin
   if coalesce(trim(new_key), '') = '' then delete from private.config where k = 'youtube_key';
   else insert into private.config (k, v) values ('youtube_key', trim(new_key)) on conflict (k) do update set v = excluded.v;
   end if;
-  delete from private.yt_cache;
+  delete from private.yt_cache where true;
 end $$;
 
 -- Is YouTube connected? Administrators also see today's usage.
@@ -834,7 +834,7 @@ begin
   if coalesce(trim(new_key), '') = '' then delete from private.config where k = 'youtube_key';
   else insert into private.config (k, v) values ('youtube_key', trim(new_key)) on conflict (k) do update set v = excluded.v;
   end if;
-  delete from private.yt_cache;
+  delete from private.yt_cache where true;
 end $$;
 
 -- Is YouTube connected? Administrators also see today's usage.
