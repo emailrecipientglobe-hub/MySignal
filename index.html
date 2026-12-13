@@ -63,6 +63,8 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 .spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite;display:inline-block}
 .empty{text-align:center;padding:36px 16px;color:var(--mut)}
 .ph{padding:28px 0 6px}.ph h1{font-size:clamp(28px,5vw,40px)}
+.fbc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fbc h2{margin-bottom:4px}
+#fbp h2 .ic{vertical-align:-3px}
 </style>
 <div id="app">
 <nav id="nav" aria-label="Main">
@@ -893,6 +895,148 @@ revoke all on function public.set_youtube_key(text), public.set_google_client(te
 revoke all on function private.yt_get(text, text, boolean), private.yt_videos(text[]) from public, anon, authenticated;
 grant execute on function public.set_youtube_key(text), public.set_google_client(text) to authenticated;
 grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;
+
+-- Feedback
+
+create table if not exists public.feedback (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  author uuid references auth.users(id) on delete set null,
+  kind text not null default 'idea' check (kind in ('idea','problem','praise','other')),
+  body text not null check (char_length(body) between 3 and 1000),
+  page text check (page is null or char_length(page) <= 60),
+  status text not null default 'new' check (status in ('new','done'))
+);
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+-- Row level security with no policies: nobody can read or write the table directly.
+-- Visitors can only send feedback, and only administrators can read it, through the functions below.
+alter table public.feedback enable row level security;
+revoke all on table public.feedback from anon, authenticated;
+
+create or replace function public.send_feedback(fb_kind text, fb_body text, fb_page text default null)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  b text := btrim(coalesce(fb_body, ''));
+begin
+  if fb_kind is null or fb_kind not in ('idea','problem','praise','other') then
+    raise exception 'Please choose a type of feedback';
+  end if;
+  if char_length(b) < 3 then raise exception 'Please write a little more'; end if;
+  if char_length(b) > 1000 then raise exception 'Please keep your feedback under 1000 characters'; end if;
+  if auth.uid() is not null then
+    if (select count(*) from public.feedback f where f.author = auth.uid() and f.created_at > now() - interval '1 hour') >= 5 then
+      raise exception 'You have sent a lot of feedback recently. Please try again later.';
+    end if;
+  elsif (select count(*) from public.feedback f where f.author is null and f.created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'We are getting a lot of feedback right now. Please try again later.';
+  end if;
+  insert into public.feedback (author, kind, body, page) values (auth.uid(), fb_kind, b, left(fb_page, 60));
+  return true;
+end $$;
+
+create or replace function public.list_feedback()
+returns table (id bigint, created_at timestamptz, kind text, body text, page text, status text, author_name text)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  return query
+    select f.id, f.created_at, f.kind, f.body, f.page, f.status, p.name
+    from public.feedback f left join public.profiles p on p.id = f.author
+    order by f.created_at desc
+    limit 300;
+end $$;
+
+create or replace function public.set_feedback_status(fb_id bigint, new_status text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if new_status not in ('new','done') then raise exception 'Unknown status'; end if;
+  update public.feedback set status = new_status where id = fb_id;
+end $$;
+
+create or replace function public.delete_feedback(fb_id bigint)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  delete from public.feedback where id = fb_id;
+end $$;
+
+revoke all on function public.send_feedback(text, text, text), public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) from public;
+grant execute on function public.send_feedback(text, text, text) to anon, authenticated;
+grant execute on function public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) to authenticated;
+</script>
+<script type="text/plain" id="sqlfb">
+-- My Signal update: Feedback (version 3)
+-- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+
+create table if not exists public.feedback (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  author uuid references auth.users(id) on delete set null,
+  kind text not null default 'idea' check (kind in ('idea','problem','praise','other')),
+  body text not null check (char_length(body) between 3 and 1000),
+  page text check (page is null or char_length(page) <= 60),
+  status text not null default 'new' check (status in ('new','done'))
+);
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+-- Row level security with no policies: nobody can read or write the table directly.
+-- Visitors can only send feedback, and only administrators can read it, through the functions below.
+alter table public.feedback enable row level security;
+revoke all on table public.feedback from anon, authenticated;
+
+create or replace function public.send_feedback(fb_kind text, fb_body text, fb_page text default null)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  b text := btrim(coalesce(fb_body, ''));
+begin
+  if fb_kind is null or fb_kind not in ('idea','problem','praise','other') then
+    raise exception 'Please choose a type of feedback';
+  end if;
+  if char_length(b) < 3 then raise exception 'Please write a little more'; end if;
+  if char_length(b) > 1000 then raise exception 'Please keep your feedback under 1000 characters'; end if;
+  if auth.uid() is not null then
+    if (select count(*) from public.feedback f where f.author = auth.uid() and f.created_at > now() - interval '1 hour') >= 5 then
+      raise exception 'You have sent a lot of feedback recently. Please try again later.';
+    end if;
+  elsif (select count(*) from public.feedback f where f.author is null and f.created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'We are getting a lot of feedback right now. Please try again later.';
+  end if;
+  insert into public.feedback (author, kind, body, page) values (auth.uid(), fb_kind, b, left(fb_page, 60));
+  return true;
+end $$;
+
+create or replace function public.list_feedback()
+returns table (id bigint, created_at timestamptz, kind text, body text, page text, status text, author_name text)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  return query
+    select f.id, f.created_at, f.kind, f.body, f.page, f.status, p.name
+    from public.feedback f left join public.profiles p on p.id = f.author
+    order by f.created_at desc
+    limit 300;
+end $$;
+
+create or replace function public.set_feedback_status(fb_id bigint, new_status text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if new_status not in ('new','done') then raise exception 'Unknown status'; end if;
+  update public.feedback set status = new_status where id = fb_id;
+end $$;
+
+create or replace function public.delete_feedback(fb_id bigint)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  delete from public.feedback where id = fb_id;
+end $$;
+
+revoke all on function public.send_feedback(text, text, text), public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) from public;
+grant execute on function public.send_feedback(text, text, text) to anon, authenticated;
+grant execute on function public.list_feedback(), public.set_feedback_status(bigint, text), public.delete_feedback(bigint) to authenticated;
 </script>
 <script type="text/plain" id="sqlyt">
 -- My Signal update: YouTube videos, Deeper Dive and YouTube sign-in (version 2)
@@ -1166,15 +1310,16 @@ async function loadUser(){
 }
 async function loadSaved(){await 0;try{const r=await q(sb.from('saved').select('article_id,created_at,articles('+ACOLS+')').eq('user_id',D.me.id).order('created_at',{ascending:false}));D.savedArts=r.map(x=>x.articles).filter(Boolean).map(normA)}catch(e){D.savedArts=[];toast(ferr(e),1)}if(route()==='profile'&&!typing())render()}
 async function loadAdmin(){
-  const [arts,ths,users,reps,st]=await Promise.all([
+  const [arts,ths,users,reps,st,fb]=await Promise.all([
     q(sb.from('articles').select(ACOLS+',deleted,author').eq('deleted',false).order('published_at',{ascending:false}).limit(500)),
     q(sb.from('threads').select('id,cat,kind,title,author,hidden,locked,like_count,reply_count,created_at,profiles(name)').order('created_at',{ascending:false}).limit(500)),
     q(sb.from('profiles').select('id,name,role,banned,created_at').order('created_at').limit(1000)),
     q(sb.from('reports').select('user_id,target_type,target_id,created_at').order('created_at',{ascending:false}).limit(1000)),
-    sb.rpc('news_status').then(r=>r.error?null:r.data)]);
+    sb.rpc('news_status').then(r=>r.error?null:r.data),
+    sb.rpc('list_feedback').then(r=>r.error?{missing:true}:(r.data||[]),()=>({missing:true}))]);
   const rids=[...new Set(reps.filter(r=>r.target_type==='reply').map(r=>r.target_id))];
   const rr=rids.length?await q(sb.from('replies').select('id,thread_id,body,author,profiles(name)').in('id',rids)):[];
-  D.admin={arts:arts.map(normA),ths:ths.map(normT),users,reps,replies:rr,status:st};
+  D.admin={arts:arts.map(normA),ths:ths.map(normT),users,reps,replies:rr,status:st,fb};
 }
 async function adminLoad(){U.busy=true;render();try{await loadAdmin()}catch(e){toast(ferr(e),1);D.admin=D.admin||{arts:[],ths:[],users:[],reps:[],replies:[],status:null}}U.busy=false;if(!typing())render()}
 async function reloadAll(quiet){try{await loadPublic();D.err=''}catch(e){D.err=ferr(e);if(!quiet)toast(D.err,1)}if(isAdmin()&&route()==='admin')try{await loadAdmin()}catch(e){}if(!typing())render();rerenderSheet()}
@@ -1504,7 +1649,8 @@ function homeFeed(){
   <div class="grid">${!D.loaded?skel(4):(U.moreNews?feed:feed.slice(0,7)).map((a,i)=>card(a,i===0)).join('')||'<p class="empty">No articles yet.</p>'}</div>
   ${feed.length>7?`<p style="margin-top:14px"><button class="btn gh" data-a="morenews">${U.moreNews?'Show fewer':'Show all '+feed.length+' articles'}</button></p>`:''}</section>
   <div class="cols sec"><section><div class="sh"><h2>Recent updates</h2><a href="#updates">See all</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':updates().slice(0,4).map(uRow).join('')||'<p class="empty">Nothing yet.</p>'}</div></section>
-  <section><div class="sh"><h2>Trending discussions</h2><a href="#forums">Forums</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':tr.map(tRow).join('')||'<p class="empty">No discussions yet. Start the first one in Forums.</p>'}</div></section></div></div>`}
+  <section><div class="sh"><h2>Trending discussions</h2><a href="#forums">Forums</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':tr.map(tRow).join('')||'<p class="empty">No discussions yet. Start the first one in Forums.</p>'}</div></section></div>
+  <section class="panel sec fbc"><div><h2>Help shape My Signal</h2><p class="mut">Got an idea or found a problem? Tell the team in a few words.</p></div><button class="btn" data-a="gofb">${ic('chat')}Send feedback</button></section></div>`}
 function vStory(){const id=decodeURIComponent(location.hash.slice(7));
   const back=`<button class="sback" data-a="sback">${ic('left')}Back</button>`;
   if(!D.wn){loadWorld();return `<div class="wrap story">${back}<div class="empty"><span class="spin"></span><p>Loading story…</p></div></div>`}
@@ -1540,10 +1686,16 @@ function vUpdates(){const F=['All','Report','Announcement','Community','App chan
   <div class="tabs" style="margin:14px 0" role="group" aria-label="Update type">${F.map(f=>`<button aria-pressed="${U.upF===f}" data-a="upf" data-id="${f}">${f==='All'?'All':f+'s'}</button>`).join('')}</div>
   ${errBox()}<div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':L.map(uRow).join('')||'<p class="empty">Nothing here yet.</p>'}</div></div>`}
 
+const FBK=[['idea','Idea'],['problem','Problem'],['praise','Praise'],['other','Other']],FBP={idea:'What would make My Signal better?',problem:'What went wrong, and where?',praise:'What do you enjoy about My Signal?',other:'Tell us anything.'};
+function fbPanel(){if(U.fbSent)return `<section class="panel sec" id="fbp"><h2>${ic('spark')} Thanks for your feedback</h2><p class="mut" style="margin:6px 0 12px">It went straight to the My Signal team.</p><button class="btn ln" data-a="fbagain">Send more feedback</button></section>`;
+  const k=U.fbk||'idea';
+  return `<section class="panel sec" id="fbp"><h2>Send feedback</h2><p class="mut" style="margin:6px 0 12px">Share an idea, report a problem or tell us what you like. Only the My Signal team can read it.</p>
+  <form class="fm" data-f="fb" novalidate><div class="tabs" role="group" aria-label="Type of feedback" style="margin:0">${FBK.map(([v,l])=>`<button type="button" aria-pressed="${k===v}" data-a="fbk" data-id="${v}">${l}</button>`).join('')}</div>
+  <label class="f">Your message<textarea name="body" maxlength="1000" style="min-height:100px" required placeholder="${FBP[k]}">${esc(U.fbDraft||'')}</textarea></label><p class="err" role="alert"></p><button class="btn" style="justify-self:start">${ic('chat')}Send feedback</button></form></section>`}
 function vProfile(){const u=me();
   if(!u)return `<div class="wrap"><div class="ph"><h1>Profile</h1></div>
   <div class="panel" style="margin-top:12px"><h2>You’re browsing as a guest</h2><p class="mut" style="margin:8px 0 14px">You can read news, browse forums, search and view updates without an account. Create a free account to post and reply in forums, like posts, save articles, personalise your feed and manage notifications.</p><div class="acts"><button class="btn" data-a="auth" data-id="register">Create account</button><button class="btn ln" data-a="auth">Sign in</button></div></div>
-  <div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div>${vidPrefs()}</div>`;
+  ${fbPanel()}<div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div>${vidPrefs()}</div>`;
   if(D.savedArts===null&&!U.savLoad){U.savLoad=true;loadSaved().finally(()=>{U.savLoad=false})}
   const n=D.prefs.notif;
   return `<div class="wrap"><div class="ph" style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px;font-size:22px">${esc(u.name[0]||'?')}</span><div><h1 style="font-size:28px">${esc(u.name)}</h1><p class="mut">${esc(u.email)} · ${u.role==='admin'?'Administrator':'Member'}</p></div></div>
@@ -1554,13 +1706,14 @@ function vProfile(){const u=me();
   <label class="f" style="margin-top:10px" for="ploc">Country for Local news${locSel('ploc')}</label></section>
   <section class="panel"><h2>Notifications</h2><p class="mut" style="margin:6px 0 4px">Shown in the app while it is open.</p>
   ${[['breaking','New articles in my categories'],['ann','Team announcements'],['replies','Replies to my discussions'],['digest','Weekly summary']].map(([k,l])=>`<label class="sw">${l}<input type="checkbox" role="switch" data-c="notif" value="${k}" ${n[k]?'checked':''}></label>`).join('')}</section></div>
+  ${fbPanel()}
   <form class="panel sec fm" data-f="name" style="max-width:520px"><h2>Display name</h2><label class="f">Name shown on your posts<input name="name" maxlength="40" value="${esc(u.name)}" required></label><button class="btn ln" style="justify-self:start">Save name</button></form>
   <section class="sec"><div class="sh"><h2>Saved articles</h2><span class="mut">${D.savedArts?D.savedArts.length:''}</span></div><div class="grid">${D.savedArts===null?skel(2):D.savedArts.map(a=>card(a)).join('')||'<p class="empty">Tap the bookmark on any article to save it here.</p>'}</div></section>
   ${vidPrefs()}
   <p class="sec"><button class="btn ln" data-a="logout">Sign out</button></p></div>`}
 
 // ---------- admin ----------
-const ADT=[['publish','Publish news'],['reports','Manage reports'],['forums','Manage forums'],['users','Manage users'],['ann','Publish announcements'],['api','Integration']];
+const ADT=[['publish','Publish news'],['reports','Manage reports'],['forums','Manage forums'],['users','Manage users'],['fb','Feedback'],['ann','Publish announcements'],['api','Integration']];
 function pubForm(type){const e=U.edit?D.admin.arts.find(a=>a.id===U.edit):null,t=e?e.type:type,sched=e&&e.at>now();
   return `<form class="fm panel" data-f="pub" data-type="${t}" novalidate><h2>${e?'Edit '+(t==='announcement'?'announcement':'report'):t==='announcement'?'New announcement':'New team report'}</h2>
   <div class="two"><label class="f">Category<select name="cat">${CATS.map(c=>`<option ${e?.cat===c||(!e&&t==='announcement'&&c==='Work')?'selected':''}>${c}</option>`).join('')}</select></label>
@@ -1590,6 +1743,11 @@ function vAdmin(){
     body=`<section class="panel"><h2>Reported content</h2>${items.map(i=>`<div class="row"><div class="t"><b>${esc(i.text)}</b><small class="mut">${esc(i.sub)} · ${i.n} report${i.n>1?'s':''}</small></div><div class="bs"><button class="btn sm dg" data-a="${i.act}" data-id="${i.id}">${i.lab}</button><button class="btn sm ln" data-a="dismiss" data-id="${i.k}">Dismiss</button></div></div>`).join('')||'<p class="empty">No reports to review.</p>'}</section>
     <section class="panel sec"><h2>All discussions</h2>${A.ths.map(t=>`<div class="row"><div class="t"><b>${esc(t.title)}</b><small class="mut">${t.cat} · ${esc(t.authorName)} · ${t.reply_count} ${t.reply_count===1?'reply':'replies'}${t.hidden?' · Hidden':''}${t.locked?' · Locked':''}</small></div><div class="bs"><button class="btn sm ln" data-a="hide" data-id="${t.id}">${t.hidden?'Unhide':'Hide'}</button><button class="btn sm ln" data-a="lock" data-id="${t.id}">${t.locked?'Unlock':'Lock'}</button><button class="btn sm ${U.confirm===t.id?'dg':'ln'}" data-a="delth" data-id="${t.id}">${U.confirm===t.id?'Confirm delete':'Delete'}</button></div></div>`).join('')||'<p class="empty">No discussions yet.</p>'}</section>`}
   else if(U.ad==='users')body=`<div class="panel">${A.users.map(x=>`<div class="row"><div class="t" style="display:flex;gap:10px;align-items:center"><span class="av">${esc(x.name[0]||'?')}</span><span><b>${esc(x.name)}</b><small class="mut">${x.role==='admin'?'Administrator':'Member'} · joined ${ago(Date.parse(x.created_at))}${x.banned?' · Restricted':''}</small></span></div><div class="bs">${x.id===u.id?'<span class="mut">You</span>':`<button class="btn sm ln" data-a="role" data-id="${x.id}">${x.role==='admin'?'Make member':'Make admin'}</button><button class="btn sm ${x.banned?'ln':'dg'}" data-a="ban" data-id="${x.id}">${x.banned?'Restore':'Restrict'}</button>`}</div></div>`).join('')}</div>`;
+  else if(U.ad==='fb'){const F=A.fb||{missing:true},KL={idea:'Idea',problem:'Problem',praise:'Praise',other:'Other'};
+    if(F.missing)body=`<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Feedback</h2><span class="pill off">Update needed</span></div><p class="mut" style="margin:6px 0 12px">Run this database update once to switch on feedback. Copy it, open Supabase, go to SQL Editor, paste it and tap Run. Then tap Reload here.</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="copyfb">${ic('copy')}Copy database update</button><a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a></div></section>`;
+    else{const fl=U.fbF||'new',L=F.filter(x=>fl==='all'||x.status===fl),nn=F.filter(x=>x.status==='new').length;
+    body=`<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Feedback</h2><span class="mut">${nn} new</span></div><div class="seg" style="max-width:420px;margin:10px 0 6px">${[['new','New'],['done','Done'],['all','All']].map(([k,l])=>`<button aria-pressed="${fl===k}" data-a="fbf" data-id="${k}">${l}</button>`).join('')}</div>
+    ${L.map(x=>`<div class="row"><div class="t"><b style="white-space:normal">${esc(x.body)}</b><small class="mut">${KL[x.kind]||'Other'} · ${x.author_name?esc(x.author_name):'Guest'} · ${ago(Date.parse(x.created_at))}${x.page?' · from '+esc(x.page):''}${x.status==='done'?' · Done':''}</small></div><div class="bs"><button class="btn sm ln" data-a="fbst" data-id="${x.id}">${x.status==='done'?'Reopen':'Mark done'}</button><button class="btn sm ${U.confirm==='fb'+x.id?'dg':'ln'}" data-a="fbdel" data-id="${x.id}">${U.confirm==='fb'+x.id?'Confirm delete':'Delete'}</button></div></div>`).join('')||`<p class="empty">${fl==='new'?'No new feedback.':'Nothing here yet.'}</p>`}</section>`}}
   else if(U.ad==='api'){const s=A.status||{};body=`<form class="fm panel" data-f="api"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>GNews connection</h2>${s.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>'}</div>
     <p class="mut">News is fetched automatically every 2 hours. Your key is stored in a private part of the database that the website and visitors can’t read.</p>
     <label class="f">GNews API key<input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${s.configured?'A key is saved. Paste a new one to replace it.':'Paste your key from gnews.io'}"></label>
@@ -1682,6 +1840,13 @@ const ACT={
   ytconnect:()=>ytConnect(),ytdisc:()=>ytDisconnect(),
   ytretry:id=>{delete D.ytRes[id.toLowerCase()];ytFetch(id)},
   copyyt:()=>copyText($('#sqlyt').textContent.trim()),
+  copyfb:()=>copyText($('#sqlfb').textContent.trim()),
+  fbk:id=>{const ta=$('#fbp textarea');U.fbDraft=ta?ta.value:(U.fbDraft||'');U.fbk=id;render();const t=$('#fbp textarea');if(t){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}},
+  fbagain:()=>{U.fbSent=false;render();const t=$('#fbp textarea');t&&t.focus()},
+  gofb:()=>{U.goFb=true;if(route()==='profile'){render();goFb()}else location.hash='profile'},
+  fbf:id=>{U.fbF=id;render()},
+  fbst:id=>{const x=(D.admin&&Array.isArray(D.admin.fb)?D.admin.fb:[]).find(y=>String(y.id)===String(id));adminDo(sb.rpc('set_feedback_status',{fb_id:+id,new_status:x&&x.status==='done'?'new':'done'}),x&&x.status==='done'?'Moved back to New':'Marked as done')},
+  fbdel:id=>{if(U.confirm!=='fb'+id){U.confirm='fb'+id;render();return}adminDo(sb.rpc('delete_feedback',{fb_id:+id}),'Feedback deleted')},
   ytrm:async()=>{try{await q(sb.rpc('set_youtube_key',{new_key:''}));toast('YouTube key removed')}catch(e){toast(ferr(e),1)}await loadYt();D.ytRes={};render()},
   refresh:async()=>{if(U.loading)return;U.loading=true;render();const n=D.arts.length;await reloadAll(false);U.loading=false;render();if(!D.err&&D.arts.length===n)toast('You’re up to date.')},
   save:id=>needAuth('Sign in to save articles for later.',async()=>{const has=D.saved.has(id);has?D.saved.delete(id):D.saved.add(id);render();rerenderSheet();
@@ -1738,6 +1903,10 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!
     try{await q(sb.rpc('set_youtube_key',{new_key:key}));toast('YouTube connected');D.ytRes={};await loadYt();render()}catch(e){err(ferr(e))}return}
   if(k==='cfg'){const url=(v.url||'').trim().replace(/\/+$/,''),key=(v.key||'').trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url))return err('That doesn’t look like a Supabase Project URL. It should look like https://abcd1234.supabase.co');if(key.length<20)return err('Please paste the whole publishable or anon key.');if(/^sb_secret_/i.test(key)||/service_role/i.test(key))return err('That is a secret key. Never put it in your website. Use the publishable or anon key instead.');
     err('');$('#cfgtext').value=`window.ER_CONFIG = {\n  url: "${url}",\n  key: "${key}"\n};\n`;$('#cfgout').hidden=false;return}
+  if(k==='fb'){const body=(v.body||'').trim();if(body.length<3)return err('Please write a little more.');if(f.dataset.locked)return;f.dataset.locked=1;busy(f,true);
+    try{await q(sb.rpc('send_feedback',{fb_kind:U.fbk||'idea',fb_body:body,fb_page:'profile'}));U.fbSent=true;U.fbDraft='';toast('Thanks! Your feedback was sent.');render();const p=$('#fbp');p&&p.scrollIntoView({block:'nearest'})}
+    catch(x){err(/send_feedback|schema cache|does not exist|PGRST202/i.test((x&&(x.message||x.code))||'')?'Feedback isn’t switched on yet. An administrator needs to run the database update.':ferr(x))}
+    finally{delete f.dataset.locked;if(document.body.contains(f))busy(f,false)}return}
   if(f.dataset.locked)return;f.dataset.locked=1;busy(f,true);
   try{
   if(k==='login'){const {error}=await sb.auth.signInWithPassword({email:(v.email||'').trim(),password:v.pw||''});
@@ -1801,7 +1970,8 @@ function shdSize(){const c=$('#shd');if(!c)return;const hero=$('#main .hero'),h=
 function shdDraw(){const g=SH.gl;if(!g)return;g.uniform2f(SH.ur,SH.c.width,SH.c.height);g.uniform1f(SH.ut,(performance.now()-SH.t0)/1000);g.uniform1f(SH.ud,isDark()?1:0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 
 // ---------- start ----------
-addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;if(route()!=='admin')D.admin=null;ddClose();render();const r=route();if(r==='home'&&U.homeY!=null){const y=U.homeY;U.homeY=null;scrollTo(0,y)}else scrollTo(0,0);if(r==='story'){const h=$('.sh1');h&&h.focus({preventScroll:true});const x=(D.wn||[]).find(w=>'story/'+encodeURIComponent(w.wid)===location.hash.slice(1));if(x)document.title=x.title+' · My Signal'}});
+function goFb(){U.goFb=false;const p=$('#fbp');if(p){p.scrollIntoView({block:'start'});const t=p.querySelector('textarea');t&&t.focus({preventScroll:true})}}
+addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;if(route()!=='admin')D.admin=null;ddClose();render();const r=route();if(r==='profile'&&U.goFb){goFb();return}if(r==='home'&&U.homeY!=null){const y=U.homeY;U.homeY=null;scrollTo(0,y)}else scrollTo(0,0);if(r==='story'){const h=$('.sh1');h&&h.focus({preventScroll:true});const x=(D.wn||[]).find(w=>'story/'+encodeURIComponent(w.wid)===location.hash.slice(1));if(x)document.title=x.title+' · My Signal'}});
 async function init(){
   if(!READY||!window.supabase){render();return}
   const h=location.hash;
