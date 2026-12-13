@@ -1,5 +1,5 @@
--- My Signal update: YouTube videos and Deeper Dive
--- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+-- My Signal update: YouTube videos, Deeper Dive and YouTube sign-in (version 2)
+-- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
 
 create extension if not exists http with schema extensions;
 
@@ -17,6 +17,18 @@ begin
   delete from private.yt_cache where true;
 end $$;
 
+-- Save or remove the Google sign-in client ID used for "Connect YouTube" (administrators only).
+-- A client ID is public by design: it is shown to every visitor's browser.
+create or replace function public.set_google_client(new_id text) returns void
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if coalesce(trim(new_id), '') = '' then delete from private.config where k = 'google_client_id';
+  elsif trim(new_id) !~ '^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$' then raise exception 'That doesn''t look like a Google client ID. It ends with .apps.googleusercontent.com';
+  else insert into private.config (k, v) values ('google_client_id', trim(new_id)) on conflict (k) do update set v = excluded.v;
+  end if;
+end $$;
+
 -- Is YouTube connected? Administrators also see today's usage.
 create or replace function public.yt_status() returns jsonb
 language plpgsql security definer set search_path = public, private as $$
@@ -24,7 +36,9 @@ declare u private.yt_usage;
 begin
   select * into u from private.yt_usage where day = (now() at time zone 'America/Los_Angeles')::date;
   return jsonb_build_object(
+    'v', 2,
     'configured', exists (select 1 from private.config where k = 'youtube_key'),
+    'client_id', (select v from private.config where k = 'google_client_id'),
     'searches_today', case when public.is_admin() then coalesce(u.searches, 0) end,
     'daily_limit', 90);
 end $$;
@@ -54,41 +68,63 @@ begin
   return r.content::jsonb;
 end $$;
 
+-- Details (category, channel, views, likes) for videos, 50 at a time
+create or replace function private.yt_videos(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare j jsonb; v_all jsonb := '[]'::jsonb; i int := 1; n int := coalesce(array_length(p_ids, 1), 0);
+begin
+  while i <= n loop
+    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(p_ids[i:least(i + 49, n)], ','), false);
+    v_all := v_all || coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', it ->> 'id',
+               'title', it -> 'snippet' ->> 'title',
+               'channel', it -> 'snippet' ->> 'channelTitle',
+               'channelId', it -> 'snippet' ->> 'channelId',
+               'categoryId', it -> 'snippet' ->> 'categoryId',
+               'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
+               'published', it -> 'snippet' ->> 'publishedAt',
+               'views', coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0),
+               'likes', (it -> 'statistics' ->> 'likeCount')::bigint))
+        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it), '[]'::jsonb);
+    i := i + 50;
+  end loop;
+  return v_all;
+end $$;
+
 -- Quick video results for a search (cached for 24 hours so the daily limit lasts)
 create or replace function public.yt_search(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
-declare v_q text; v_k text; v_hit jsonb; j jsonb; v_items jsonb;
+declare v_q text; v_k text; v_hit jsonb; j jsonb; v_ids text[]; v_items jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then return '[]'::jsonb; end if;
-  v_k := 's:' || lower(v_q);
+  v_k := 's2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
-  j := private.yt_get('search', 'part=snippet&type=video&maxResults=8&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'id', it -> 'id' ->> 'videoId',
-           'title', it -> 'snippet' ->> 'title',
-           'channel', it -> 'snippet' ->> 'channelTitle',
-           'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
-           'published', it -> 'snippet' ->> 'publishedAt')), '[]'::jsonb)
-    into v_items
-    from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
-   where it -> 'id' ->> 'videoId' is not null;
+  j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
+  v_ids := array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+                 where it -> 'id' ->> 'videoId' is not null);
+  v_items := private.yt_videos(v_ids);
+  -- keep YouTube's relevance order
+  select coalesce(jsonb_agg(x.v order by x.o), '[]'::jsonb) into v_items
+    from (select v, array_position(v_ids, v ->> 'id') as o from jsonb_array_elements(v_items) v) x;
   insert into private.yt_cache (k, data) values (v_k, v_items)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_items;
 end $$;
 
--- Deeper Dive: search a few related questions, then rank every video found by audience and quality
+-- Deeper Dive: search a few related questions and return every video found with its audience numbers.
+-- The app then ranks them, filters topics and personalises them on the visitor's own device.
 create or replace function public.yt_dive(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
 declare
   v_q text; v_k text; v_hit jsonb; v_topic text; v_queries text[]; v_one text;
-  j jsonb; v_ids text[] := '{}'; v_out jsonb;
+  j jsonb; v_ids text[] := '{}'; v_items jsonb; v_out jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then raise exception 'Please type at least 2 letters'; end if;
-  v_k := 'd:' || lower(v_q);
+  v_k := 'd2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
 
@@ -99,52 +135,24 @@ begin
       case when v_topic = '' then 'youtube' else v_topic || ' youtube' end || ' tips for beginners',
       v_q];
   else
-    v_queries := array[v_q, v_q || ' explained', v_q || ' tutorial'];
+    v_queries := array[v_q, v_q || ' explained', v_q || ' news'];
   end if;
 
   foreach v_one in array v_queries loop
-    j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
+    j := private.yt_get('search', 'part=id&type=video&maxResults=20&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
     v_ids := v_ids || array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
                             where it -> 'id' ->> 'videoId' is not null);
   end loop;
-  v_ids := array(select distinct x from unnest(v_ids) x limit 50);
-
-  if coalesce(array_length(v_ids, 1), 0) = 0 then
-    v_out := jsonb_build_object('checked', 0, 'top', '[]'::jsonb, 'tips', '[]'::jsonb, 'queries', to_jsonb(v_queries));
-  else
-    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(v_ids, ','), false);
-    with v as (
-      select it ->> 'id' as id,
-             it -> 'snippet' ->> 'title' as title,
-             it -> 'snippet' ->> 'channelTitle' as channel,
-             it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url' as thumb,
-             it -> 'snippet' ->> 'publishedAt' as published,
-             coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0) as views,
-             (it -> 'statistics' ->> 'likeCount')::bigint as likes
-        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it),
-    s as (
-      select v.*,
-             (ln(views + 10)::float8
-               * (1 + 25 * coalesce(likes, 0)::float8 / greatest(views, 1)::float8)
-               / power(greatest(extract(epoch from now() - coalesce(published::timestamptz, now()))::float8, 0) / 31557600 + 1, 0.35)) as score,
-             title ~* '(how to|tips?|tutorial|guide|beginner|grow|explained|learn)' as is_tip
-        from v),
-    t as (select * from s order by score desc limit 6)
-    select jsonb_build_object(
-      'checked', (select count(*) from s),
-      'queries', to_jsonb(v_queries),
-      'top',  coalesce((select jsonb_agg(to_jsonb(t) - 'score' - 'is_tip' order by t.score desc) from t), '[]'::jsonb),
-      'tips', coalesce((select jsonb_agg(to_jsonb(x) - 'score' - 'is_tip' order by x.score desc)
-                          from (select * from s where is_tip and id not in (select id from t) order by score desc limit 6) x), '[]'::jsonb))
-      into v_out;
-  end if;
+  v_ids := array(select x from unnest(v_ids) with ordinality t(x, o) group by x order by min(o) limit 60);
+  v_items := private.yt_videos(v_ids);
+  v_out := jsonb_build_object('checked', jsonb_array_length(v_items), 'queries', to_jsonb(v_queries), 'items', v_items);
 
   insert into private.yt_cache (k, data) values (v_k, v_out)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_out;
 end $$;
 
-revoke all on function public.set_youtube_key(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
-revoke all on function private.yt_get(text, text, boolean) from public, anon, authenticated;
-grant execute on function public.set_youtube_key(text) to authenticated;
+revoke all on function public.set_youtube_key(text), public.set_google_client(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
+revoke all on function private.yt_get(text, text, boolean), private.yt_videos(text[]) from public, anon, authenticated;
+grant execute on function public.set_youtube_key(text), public.set_google_client(text) to authenticated;
 grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;

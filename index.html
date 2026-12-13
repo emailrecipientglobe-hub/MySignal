@@ -68,7 +68,6 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 <nav id="nav" aria-label="Main">
 <div class="nb"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mk0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#mk0)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>My Signal</div>
 <a href="#home" data-r="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-<a href="#explore" data-r="explore"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
 <a href="#forums" data-r="forums"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Forums</a>
 <a href="#updates" data-r="updates"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></svg>Updates</a>
 <a href="#profile" data-r="profile"><svg class="ic" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
@@ -173,6 +172,70 @@ body{background:radial-gradient(1100px 620px at 105% 28%,light-dark(#EBE1FF,#1F1
 @keyframes pls{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.65);opacity:0}}
 @keyframes flt{50%{transform:translateY(-9px)}}
 .hero{overflow-x:clip}
+#toasts{z-index:90}
+.toast.ta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toast.ta span{flex:1 1 160px}
+.toast.ta button{border:0;background:rgba(255,255,255,.2);color:#fff;font-weight:700;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:700}
+.hero.sm{padding:14px 0 18px}.hero.sm .srch{margin-top:12px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}.rh h2{font-size:22px}
+.wfil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.wfil select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:14px}
+@media(max-width:560px){.wfil{grid-template-columns:1fr 1fr}.wfil select:last-of-type{grid-column:1/-1}}
+.wcov{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
+.wcov svg,.wcov img{display:block;width:100%;height:100%;object-fit:cover}
+.wil{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(20,16,40,.55);padding:2px 8px;border-radius:99px}
+.wtg{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;color:#20232B;background:rgba(255,255,255,.92);padding:3px 10px;border-radius:99px}
+.wcty{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--ink);background:var(--soft);padding:2px 9px;border-radius:99px}
+.wc .cb{display:flex;flex-direction:column;gap:8px}.wc .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wc .rdb{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700}
+.rdb .ic{width:16px;height:16px;stroke:currentColor}
+.story{max-width:780px;padding-top:18px;padding-bottom:40px}
+.sback{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:650;cursor:pointer}
+.sback .ic{width:16px;height:16px;stroke:currentColor}
+.sah{margin:20px 0 16px}.sah .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sh1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.025em;margin:12px 0 10px}.sh1:focus{outline:none}
+.slead{font-size:19px;line-height:1.5;margin:0 0 10px;opacity:.88}
+.stabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:99px;width:max-content;max-width:100%;margin:6px 0 20px}
+.stab{border:0;background:transparent;padding:9px 20px;border-radius:99px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer;transition:background .2s,color .2s}
+.stab[aria-selected=true]{background:var(--p);color:var(--on);box-shadow:0 4px 14px rgba(170,145,239,.55)}
+.spn{animation:up .28s ease both}
+.wrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.wpic{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.wpic svg,.wpic img{display:block;width:100%;height:100%;object-fit:cover}
+.wpic .wil{font-size:9.5px;right:4px;bottom:4px;padding:1px 6px}
+.wrow h2,.wtk h2{font-size:17px;margin:0 0 4px;line-height:1.3}.wrow p,.wtk p{margin:0;font-size:16.5px;line-height:1.55}
+.wtk{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}.wtk h2 span{color:var(--lk)}
+.wdet h2{font-size:21px;margin:24px 0 6px;line-height:1.3}.wdet p{margin:0 0 14px;font-size:17px;line-height:1.7}
+.wfig{float:right;width:min(46%,300px);margin:4px 0 14px 20px}.wfig .wpic{aspect-ratio:16/9}.wfig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.wsrc{clear:both;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.wsrc h2{font-size:16px;margin:0 0 8px}.wsrc ul{margin:0;padding-left:20px}.wsrc li{margin:4px 0}.wsrc p{margin:10px 0 0;font-size:13.5px;color:var(--mut)}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.wnav button{flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:12px 14px;cursor:pointer;font:inherit;min-width:0}
+.wnav small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}.wnav b{display:block;font-size:15px;line-height:1.35}.wnav .nx{text-align:right}
+@media(max-width:560px){.wrow{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px}.wfig{float:none;width:100%;margin:6px 0 16px}.wnav .nx{text-align:left}}
+.vc{position:relative}.vc a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);min-width:0}
+.vx,.vx2{border:0;cursor:pointer;display:grid;place-items:center;border-radius:50%;padding:0}
+.vx{position:absolute;top:6px;right:6px;width:32px;height:32px;background:rgba(10,8,25,.62);color:#fff}
+.vx .ic,.vx2 .ic{width:16px;height:16px;stroke:currentColor}
+.dvr2{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line)}.dvr2 .dvr{flex:1;border-top:0;min-width:0}
+.vx2{flex:none;width:38px;height:38px;margin-top:10px;background:var(--soft);color:var(--mut)}
+.why{display:inline-block;margin-top:5px;font-style:normal;font-size:12px;font-weight:700;color:var(--lk);background:var(--soft);padding:2px 8px;border-radius:99px}
+.hidr{align-items:center;justify-content:space-between}.hidr span{min-width:0}.hidr small{display:block;color:var(--mut);font-size:12.5px}
+#dd{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:fade .25s}
+.ddw{position:relative;height:100vh;height:100dvh;min-height:320px;background:#05040C;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.ddw.done{height:36vh;min-height:230px}
+.ddw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ddtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));color:#fff;z-index:2}
+.ddbr{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:.02em}.ddbr .ic{width:20px;height:20px;stroke:#fff}
+.ddx{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ddx .ic{width:20px;height:20px;stroke:#fff}
+.ddcap{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;padding:0 20px;text-shadow:0 2px 16px rgba(0,0,0,.95);pointer-events:none}
+.ddcap b{display:block;font-size:clamp(24px,5vw,40px);letter-spacing:-.02em;line-height:1.15}
+.ddcap span{display:block;font-size:16px;opacity:.9;margin-top:6px;transition:opacity .24s}.ddcap span.fade{opacity:0}
+.ddbody{padding:4px 0 30px}
+.ddchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ddchips button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.ddchips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.ddchips button:disabled{opacity:.8;cursor:default}
+.ddh3{margin:22px 0 4px;font-size:18px}
 .sortc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin-top:12px}
 .sortc button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .sortc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
@@ -672,8 +735,8 @@ where not exists (select 1 from public.articles);
 
 select 'Setup complete. Go back to your website and follow the next step.' as result;
 
--- My Signal update: YouTube videos and Deeper Dive
--- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+-- My Signal update: YouTube videos, Deeper Dive and YouTube sign-in (version 2)
+-- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
 
 create extension if not exists http with schema extensions;
 
@@ -691,6 +754,18 @@ begin
   delete from private.yt_cache where true;
 end $$;
 
+-- Save or remove the Google sign-in client ID used for "Connect YouTube" (administrators only).
+-- A client ID is public by design: it is shown to every visitor's browser.
+create or replace function public.set_google_client(new_id text) returns void
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if coalesce(trim(new_id), '') = '' then delete from private.config where k = 'google_client_id';
+  elsif trim(new_id) !~ '^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$' then raise exception 'That doesn''t look like a Google client ID. It ends with .apps.googleusercontent.com';
+  else insert into private.config (k, v) values ('google_client_id', trim(new_id)) on conflict (k) do update set v = excluded.v;
+  end if;
+end $$;
+
 -- Is YouTube connected? Administrators also see today's usage.
 create or replace function public.yt_status() returns jsonb
 language plpgsql security definer set search_path = public, private as $$
@@ -698,7 +773,9 @@ declare u private.yt_usage;
 begin
   select * into u from private.yt_usage where day = (now() at time zone 'America/Los_Angeles')::date;
   return jsonb_build_object(
+    'v', 2,
     'configured', exists (select 1 from private.config where k = 'youtube_key'),
+    'client_id', (select v from private.config where k = 'google_client_id'),
     'searches_today', case when public.is_admin() then coalesce(u.searches, 0) end,
     'daily_limit', 90);
 end $$;
@@ -728,41 +805,63 @@ begin
   return r.content::jsonb;
 end $$;
 
+-- Details (category, channel, views, likes) for videos, 50 at a time
+create or replace function private.yt_videos(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare j jsonb; v_all jsonb := '[]'::jsonb; i int := 1; n int := coalesce(array_length(p_ids, 1), 0);
+begin
+  while i <= n loop
+    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(p_ids[i:least(i + 49, n)], ','), false);
+    v_all := v_all || coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', it ->> 'id',
+               'title', it -> 'snippet' ->> 'title',
+               'channel', it -> 'snippet' ->> 'channelTitle',
+               'channelId', it -> 'snippet' ->> 'channelId',
+               'categoryId', it -> 'snippet' ->> 'categoryId',
+               'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
+               'published', it -> 'snippet' ->> 'publishedAt',
+               'views', coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0),
+               'likes', (it -> 'statistics' ->> 'likeCount')::bigint))
+        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it), '[]'::jsonb);
+    i := i + 50;
+  end loop;
+  return v_all;
+end $$;
+
 -- Quick video results for a search (cached for 24 hours so the daily limit lasts)
 create or replace function public.yt_search(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
-declare v_q text; v_k text; v_hit jsonb; j jsonb; v_items jsonb;
+declare v_q text; v_k text; v_hit jsonb; j jsonb; v_ids text[]; v_items jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then return '[]'::jsonb; end if;
-  v_k := 's:' || lower(v_q);
+  v_k := 's2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
-  j := private.yt_get('search', 'part=snippet&type=video&maxResults=8&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'id', it -> 'id' ->> 'videoId',
-           'title', it -> 'snippet' ->> 'title',
-           'channel', it -> 'snippet' ->> 'channelTitle',
-           'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
-           'published', it -> 'snippet' ->> 'publishedAt')), '[]'::jsonb)
-    into v_items
-    from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
-   where it -> 'id' ->> 'videoId' is not null;
+  j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
+  v_ids := array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+                 where it -> 'id' ->> 'videoId' is not null);
+  v_items := private.yt_videos(v_ids);
+  -- keep YouTube's relevance order
+  select coalesce(jsonb_agg(x.v order by x.o), '[]'::jsonb) into v_items
+    from (select v, array_position(v_ids, v ->> 'id') as o from jsonb_array_elements(v_items) v) x;
   insert into private.yt_cache (k, data) values (v_k, v_items)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_items;
 end $$;
 
--- Deeper Dive: search a few related questions, then rank every video found by audience and quality
+-- Deeper Dive: search a few related questions and return every video found with its audience numbers.
+-- The app then ranks them, filters topics and personalises them on the visitor's own device.
 create or replace function public.yt_dive(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
 declare
   v_q text; v_k text; v_hit jsonb; v_topic text; v_queries text[]; v_one text;
-  j jsonb; v_ids text[] := '{}'; v_out jsonb;
+  j jsonb; v_ids text[] := '{}'; v_items jsonb; v_out jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then raise exception 'Please type at least 2 letters'; end if;
-  v_k := 'd:' || lower(v_q);
+  v_k := 'd2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
 
@@ -773,59 +872,31 @@ begin
       case when v_topic = '' then 'youtube' else v_topic || ' youtube' end || ' tips for beginners',
       v_q];
   else
-    v_queries := array[v_q, v_q || ' explained', v_q || ' tutorial'];
+    v_queries := array[v_q, v_q || ' explained', v_q || ' news'];
   end if;
 
   foreach v_one in array v_queries loop
-    j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
+    j := private.yt_get('search', 'part=id&type=video&maxResults=20&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
     v_ids := v_ids || array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
                             where it -> 'id' ->> 'videoId' is not null);
   end loop;
-  v_ids := array(select distinct x from unnest(v_ids) x limit 50);
-
-  if coalesce(array_length(v_ids, 1), 0) = 0 then
-    v_out := jsonb_build_object('checked', 0, 'top', '[]'::jsonb, 'tips', '[]'::jsonb, 'queries', to_jsonb(v_queries));
-  else
-    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(v_ids, ','), false);
-    with v as (
-      select it ->> 'id' as id,
-             it -> 'snippet' ->> 'title' as title,
-             it -> 'snippet' ->> 'channelTitle' as channel,
-             it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url' as thumb,
-             it -> 'snippet' ->> 'publishedAt' as published,
-             coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0) as views,
-             (it -> 'statistics' ->> 'likeCount')::bigint as likes
-        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it),
-    s as (
-      select v.*,
-             (ln(views + 10)::float8
-               * (1 + 25 * coalesce(likes, 0)::float8 / greatest(views, 1)::float8)
-               / power(greatest(extract(epoch from now() - coalesce(published::timestamptz, now()))::float8, 0) / 31557600 + 1, 0.35)) as score,
-             title ~* '(how to|tips?|tutorial|guide|beginner|grow|explained|learn)' as is_tip
-        from v),
-    t as (select * from s order by score desc limit 6)
-    select jsonb_build_object(
-      'checked', (select count(*) from s),
-      'queries', to_jsonb(v_queries),
-      'top',  coalesce((select jsonb_agg(to_jsonb(t) - 'score' - 'is_tip' order by t.score desc) from t), '[]'::jsonb),
-      'tips', coalesce((select jsonb_agg(to_jsonb(x) - 'score' - 'is_tip' order by x.score desc)
-                          from (select * from s where is_tip and id not in (select id from t) order by score desc limit 6) x), '[]'::jsonb))
-      into v_out;
-  end if;
+  v_ids := array(select x from unnest(v_ids) with ordinality t(x, o) group by x order by min(o) limit 60);
+  v_items := private.yt_videos(v_ids);
+  v_out := jsonb_build_object('checked', jsonb_array_length(v_items), 'queries', to_jsonb(v_queries), 'items', v_items);
 
   insert into private.yt_cache (k, data) values (v_k, v_out)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_out;
 end $$;
 
-revoke all on function public.set_youtube_key(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
-revoke all on function private.yt_get(text, text, boolean) from public, anon, authenticated;
-grant execute on function public.set_youtube_key(text) to authenticated;
+revoke all on function public.set_youtube_key(text), public.set_google_client(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
+revoke all on function private.yt_get(text, text, boolean), private.yt_videos(text[]) from public, anon, authenticated;
+grant execute on function public.set_youtube_key(text), public.set_google_client(text) to authenticated;
 grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;
 </script>
 <script type="text/plain" id="sqlyt">
--- My Signal update: YouTube videos and Deeper Dive
--- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+-- My Signal update: YouTube videos, Deeper Dive and YouTube sign-in (version 2)
+-- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
 
 create extension if not exists http with schema extensions;
 
@@ -843,6 +914,18 @@ begin
   delete from private.yt_cache where true;
 end $$;
 
+-- Save or remove the Google sign-in client ID used for "Connect YouTube" (administrators only).
+-- A client ID is public by design: it is shown to every visitor's browser.
+create or replace function public.set_google_client(new_id text) returns void
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if coalesce(trim(new_id), '') = '' then delete from private.config where k = 'google_client_id';
+  elsif trim(new_id) !~ '^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$' then raise exception 'That doesn''t look like a Google client ID. It ends with .apps.googleusercontent.com';
+  else insert into private.config (k, v) values ('google_client_id', trim(new_id)) on conflict (k) do update set v = excluded.v;
+  end if;
+end $$;
+
 -- Is YouTube connected? Administrators also see today's usage.
 create or replace function public.yt_status() returns jsonb
 language plpgsql security definer set search_path = public, private as $$
@@ -850,7 +933,9 @@ declare u private.yt_usage;
 begin
   select * into u from private.yt_usage where day = (now() at time zone 'America/Los_Angeles')::date;
   return jsonb_build_object(
+    'v', 2,
     'configured', exists (select 1 from private.config where k = 'youtube_key'),
+    'client_id', (select v from private.config where k = 'google_client_id'),
     'searches_today', case when public.is_admin() then coalesce(u.searches, 0) end,
     'daily_limit', 90);
 end $$;
@@ -880,41 +965,63 @@ begin
   return r.content::jsonb;
 end $$;
 
+-- Details (category, channel, views, likes) for videos, 50 at a time
+create or replace function private.yt_videos(p_ids text[]) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare j jsonb; v_all jsonb := '[]'::jsonb; i int := 1; n int := coalesce(array_length(p_ids, 1), 0);
+begin
+  while i <= n loop
+    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(p_ids[i:least(i + 49, n)], ','), false);
+    v_all := v_all || coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', it ->> 'id',
+               'title', it -> 'snippet' ->> 'title',
+               'channel', it -> 'snippet' ->> 'channelTitle',
+               'channelId', it -> 'snippet' ->> 'channelId',
+               'categoryId', it -> 'snippet' ->> 'categoryId',
+               'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
+               'published', it -> 'snippet' ->> 'publishedAt',
+               'views', coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0),
+               'likes', (it -> 'statistics' ->> 'likeCount')::bigint))
+        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it), '[]'::jsonb);
+    i := i + 50;
+  end loop;
+  return v_all;
+end $$;
+
 -- Quick video results for a search (cached for 24 hours so the daily limit lasts)
 create or replace function public.yt_search(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
-declare v_q text; v_k text; v_hit jsonb; j jsonb; v_items jsonb;
+declare v_q text; v_k text; v_hit jsonb; j jsonb; v_ids text[]; v_items jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then return '[]'::jsonb; end if;
-  v_k := 's:' || lower(v_q);
+  v_k := 's2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
-  j := private.yt_get('search', 'part=snippet&type=video&maxResults=8&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
-  select coalesce(jsonb_agg(jsonb_build_object(
-           'id', it -> 'id' ->> 'videoId',
-           'title', it -> 'snippet' ->> 'title',
-           'channel', it -> 'snippet' ->> 'channelTitle',
-           'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
-           'published', it -> 'snippet' ->> 'publishedAt')), '[]'::jsonb)
-    into v_items
-    from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
-   where it -> 'id' ->> 'videoId' is not null;
+  j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
+  v_ids := array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+                 where it -> 'id' ->> 'videoId' is not null);
+  v_items := private.yt_videos(v_ids);
+  -- keep YouTube's relevance order
+  select coalesce(jsonb_agg(x.v order by x.o), '[]'::jsonb) into v_items
+    from (select v, array_position(v_ids, v ->> 'id') as o from jsonb_array_elements(v_items) v) x;
   insert into private.yt_cache (k, data) values (v_k, v_items)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_items;
 end $$;
 
--- Deeper Dive: search a few related questions, then rank every video found by audience and quality
+-- Deeper Dive: search a few related questions and return every video found with its audience numbers.
+-- The app then ranks them, filters topics and personalises them on the visitor's own device.
 create or replace function public.yt_dive(q text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
 declare
   v_q text; v_k text; v_hit jsonb; v_topic text; v_queries text[]; v_one text;
-  j jsonb; v_ids text[] := '{}'; v_out jsonb;
+  j jsonb; v_ids text[] := '{}'; v_items jsonb; v_out jsonb;
 begin
   v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
   if length(v_q) < 2 then raise exception 'Please type at least 2 letters'; end if;
-  v_k := 'd:' || lower(v_q);
+  v_k := 'd2:' || lower(v_q);
   select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
   if v_hit is not null then return v_hit; end if;
 
@@ -925,54 +1032,26 @@ begin
       case when v_topic = '' then 'youtube' else v_topic || ' youtube' end || ' tips for beginners',
       v_q];
   else
-    v_queries := array[v_q, v_q || ' explained', v_q || ' tutorial'];
+    v_queries := array[v_q, v_q || ' explained', v_q || ' news'];
   end if;
 
   foreach v_one in array v_queries loop
-    j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
+    j := private.yt_get('search', 'part=id&type=video&maxResults=20&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
     v_ids := v_ids || array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
                             where it -> 'id' ->> 'videoId' is not null);
   end loop;
-  v_ids := array(select distinct x from unnest(v_ids) x limit 50);
-
-  if coalesce(array_length(v_ids, 1), 0) = 0 then
-    v_out := jsonb_build_object('checked', 0, 'top', '[]'::jsonb, 'tips', '[]'::jsonb, 'queries', to_jsonb(v_queries));
-  else
-    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(v_ids, ','), false);
-    with v as (
-      select it ->> 'id' as id,
-             it -> 'snippet' ->> 'title' as title,
-             it -> 'snippet' ->> 'channelTitle' as channel,
-             it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url' as thumb,
-             it -> 'snippet' ->> 'publishedAt' as published,
-             coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0) as views,
-             (it -> 'statistics' ->> 'likeCount')::bigint as likes
-        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it),
-    s as (
-      select v.*,
-             (ln(views + 10)::float8
-               * (1 + 25 * coalesce(likes, 0)::float8 / greatest(views, 1)::float8)
-               / power(greatest(extract(epoch from now() - coalesce(published::timestamptz, now()))::float8, 0) / 31557600 + 1, 0.35)) as score,
-             title ~* '(how to|tips?|tutorial|guide|beginner|grow|explained|learn)' as is_tip
-        from v),
-    t as (select * from s order by score desc limit 6)
-    select jsonb_build_object(
-      'checked', (select count(*) from s),
-      'queries', to_jsonb(v_queries),
-      'top',  coalesce((select jsonb_agg(to_jsonb(t) - 'score' - 'is_tip' order by t.score desc) from t), '[]'::jsonb),
-      'tips', coalesce((select jsonb_agg(to_jsonb(x) - 'score' - 'is_tip' order by x.score desc)
-                          from (select * from s where is_tip and id not in (select id from t) order by score desc limit 6) x), '[]'::jsonb))
-      into v_out;
-  end if;
+  v_ids := array(select x from unnest(v_ids) with ordinality t(x, o) group by x order by min(o) limit 60);
+  v_items := private.yt_videos(v_ids);
+  v_out := jsonb_build_object('checked', jsonb_array_length(v_items), 'queries', to_jsonb(v_queries), 'items', v_items);
 
   insert into private.yt_cache (k, data) values (v_k, v_out)
   on conflict (k) do update set data = excluded.data, at = now();
   return v_out;
 end $$;
 
-revoke all on function public.set_youtube_key(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
-revoke all on function private.yt_get(text, text, boolean) from public, anon, authenticated;
-grant execute on function public.set_youtube_key(text) to authenticated;
+revoke all on function public.set_youtube_key(text), public.set_google_client(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
+revoke all on function private.yt_get(text, text, boolean), private.yt_videos(text[]) from public, anon, authenticated;
+grant execute on function public.set_youtube_key(text), public.set_google_client(text) to authenticated;
 grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;
 </script>
 <script src="config.js"></script>
@@ -986,7 +1065,7 @@ const now=()=>Date.now(),H=36e5,DAY=24*H;
 const CATS=['Global','Local','Online','Work'];
 const CINFO={Global:['International news and major world events','globe'],Local:['News for your chosen country','pin'],Online:['Technology, social media and digital trends','screen'],Work:['Workplace, industry news and reminders','case']};
 const LOCS=['Australia','Saudi Arabia','United Kingdom','United States'];
-const IC={search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',flag:'M5 21V4h12l-2.5 4L17 12H5',mark:'M6 3h12v18l-6-4-6 4z',pinned:'M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z',refresh:'M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',chat:'M4 5h16v11H9l-5 4z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',mail:'M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',screen:'M3 5h18v11H3zM8 20h8M12 16v4',case:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',q:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',tool:'M14 7l3-3 3 3-3 3M17 4l-9 9M4 20l4-1 9-9-3-3-9 9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',copy:'M8 8h12v12H8zM4 16V4h12',arrow:'M5 12h14M13 6l6 6-6 6',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',play:'M8 5v14l11-7z',old:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l-3 2'};
+const IC={search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',flag:'M5 21V4h12l-2.5 4L17 12H5',mark:'M6 3h12v18l-6-4-6 4z',pinned:'M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z',refresh:'M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',chat:'M4 5h16v11H9l-5 4z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',mail:'M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',screen:'M3 5h18v11H3zM8 20h8M12 16v4',case:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',q:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',tool:'M14 7l3-3 3 3-3 3M17 4l-9 9M4 20l4-1 9-9-3-3-9 9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',copy:'M8 8h12v12H8zM4 16V4h12',arrow:'M5 12h14M13 6l6 6-6 6',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',play:'M8 5v14l11-7z',old:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l-3 2',left:'M19 12H5M11 6l-6 6 6 6'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 let mkN=0;
 const mark=(c='logo')=>{const i='mk'+(++mkN);return `<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><radialGradient id="${i}l" cx=".5" cy=".56" r=".5"><stop offset="0" stop-color="#6D3FE0" stop-opacity=".5"/><stop offset="1" stop-color="#6D3FE0" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="24" fill="url(#${i})"/><rect width="100" height="100" rx="24" fill="url(#${i}l)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`};
@@ -1013,7 +1092,7 @@ const U={exCat:'All',exSrc:'all',exSort:'latest',ytq:'',q:'',fCat:'All',fSort:'t
 const me=()=>D.me;
 const isAdmin=()=>!!(D.me&&D.me.role==='admin'&&!D.me.banned);
 const getLoc=()=>D.me?D.prefs.loc||'':ls.get('loc','');
-const route=()=>{const r=location.hash.slice(1);return ['home','explore','forums','updates','profile','admin'].includes(r)?r:'home'};
+const route=()=>{const r=location.hash.slice(1);if(/^story\//.test(r))return 'story';return ['home','forums','updates','profile','admin'].includes(r)?r:'home'};
 const live=()=>D.arts.filter(a=>a.at<=now());
 function ago(t){const s=(now()-t)/1e3;if(s<60)return 'Just now';const m=s/60;if(m<60)return Math.floor(m)+' min ago';const h=m/60;if(h<24)return Math.floor(h)+' h ago';const d=h/24;if(d<7)return Math.floor(d)+(Math.floor(d)===1?' day ago':' days ago');return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
 const full=t=>new Date(t).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
@@ -1101,13 +1180,110 @@ async function adminLoad(){U.busy=true;render();try{await loadAdmin()}catch(e){t
 async function reloadAll(quiet){try{await loadPublic();D.err=''}catch(e){D.err=ferr(e);if(!quiet)toast(D.err,1)}if(isAdmin()&&route()==='admin')try{await loadAdmin()}catch(e){}if(!typing())render();rerenderSheet()}
 
 // ---------- world news + youtube ----------
+const WFLAG={"Brazil":"🇧🇷","India":"🇮🇳","Mexico":"🇲🇽","United States":"🇺🇸","Egypt":"🇪🇬","Japan":"🇯🇵","Syria":"🇸🇾","International":"🌍","Maldives":"🇲🇻","Indonesia":"🇮🇩","European Union":"🇪🇺","Australia":"🇦🇺","Norway":"🇳🇴","United Kingdom":"🇬🇧","Spain":"🇪🇸","Switzerland":"🇨🇭","Germany":"🇩🇪","Uganda":"🇺🇬","Argentina":"🇦🇷","Zambia":"🇿🇲","Türkiye":"🇹🇷","Kenya":"🇰🇪","Tanzania":"🇹🇿","France":"🇫🇷","Peru":"🇵🇪","China":"🇨🇳","Canada":"🇨🇦","Philippines":"🇵🇭","Austria":"🇦🇹","Jordan":"🇯🇴","Greece":"🇬🇷","Thailand":"🇹🇭","Russia":"🇷🇺","Vietnam":"🇻🇳","Morocco":"🇲🇦","South Korea":"🇰🇷","Sierra Leone":"🇸🇱","Saudi Arabia":"🇸🇦","Dominican Republic":"🇩🇴"};
+const WI={
+airport:'<path d="M26 56V26h12v30"/><path d="M20 26h24l-4-10H24z"/><path d="M32 16V8"/><path d="M8 56h48"/><path d="M42 40c6-6 10-8 16-8"/><path d="M52 30l6 2-4 4"/>',
+bag:'<path d="M20 20c-6 8-10 16-10 24 0 8 8 12 22 12s22-4 22-12c0-8-4-16-10-24z"/><path d="M20 20l4-6 8 4 8-4 4 6"/><path d="M25 36l4 4 10-8"/>',
+ball:'<circle cx="32" cy="32" r="24"/><path d="M32 22l9 7-3 11H26l-3-11z"/><path d="M32 22V9M41 29l12-4M38 40l7 10M26 40l-7 10M23 29l-12-4"/>',
+ballot:'<rect x="10" y="30" width="44" height="24" rx="3"/><path d="M20 30h24"/><path d="M24 30V10h16v20"/><path d="M28 16h8M28 21h6"/><path d="M26 42l4 4 8-8"/>',
+battery:'<rect x="8" y="18" width="42" height="28" rx="4"/><path d="M50 26h6v12h-6"/><path d="M32 22l-8 11h9l-6 10"/>',
+bird:'<path d="M8 30c6-4 12-4 16 0 2-8 8-14 18-14 6 0 10 4 12 8l6 2-6 2c0 10-8 18-20 18-10 0-18-6-20-12z"/><circle cx="46" cy="24" r="1.8" fill="currentColor"/><path d="M24 30c4 6 10 8 16 6"/>',
+blood:'<path d="M20 8h14M23 8v36a4.5 4.5 0 0 0 9 0V8"/><path d="M23 30h9"/><path d="M47 22s-8 9-8 15a8 8 0 0 0 16 0c0-6-8-15-8-15z"/>',
+book:'<path d="M32 16c-6-4-14-6-24-6v38c10 0 18 2 24 6 6-4 14-6 24-6V10c-10 0-18 2-24 6z"/><path d="M32 16v38"/><path d="M14 20h10M14 27h10M40 20h10M40 27h10"/>',
+building:'<rect x="14" y="8" width="36" height="48" rx="2"/><path d="M8 56h48"/><path d="M20 16h8M36 16h8M20 26h8M36 26h8M20 36h8M36 36h8"/><path d="M28 56V46h8v10"/>',
+bulb:'<path d="M24 42c0-6-6-9-6-17a14 14 0 0 1 28 0c0 8-6 11-6 17z"/><path d="M25 48h14M27 54h10"/><path d="M32 4v4M12 12l3 3M52 12l-3 3M6 26h4M54 26h4"/>',
+chart:'<path d="M10 8v46h46"/><rect x="18" y="34" width="7" height="14" rx="1"/><rect x="30" y="26" width="7" height="22" rx="1"/><rect x="42" y="16" width="7" height="32" rx="1"/>',
+coins:'<ellipse cx="24" cy="44" rx="14" ry="5"/><path d="M10 44v6c0 3 6 5 14 5s14-2 14-5v-6"/><ellipse cx="40" cy="20" rx="14" ry="5"/><path d="M26 20v6c0 3 6 5 14 5s14-2 14-5v-6M26 26v6c0 3 6 5 14 5s14-2 14-5v-6"/>',
+court:'<path d="M8 24L32 10l24 14z"/><path d="M14 28v20M24 28v20M40 28v20M50 28v20"/><path d="M8 54h48M10 49h44"/>',
+crane:'<path d="M16 56V10M16 10h38M16 18l8-8M8 56h16"/><path d="M46 10v16"/><rect x="40" y="26" width="12" height="9" rx="1"/><path d="M16 26H8"/>',
+deer:'<path d="M24 26c0-6 4-8 8-8s8 2 8 8l-2 18-6 6-6-6z"/><path d="M27 20l-8-10M21 13h-7M23 16l-2-8M37 20l8-10M43 13h7M41 16l2-8"/><path d="M24 26l-8-2M40 26l8-2"/><circle cx="32" cy="46" r="2" fill="currentColor"/>',
+dna:'<path d="M20 6c0 14 24 18 24 26S20 44 20 58"/><path d="M44 6c0 14-24 18-24 26s24 12 24 26"/><path d="M25 13h14M23 21h18M23 43h18M25 51h14"/>',
+document:'<path d="M18 8h20l10 10v38H18z"/><path d="M38 8v10h10"/><path d="M24 28h18M24 35h18M24 42h10"/><circle cx="42" cy="47" r="5"/>',
+drop:'<path d="M32 6S14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6z"/><path d="M24 42a8 8 0 0 0 8 8"/>',
+ev:'<path d="M8 40l4-12c1-3 3-4 6-4h20c3 0 5 1 6 4l4 12v8H8z"/><path d="M8 40h40"/><circle cx="18" cy="48" r="4"/><circle cx="38" cy="48" r="4"/><path d="M54 40v-10a4 4 0 0 1 4-4v-6M56 14v4M60 14v4"/><path d="M29 28l-4 6h6l-4 6"/>',
+factory:'<path d="M6 54V30l12 8V30l12 8V30l12 8V14h8v40z"/><path d="M4 54h56"/><path d="M44 14V8M50 14V6"/><path d="M12 44h5M24 44h5M36 44h5"/>',
+fireworks:'<path d="M32 30V18M32 30v12M32 30h12M32 30H20M32 30l8-8M32 30l-8 8M32 30l8 8M32 30l-8-8"/><path d="M14 12v6M11 15h6M50 44v6M47 47h6M50 10v6M47 13h6"/><path d="M32 58V48"/>',
+fish:'<path d="M6 32c8-12 22-16 34-10 6 3 10 8 12 10-2 2-6 7-12 10-12 6-26 2-34-10z"/><path d="M52 32l8-8v16z"/><circle cx="20" cy="30" r="1.8" fill="currentColor"/><path d="M30 24c3 5 3 11 0 16"/>',
+forest:'<path d="M16 54V44M32 54V40M48 54V44"/><path d="M16 12L6 44h20z"/><path d="M32 6L20 40h24z"/><path d="M48 12L38 44h20z"/><path d="M4 54h56"/>',
+gazelle:'<path d="M14 30c4-2 10-2 18 0h10c2 0 4-2 6-4l4-8"/><path d="M51 18c-1-4 0-8 2-11M54 18c1-4 3-7 6-9"/><path d="M50 22l6 2"/><path d="M14 30c-3 3-4 6-3 9l2 15M21 38v16M38 34l2 20M44 32l3 22"/><path d="M14 30c0 6 4 8 10 8h14c4 0 6-2 6-6"/>',
+globe:'<circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-8 8-10 16-10 24s2 16 10 24c8-8 10-16 10-24S40 16 32 8z"/><path d="M12 20h40M12 44h40"/>',
+hands:'<path d="M32 30V18"/><path d="M32 22c-6 0-10-4-10-10 6 0 10 4 10 10zM32 20c0-6 4-10 10-10 0 6-4 10-10 10z"/><path d="M6 38l10 4c4 2 8 2 12 2h10M6 38v16l12-2 10 2 12-4 18-12c-2-4-6-4-10-2l-10 6"/>',
+handshake:'<path d="M8 12h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path d="M46 24h10a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-4v7l-8-7H30a4 4 0 0 1-4-4v-4"/><path d="M12 23h20"/>',
+heart:'<path d="M32 54S8 40 8 22c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 18-24 32-24 32z"/><path d="M14 30h10l4-8 6 14 4-6h12"/>',
+house:'<path d="M6 32L32 10l26 22"/><path d="M12 28v26h40V28"/><path d="M27 54V42h10v12"/><path d="M38 17l12 10M44 15l-5 7M49 19l-5 7"/>',
+lake:'<path d="M4 40l14-22 10 14 8-10 14 18"/><path d="M4 48c6-3 10-3 16 0s10 3 16 0 10-3 16 0 6 3 8 2"/><path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/>',
+laptop:'<rect x="14" y="14" width="36" height="24" rx="3"/><path d="M8 46h48l-4-8H12z"/><path d="M27 21h10v10H27z"/><path d="M30 18v3M34 18v3M30 31v3M34 31v3M24 24h3M24 28h3M37 24h3M37 28h3"/>',
+leaf:'<path d="M12 52C12 26 28 10 54 10c0 26-16 42-42 42z"/><path d="M12 52L38 26"/><path d="M24 40h10M30 34V24"/>',
+mangrove:'<path d="M32 8c-10 0-16 6-14 14-6 2-6 10 0 12h28c6-2 6-10 0-12 2-8-4-14-14-14z"/><path d="M32 34v8"/><path d="M32 42c-4 0-10 4-12 12M32 42c4 0 10 4 12 12M32 42v12M32 42c-8 0-16 2-20 10M32 42c8 0 16 2 20 10"/>',
+manta:'<path d="M32 18c-6 0-10 4-14 4-6 0-12-2-14 0 4 6 12 14 22 16l6 16 6-16c10-2 18-10 22-16-2-2-8 0-14 0-4 0-8-4-14-4z"/><path d="M28 18c-1-4-3-6-5-7M36 18c1-4 3-6 5-7"/>',
+map:'<path d="M8 16l14-6 20 6 14-6v38l-14 6-20-6-14 6z"/><path d="M32 18c-6 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-3-9-9-9z"/><circle cx="32" cy="27" r="3"/>',
+microscope:'<path d="M23 7l8 4-8 18-8-4z"/><path d="M19 27l-2 4"/><path d="M30 19c10 2 16 10 14 22"/><path d="M14 54h36M24 54c0-6 6-10 14-10h6"/>',
+mosque:'<path d="M18 34c0-10 6-14 14-20 8 6 14 10 14 20z"/><path d="M32 14V8"/><path d="M14 34h36v20H14z"/><path d="M28 54V44a4 4 0 0 1 8 0v10"/><path d="M56 54V22M53 26h6M56 22l-3-6h6z"/>',
+mosquito:'<ellipse cx="32" cy="38" rx="5" ry="12"/><circle cx="32" cy="22" r="4"/><path d="M32 18l-2-10"/><path d="M28 32c-10-10-20-10-22-4 4 4 12 6 22 6M36 32c10-10 20-10 22-4-4 4-12 6-22 6"/><path d="M28 42l-10 8M36 42l10 8M28 46l-6 12M36 46l6 12"/>',
+mother:'<circle cx="26" cy="14" r="7"/><path d="M12 56c0-16 6-28 14-28 6 0 10 4 12 10"/><circle cx="42" cy="34" r="5"/><path d="M32 56c0-8 4-14 10-14s10 6 10 14"/>',
+oyster:'<path d="M8 36c0-14 12-24 24-24s24 10 24 24"/><path d="M8 36c4 10 14 16 24 16s20-6 24-16"/><path d="M8 36h48"/><circle cx="32" cy="42" r="5"/><path d="M20 16l4 20M32 12v24M44 16l-4 20"/>',
+parliament:'<path d="M14 30a18 18 0 0 1 36 0z"/><path d="M32 12V6"/><path d="M10 30h44"/><path d="M16 34v16M26 34v16M38 34v16M48 34v16"/><path d="M8 54h48"/>',
+people:'<circle cx="32" cy="18" r="7"/><path d="M20 50c0-9 5-16 12-16s12 7 12 16"/><circle cx="14" cy="24" r="5"/><path d="M5 48c0-7 4-12 9-12 3 0 5 1 7 3"/><circle cx="50" cy="24" r="5"/><path d="M59 48c0-7-4-12-9-12-3 0-5 1-7 3"/>',
+phone:'<rect x="14" y="6" width="24" height="44" rx="4"/><path d="M23 44h6"/><circle cx="44" cy="44" r="12"/><path d="M36 52l16-16"/>',
+plane:'<path d="M32 4c3 0 4 4 4 8v12l20 12v6l-20-6v12l6 6v4l-10-3-10 3v-4l6-6V36L8 42v-6l20-12V12c0-4 1-8 4-8z"/>',
+plant:'<path d="M32 54V30"/><path d="M32 36c-10 0-16-6-16-16 10 0 16 6 16 16zM32 30c0-10 6-16 16-16 0 10-6 16-16 16z"/><path d="M14 54h36"/><path d="M52 36s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z"/>',
+port:'<path d="M4 50h56"/><rect x="8" y="38" width="12" height="12"/><rect x="20" y="38" width="12" height="12"/><rect x="14" y="26" width="12" height="12"/><path d="M46 50V12H32M46 12h10M52 12v10"/><rect x="48" y="22" width="8" height="5"/>',
+rain:'<path d="M18 36a10 10 0 0 1 2-20 14 14 0 0 1 27 4 8 8 0 0 1-1 16z"/><path d="M22 44l-3 6M32 44l-3 6M42 44l-3 6M27 53l-2 4M37 53l-2 4"/>',
+school:'<path d="M10 28L32 14l22 14"/><path d="M14 26v26h36V26"/><path d="M28 52V40h8v12"/><path d="M32 14V6l8 3-8 3"/><rect x="19" y="32" width="6" height="6"/><rect x="39" y="32" width="6" height="6"/>',
+shield:'<path d="M32 6l20 8v14c0 14-9 24-20 30C21 52 12 42 12 28V14z"/><path d="M23 31l6 6 12-12"/>',
+ship:'<path d="M6 40h52l-6 12H12z"/><rect x="28" y="30" width="10" height="10"/><rect x="44" y="22" width="8" height="18"/><rect x="13" y="14" width="6" height="26" rx="3"/><rect x="21" y="18" width="5" height="22" rx="2.5"/><path d="M4 58c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2"/>',
+sky:'<path d="M18 42a10 10 0 0 1 2-20 14 14 0 0 1 27 4 8 8 0 0 1-1 16z"/><path d="M33 46l-4 7h6l-4 7"/>',
+solar:'<path d="M10 36l8-16h36l-8 16z"/><path d="M14 28h36M24 20l-4 16M32 20l-4 16M41 20l-4 16"/><path d="M30 36v14M22 50h16"/><circle cx="12" cy="10" r="4"/>',
+sun:'<circle cx="32" cy="32" r="11"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/>',
+teacher:'<rect x="22" y="8" width="36" height="26" rx="2"/><path d="M28 16h16M28 22h22"/><circle cx="14" cy="24" r="6"/><path d="M4 56c0-12 4-20 10-20 4 0 7 2 9 6l9-6"/>',
+tiger:'<path d="M32 54c-12 0-20-8-20-20 0-10 8-16 20-16s20 6 20 16c0 12-8 20-20 20z"/><path d="M14 26c-3-4-3-8-1-11l7 6M50 26c3-4 3-8 1-11l-7 6"/><circle cx="25" cy="32" r="2" fill="currentColor"/><circle cx="39" cy="32" r="2" fill="currentColor"/><path d="M29 41h6l-3 3z"/><path d="M32 18v6M26 19l2 5M38 19l-2 5M12 34h6M46 34h6M13 41h5M46 41h5"/>',
+tooth:'<path d="M20 10c-8 0-12 6-12 14 0 10 6 14 8 22 1 6 2 10 6 10 5 0 4-14 10-14s5 14 10 14c4 0 5-4 6-10 2-8 8-12 8-22 0-8-4-14-12-14-5 0-8 3-12 3s-7-3-12-3z"/><path d="M54 4v6M51 7h6"/>',
+train:'<path d="M6 44h40c8 0 12-4 14-10-4-8-14-12-26-12H6z"/><path d="M6 32h30"/><path d="M42 26l8 5"/><path d="M4 52h56"/><path d="M14 52l4-8M34 52l4-8"/>',
+tree:'<path d="M32 58V30"/><path d="M32 40l-8-6M32 36l7-5"/><path d="M32 6c-10 0-16 8-14 16-6 2-8 10-2 14 4 4 10 2 16 0 6 2 12 4 16 0 6-4 4-12-2-14 2-8-4-16-14-16z"/>',
+vaccine:'<path d="M44 8l12 12M50 14l-8 8"/><path d="M42 18l4 4-22 22h-8v-8z"/><path d="M16 48l-8 8"/><path d="M30 26l4 4M24 32l4 4"/>',
+wave:'<path d="M4 26c6-8 12-8 18 0s12 8 18 0 12-8 18 0"/><path d="M4 38c6-8 12-8 18 0s12 8 18 0 12-8 18 0"/><path d="M4 50c6-8 12-8 18 0s12 8 18 0 12-8 18 0"/>',
+whale:'<path d="M6 36c4-10 20-14 34-10 8 2 12 8 14 4 1-2 4-6 6-6-1 4-2 8-4 10 2 2 4 6 4 8-2 0-5-3-6-4-4 8-16 12-28 10C14 46 6 42 6 36z"/><circle cx="18" cy="34" r="1.6" fill="currentColor"/><path d="M22 18c0-4 2-6 2-10M24 18c2-3 5-4 6-8M22 18c-2-3-5-4-6-8"/>'
+};
+const WHUE={Politics:262,Education:212,Environment:152,Infrastructure:28,Science:192,Economics:44,Technology:232,Health:338,Diplomacy:286,Humanitarian:12};
+function whash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function wrng(s){var a=whash(s);return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let wartN=0;
+function wArt(seed,icon,cat,w,h){
+  var R=wrng(seed),u='wm'+(++wartN),b=WHUE[cat]==null?262:WHUE[cat];
+  var h1=(b+R()*44-22+360)%360,h2=(h1+28+R()*56)%360,h3=(h1+150+R()*80)%360;
+  var ang=R()*Math.PI*2,x1=50+Math.cos(ang)*50,y1=50+Math.sin(ang)*50;
+  var s='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>'+
+  '<linearGradient id="'+u+'b" x1="'+x1.toFixed(1)+'%" y1="'+y1.toFixed(1)+'%" x2="'+(100-x1).toFixed(1)+'%" y2="'+(100-y1).toFixed(1)+'%"><stop offset="0" stop-color="hsl('+h1.toFixed(0)+',68%,40%)"/><stop offset=".55" stop-color="hsl('+((h1+h2)/2).toFixed(0)+',72%,52%)"/><stop offset="1" stop-color="hsl('+h2.toFixed(0)+',80%,66%)"/></linearGradient>'+
+  '<radialGradient id="'+u+'g"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="'+u+'c"><stop offset="0" stop-color="hsl('+h3.toFixed(0)+',95%,75%)" stop-opacity=".8"/><stop offset="1" stop-color="hsl('+h3.toFixed(0)+',95%,75%)" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="'+w+'" height="'+h+'" fill="url(#'+u+'b)"/>';
+  var m=Math.min(w,h);
+  for(var i=0;i<3;i++){s+='<circle cx="'+(R()*w).toFixed(0)+'" cy="'+(R()*h).toFixed(0)+'" r="'+(m*(.35+R()*.45)).toFixed(0)+'" fill="url(#'+u+(i===1?'c':'g')+')" opacity="'+(.35+R()*.4).toFixed(2)+'"/>'}
+  var ox=R()<.5?R()*w*.25:w*(.75+R()*.25),oy=R()*h;
+  s+='<g fill="none" stroke="#fff">';for(i=1;i<6;i++)s+='<circle cx="'+ox.toFixed(0)+'" cy="'+oy.toFixed(0)+'" r="'+(m*.2*i).toFixed(0)+'" stroke-width="'+(m*.006+.3).toFixed(2)+'" opacity="'+(.32-i*.05).toFixed(2)+'"/>';s+='</g>';
+  for(i=0;i<9;i++)s+='<circle cx="'+(R()*w).toFixed(0)+'" cy="'+(R()*h).toFixed(0)+'" r="'+(m*(.005+R()*.013)).toFixed(1)+'" fill="#fff" opacity="'+(.4+R()*.55).toFixed(2)+'"/>';
+  var ix=w/2+(R()-.5)*w*.22,iy=h/2+(R()-.5)*h*.12,rr=m*.31,sc=rr*1.25/64;
+  s+='<circle cx="'+ix.toFixed(1)+'" cy="'+iy.toFixed(1)+'" r="'+(rr*1.5).toFixed(1)+'" fill="url(#'+u+'g)" opacity=".5"/>'+
+     '<circle cx="'+ix.toFixed(1)+'" cy="'+iy.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".55" stroke-width="'+(m*.008+.4).toFixed(2)+'"/>';
+  var g='<g transform="translate('+(ix-32*sc).toFixed(1)+' '+(iy-32*sc).toFixed(1)+') scale('+sc.toFixed(3)+')" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+  s+=g+'<g stroke="hsl('+h3.toFixed(0)+',100%,88%)" stroke-width="8" opacity=".35" color="hsl('+h3.toFixed(0)+',100%,88%)">'+(WI[icon]||WI.globe)+'</g><g stroke="#fff" stroke-width="3.2" color="#fff">'+(WI[icon]||WI.globe)+'</g></g></svg>';
+  return s;
+}
+const MONS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const wDate=(d,long)=>{const p=String(d).split('-'),m=MONS[+p[1]-1]||'';return p.length<3?m+' '+p[0]:(+p[2])+' '+(long?m:m.slice(0,3))+' '+p[0]};
 let wnLoading=false;
-function loadWorld(){if(D.wn||wnLoading)return;wnLoading=true;const sc=document.createElement('script');sc.src='world/articles.js';
-  sc.onload=()=>{D.wn=(window.MS_ARTICLES||[]).map(w=>{const c=w.countries||[w.country];return {id:'w-'+w.id,wid:w.id,world:true,title:w.headline,summary:w.sub,cat:'World',wcat:w.category,cont:w.continent,ctrys:c,region:c.length>2?c.slice(0,-1).join(', ')+' & '+c[c.length-1]:c.join(' & '),month:w.date.length===7,at:Date.parse(w.date.length===7?w.date+'-15':w.date),txt:norm([w.headline,w.sub,c.join(' '),w.category,w.continent,w.sum.map(x=>x[1]).join(' ')].join(' '))}});if(route()==='explore'&&!typing())render()};
+function loadWorld(){if(D.wn||wnLoading)return;wnLoading=true;
+  const ph=document.createElement('script');ph.src='world/photos.js';document.head.append(ph);
+  const sc=document.createElement('script');sc.src='world/articles.js';
+  sc.onload=()=>{D.wn=(window.MS_ARTICLES||[]).map(a=>{const c=a.countries||[a.country];return {id:'w-'+a.id,wid:a.id,world:true,raw:a,title:a.headline,summary:a.sub,cat:'World',wcat:a.category,cont:a.continent,ctrys:c,region:c.length>2?c.slice(0,-1).join(', ')+' & '+c[c.length-1]:c.join(' & '),date:a.date,month:a.date.length===7,at:Date.parse(a.date.length===7?a.date+'-15':a.date),txt:norm([a.headline,a.sub,c.join(' '),a.category,a.continent,a.sum.map(x=>x[1]).join(' ')].join(' '))}}).sort((x,y)=>y.at-x.at);if(!typing())render()};
   sc.onerror=()=>{D.wn=[];wnLoading=false};document.head.append(sc)}
+const wPhoto=x=>{const p=(window.MS_PHOTOS||{})[x.wid];return p&&p.src?p:null};
+const wFlags=x=>x.ctrys.map(c=>WFLAG[c]||'🌐').join('');
+function wCover(x){const p=wPhoto(x);return p?`<img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy">${p.credit?`<span class="wil">Photo: ${esc(p.credit)}</span>`:''}`:wArt(x.wid+'|cover',x.raw.cover,x.wcat,320,180)+'<span class="wil">Illustration</span>'}
+function wCard(x){return `<article class="card wc"><button class="cimg wcov" data-a="wopen" data-id="${esc(x.wid)}" tabindex="-1" aria-hidden="true">${wCover(x)}<span class="wtg">${esc(x.wcat)}</span></button><div class="cb"><div class="meta"><span class="wcty"><b aria-hidden="true">${wFlags(x)}</b>${esc(x.region)}</span><time datetime="${esc(x.date)}" class="mut">${wDate(x.date)}</time></div><h3><button data-a="wopen" data-id="${esc(x.wid)}">${esc(x.title)}</button></h3><button class="rdb" data-a="wopen" data-id="${esc(x.wid)}" aria-label="Read: ${esc(x.title)}">Read ${ic('arrow')}</button></div></article>`}
 async function loadYt(){try{const {data,error}=await sb.rpc('yt_status');D.yt=error?{configured:false,missing:true}:data||{configured:false}}catch(e){D.yt={configured:false,missing:true}}}
-async function ytFetch(qs){if(!D.yt.configured||!qs)return;const k=qs.toLowerCase();if(D.ytRes[k]&&!D.ytRes[k].error)return;D.ytRes[k]={loading:true};render();
-  try{const r=await q(sb.rpc('yt_search',{q:qs}));D.ytRes[k]={items:(r||[]).filter(v=>ytId(v.id))}}catch(e){D.ytRes[k]={error:ferr(e)}}if(route()==='explore'&&!typing())render()}
+async function ytFetch(qs){if(!D.yt.configured||!qs)return;const k=qs.toLowerCase();if(D.ytRes[k]&&!D.ytRes[k].error)return;D.ytRes[k]={loading:true};if(!typing())render();
+  try{const r=await q(sb.rpc('yt_search',{q:qs}));D.ytRes[k]={items:(r||[]).filter(v=>ytId(v.id))}}catch(e){D.ytRes[k]={error:ferr(e)}}if(route()==='home'&&!typing())render()}
 const TOOLS=[{m:/youtube|channel|vlog|stream|creator|subscriber|thumbnail|shorts|video edit|editing|content creat/i,title:'Tools for creators',items:[
   ['YouTube Studio','Free','See your channel’s views, audience and comments, and upload videos.','https://studio.youtube.com'],
   ['Canva','Free plan · paid upgrades','Design thumbnails and channel art from ready-made templates.','https://www.canva.com'],
@@ -1119,6 +1295,25 @@ const TOOLS=[{m:/youtube|channel|vlog|stream|creator|subscriber|thumbnail|shorts
   ['Google Trends','Free','See what people are searching for right now.','https://trends.google.com']]}];
 function toolsFor(qs){const t=TOOLS.find(x=>x.m.test(qs||''));if(!t)return '';
   return `<section class="sec"><div class="sh"><h2>${t.title}</h2><span class="mut">Free and paid</span></div><div class="tl">${t.items.map(([n,p,d,u])=>`<a class="tc" href="${u}" target="_blank" rel="noopener noreferrer"><em class="${/^Free$/.test(p)?'fr':''}">${p}</em><b>${n}</b><span>${d}</span></a>`).join('')}</div><p class="mut" style="margin-top:8px;font-size:13px">Links open the tool’s own website. Plans and prices can change, so check there before paying.</p></section>`}
+
+// What kinds of videos may appear. A search about a topic always allows that topic.
+const TYPES={
+  games:{l:'Games',re:/\b(gaming|gameplay|gamers?|video games?|minecraft|fortnite|roblox|gta|call of duty|valorant|pubg|free ?fire|among us|zelda|pok[eé]mon|mario|xbox|playstation|ps5|nintendo|let'?s play|walkthrough|speedrun|esports?)\b/i,qre:/\b(games?|gaming|gameplay|gamers?|minecraft|fortnite|roblox|gta|call of duty|valorant|pubg|free ?fire|among us|zelda|pok[eé]mon|mario|xbox|playstation|ps5|nintendo|esports?|speedrun)\b/i,cat:['20']},
+  politics:{l:'Politics',re:/\b(politics|political|politician\w*|elections?|government|parliament|senate|congress|prime minister|presidential|campaign|voting|democrats?|republicans?)\b/i,qre:/\b(politic\w*|elections?|government|parliament|senate|congress|minister|president\w*|campaign|vot(e|ing)|policy|democra\w*|republican\w*)\b/i,cat:[]},
+  fun:{l:'Fun videos',re:/\b(funny|pranks?|comedy|comedian|memes?|try not to laugh|fails|skit)\b/i,qre:/\b(fun|funny|pranks?|comedy|memes?|laugh)\b/i,cat:['23']},
+  cartoons:{l:'Cartoons',re:/\b(cartoons?|animation|animated|anime|for kids|nursery rhymes?|peppa|cocomelon|spongebob)\b/i,qre:/\b(cartoons?|animation|animated|anime|kids)\b/i,cat:[]}};
+const TIP_RE=/\b(how to|tips?|tutorial|guide|beginners?|grow|explained|learn)\b/i;
+const VPDEF={games:false,politics:true,fun:true,cartoons:false,hideV:{},hideC:{}};
+function getVP(){const b=(me()&&D.prefs.vid)||ls.get('vprefs',null)||{};return {...VPDEF,...b,hideV:{...(b.hideV||{})},hideC:{...(b.hideC||{})}}}
+function setVP(v,quiet){ls.set('vprefs',v);if(me()){D.prefs.vid=v;savePrefs(quiet?'':'Video preferences saved')}else if(!quiet)toast('Video preferences saved on this device')}
+const vTypes=v=>{const t=dec(v.title)+' '+dec(v.channel);return Object.keys(TYPES).filter(k=>TYPES[k].cat.includes(String(v.categoryId))||TYPES[k].re.test(t))};
+const qAllows=(k,qs)=>TYPES[k].qre.test(qs||'');
+function vAllowed(v,qs,vp){vp=vp||getVP();if(vp.hideV[v.id]||(v.channelId&&vp.hideC[v.channelId]))return false;return vTypes(v).every(k=>vp[k]||qAllows(k,qs))}
+const baseScore=v=>{const vw=+v.views||0,lk=+v.likes||0,age=Math.max(0,(now()-(Date.parse(v.published)||now()))/DAY/365);return Math.log(vw+10)*(1+25*lk/Math.max(vw,1))/Math.pow(age+1,.35)};
+function persScore(v,P){if(!P)return 0;let s=0;const c=P.chans&&P.chans[v.channelId];if(c)s+=Math.min(1,.55+.15*c.n);const cats=P.cats||{},tot=Object.values(cats).reduce((a,b)=>a+b,0)||1;s+=.9*((cats[v.categoryId]||0)/tot);let m=0;norm(dec(v.title)).split(' ').forEach(t=>{if(P.words&&P.words[t])m++});s+=.35*Math.min(1,m/3);return s}
+function toastAct(m,acts){const t=document.createElement('div');t.className='toast ta';const sp=document.createElement('span');sp.textContent=m;t.append(sp);acts.forEach(([l,f])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{t.remove();f()};t.append(b)});$('#toasts').append(t);setTimeout(()=>t.remove(),7000)}
+const rerenderVids=()=>{if($('#dd'))ddRender();if(!typing())render()};
+const vxBtn=(v,cls)=>`<button class="${cls}" data-a="vhide" data-id="${ytId(v.id)}" data-ch="${esc(v.channelId||'')}" data-t="${esc(dec(v.title))}" data-cn="${esc(dec(v.channel))}" aria-label="Not interested: ${esc(dec(v.title))}">${ic('x')}</button>`;
 function ytSection(){const qs=U.ytq;
   if(!D.yt.configured){return isAdmin()&&qs?`<section class="sec"><div class="demo" role="note">${ic('play')}<span><b>Videos are off.</b> Connect YouTube in the <a href="#admin" data-a="adapi">Admin dashboard under Integration</a> to show videos and Deeper Dive here.</span></div></section>`:''}
   if(!qs)return '';
@@ -1128,11 +1323,10 @@ function ytSection(){const qs=U.ytq;
   let body;
   if(!r||r.loading)body=`<div class="vrow">${Array.from({length:4},()=>'<div class="vc"><div class="ph0 sk" style="height:auto"></div></div>').join('')}</div>`;
   else if(r.error)body=`<p class="mut">${esc(r.error)} <button class="lkb" data-a="ytretry" data-id="${esc(qs)}">Try again</button></p>`;
-  else if(!r.items.length)body='<p class="empty">No videos found for this search.</p>';
-  else body=`<div class="vrow">${r.items.map(v=>`<a class="vc" href="https://www.youtube.com/watch?v=${ytId(v.id)}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<div class="ph0"></div>'}<b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small></a>`).join('')}</div>`;
+  else{const vp=getVP(),L=r.items.filter(v=>vAllowed(v,qs,vp)).slice(0,10);
+    body=L.length?`<div class="vrow">${L.map(v=>`<div class="vc"><a href="https://www.youtube.com/watch?v=${ytId(v.id)}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<div class="ph0"></div>'}<b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small></a>${vxBtn(v,'vx')}</div>`).join('')}</div>`:'<p class="empty">No videos match your search and video settings.</p>'}
   return `<section class="sec">${head}${body}</section>`}
-const DIVE_STEPS=['Searching YouTube for related videos','Checking each video’s audience','Comparing likes with views','Finding tips and tutorials','Picking the best for you'];
-// Flowing ribbon waves for Deeper Dive: thin glowing lines that drift sideways and rise and fall smoothly
+const DIVE_STEPS=['Searching YouTube for related videos','Checking each video’s audience','Comparing likes with views','Matching what you like','Picking the best for you'];
 function waveFx(cv){
   const ctx=cv.getContext('2d');if(!ctx)return {calm(){},stop(){}};
   let raf=0,run=true,energy=1,target=1,last=performance.now(),tt=0;
@@ -1165,23 +1359,75 @@ function waveFx(cv){
     if(!reduce)raf=requestAnimationFrame(draw)}
   if(reduce)draw(performance.now());else raf=requestAnimationFrame(draw);
   return {calm(){target=.3;if(reduce)draw(performance.now())},stop(){run=false;cancelAnimationFrame(raf)}}}
-async function sDive(qs){const tok=Symbol();U.sheet=['dive',tok];let res=null,err=null;
-  const row=v=>{const id=ytId(v.id);if(!id)return '';const yrs=v.published?ago(Date.parse(v.published)):'';return `<a class="dvr" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<span></span>'}<span><b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small><small>${num(v.views)} views${v.likes!=null?' · '+num(v.likes)+' likes':''}${yrs?' · '+yrs:''}</small></span></a>`};
-  openSheet(`${hd('Deeper Dive')}<div class="dvw" id="dvw"><canvas id="dvc" aria-hidden="true"></canvas><div class="dvcap"><b>“${esc(qs)}”</b><span id="dvs" role="status" aria-live="polite">${DIVE_STEPS[0]}…</span></div></div><div id="dvout"></div>`);
-  const fx=waveFx($('#dvc')),alive=()=>U.sheet&&U.sheet[1]===tok;
+
+// ----- full-screen Deeper Dive -----
+let DD=null;
+function ddOpen(qs){ddClose();const tok=Symbol();DD={q:qs,res:null,err:null,tok};
+  const el=document.createElement('div');el.id='dd';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Deeper Dive');
+  el.innerHTML=`<div class="ddw" id="ddw"><canvas id="dvc" aria-hidden="true"></canvas><div class="ddtop"><span class="ddbr">${ic('spark')}Deeper Dive</span><button class="ddx" data-a="ddclose" aria-label="Close Deeper Dive">${ic('x')}</button></div><div class="ddcap"><b>“${esc(qs)}”</b><span id="dvs" role="status" aria-live="polite">${DIVE_STEPS[0]}…</span></div></div><div class="ddbody"><div class="wrap" id="dvout"></div></div>`;
+  document.body.append(el);document.body.style.overflow='hidden';
+  DD.fx=waveFx($('#dvc'));setTimeout(()=>{const b=el.querySelector('.ddx');b&&b.focus()},60);
+  ddRun(tok)}
+async function ddRun(tok){const qs=DD.q,alive=()=>DD&&DD.tok===tok;
   const cap=t=>{const e=$('#dvs');if(!e)return;e.classList.add('fade');setTimeout(()=>{e.textContent=t;e.classList.remove('fade')},240)};
-  const p=sb.rpc('yt_dive',{q:qs}).then(r=>{if(r.error)err=ferr(r.error);else res=r.data||{checked:0,top:[],tips:[]}},e=>{err=ferr(e)});
-  const minEnd=performance.now()+3600;let i=0;
-  while(!(res||err)||performance.now()<minEnd){await sleep(900);if(!alive()){fx.stop();return}if(err)break;if(i<DIVE_STEPS.length-1){i++;cap(DIVE_STEPS[i]+'…')}}
-  await p;if(!alive()){fx.stop();return}
-  fx.calm();$('#dvw').classList.add('done');
-  if(err){cap('We couldn’t finish this Deeper Dive');$('#dvout').innerHTML=`<p class="err">${esc(err)}</p>`;return}
-  cap(`Checked ${res.checked} videos`);
-  $('#dvout').innerHTML=`<p class="mut">Ranked by how many people watched, how many liked them compared with views, and how recent they are.</p>
-    <h3 style="margin:16px 0 4px">Most watched and best rated</h3>${(res.top||[]).map(row).join('')||'<p class="empty">Nothing found.</p>'}
-    ${(res.tips||[]).length?`<h3 style="margin:18px 0 4px">Tips and tutorials</h3>${res.tips.map(row).join('')}`:''}
-    <p class="mut" style="margin-top:12px;font-size:13px">Results from YouTube. Videos open on YouTube.</p>`;
-  $('#dvout').classList.add('dvin')}
+  const p=sb.rpc('yt_dive',{q:qs}).then(r=>{if(!alive())return;if(r.error)DD.err=ferr(r.error);else DD.res=r.data||{}},e=>{if(alive())DD.err=ferr(e)});
+  const minEnd=performance.now()+3800;let i=0;
+  while(alive()&&(!(DD.res||DD.err)||performance.now()<minEnd)){await sleep(900);if(!alive())return;if(DD.err)break;if(i<DIVE_STEPS.length-1){i++;cap(DIVE_STEPS[i]+'…')}}
+  await p;if(!alive())return;
+  DD.fx.calm();$('#ddw').classList.add('done');
+  if(DD.err){cap('We couldn’t finish this Deeper Dive');$('#dvout').innerHTML=`<p class="err" style="margin-top:16px">${esc(DD.err)}</p>`;return}
+  const n=(DD.res.items||[]).length||DD.res.checked||0;cap(`Checked ${n} videos`);ddRender();$('#dvout').classList.add('dvin')}
+function ddClose(){if(DD&&DD.fx)DD.fx.stop();DD=null;const el=$('#dd');if(el){el.remove();document.body.style.overflow=''}}
+function ddRow(x,why){const v=x.v,id=ytId(v.id),P=ls.get('ytp',null);const reason=why&&P?(P.chans&&P.chans[v.channelId]?'From a channel you follow':'Like videos you’ve liked'):'';
+  return `<div class="dvr2"><a class="dvr" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<span class="ph0"></span>'}<span><b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small><small>${num(v.views)} views${v.likes!=null?' · '+num(v.likes)+' likes':''}${v.published?' · '+ago(Date.parse(v.published)):''}</small>${reason?`<em class="why">${reason}</em>`:''}</span></a>${vxBtn(v,'vx2')}</div>`}
+function ddRender(){if(!DD||!DD.res||!$('#dvout'))return;const qs=DD.q,vp=getVP(),P=ls.get('ytp',null);
+  const all=(DD.res.items||[...(DD.res.top||[]),...(DD.res.tips||[])]).filter(v=>ytId(v.id));
+  const hid={};const ok=all.filter(v=>{if(vp.hideV[v.id]||(v.channelId&&vp.hideC[v.channelId]))return false;const bad=vTypes(v).filter(k=>!vp[k]&&!qAllows(k,qs));bad.forEach(k=>hid[k]=(hid[k]||0)+1);return !bad.length});
+  const mx=Math.max(1e-9,...ok.map(baseScore));
+  const sc=ok.map(v=>({v,b:baseScore(v)/mx,p:persScore(v,P)}));
+  const used=new Set(),take=(arr,n)=>arr.filter(x=>!used.has(x.v.id)).slice(0,n).map(x=>(used.add(x.v.id),x));
+  const fy=P?take(sc.filter(x=>x.p>=.25).sort((a,b)=>b.b*(1+1.4*b.p)-a.b*(1+1.4*a.p)),6):[];
+  const best=take([...sc].sort((a,b)=>b.b*(1+.5*b.p)-a.b*(1+.5*a.p)),6);
+  const tips=take(sc.filter(x=>TIP_RE.test(dec(x.v.title))).sort((a,b)=>b.b-a.b),6);
+  const hn=Object.entries(hid).map(([k,n])=>n+' '+TYPES[k].l.toLowerCase().replace(/s$/,'')+(n>1?' videos':' video')).join(', ');
+  const chips=`<div class="ddchips" role="group" aria-label="Topics to include">${Object.keys(TYPES).map(k=>{const forced=qAllows(k,qs);return `<button aria-pressed="${!!vp[k]||forced}" data-a="vtog" data-id="${k}" ${forced?'disabled title="Included because of your search"':''}>${TYPES[k].l}</button>`}).join('')}</div>`;
+  $('#dvout').innerHTML=`${chips}
+    ${hn?`<p class="mut" style="margin-top:8px">Hidden because they don’t match your search: ${esc(hn)}. Tap a topic above to include it.</p>`:''}
+    ${!P&&D.yt.client_id?`<p class="mut" style="margin-top:8px"><button class="lkb" data-a="ytconnect">Connect your YouTube</button> so videos you’ll like come first.</p>`:''}
+    ${fy.length?`<h3 class="ddh3">Picked for you</h3>${fy.map(x=>ddRow(x,true)).join('')}`:''}
+    <h3 class="ddh3">Most watched and best rated</h3>${best.map(x=>ddRow(x)).join('')||'<p class="empty">Nothing left to show. Try including more topics above.</p>'}
+    ${tips.length?`<h3 class="ddh3">Tips and tutorials</h3>${tips.map(x=>ddRow(x)).join('')}`:''}
+    <p class="mut" style="margin:18px 0 30px;font-size:13px">Ranked by how many people watched, how many liked them compared with views, and how recent they are${P?', plus what you like on YouTube':''}. Tap × on a video you don’t want and we’ll hide it. Results from YouTube; videos open on YouTube.</p>`}
+// ----- Connect YouTube (reads likes and subscriptions once, keeps a summary on this device) -----
+function loadGis(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=()=>ok();sc.onerror=()=>no(new Error('Couldn’t load Google sign-in. Check your connection.'));document.head.append(sc)})}
+const STOP=new Set('the and for with that this from your you are was what how why when who will have has into over just more most best new video videos official full part live episode about after before they them their than then like make made get got can our out all one two not but its it’s'.split(' '));
+async function ytConnect(){if(!D.yt.client_id)return toast('Connecting YouTube isn’t set up yet.',1);
+  try{await loadGis()}catch(e){return toast(e.message,1)}
+  try{const tc=google.accounts.oauth2.initTokenClient({client_id:D.yt.client_id,scope:'https://www.googleapis.com/auth/youtube.readonly',callback:r=>{if(!r||r.error||!r.access_token)return toast('YouTube wasn’t connected.',1);ytLearn(r.access_token)},error_callback:()=>toast('YouTube wasn’t connected.',1)});tc.requestAccessToken()}catch(e){toast('Couldn’t start Google sign-in.',1)}}
+async function ytLearn(tok){toast('Learning what you like on YouTube…');
+  const get=async u=>{const r=await fetch('https://www.googleapis.com/youtube/v3/'+u,{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw new Error(String(r.status));return r.json()};
+  let likes=[],subs=[];
+  try{likes=(await get('videos?part=snippet&myRating=like&maxResults=50')).items||[]}catch(e){}
+  try{subs=(await get('subscriptions?part=snippet&mine=true&maxResults=50&order=relevance')).items||[]}catch(e){}
+  try{google.accounts.oauth2.revoke(tok,()=>{})}catch(e){}
+  if(!likes.length&&!subs.length)return toast('We couldn’t read your YouTube likes or subscriptions. Check that your account allows it and try again.',1);
+  const P={at:now(),nL:likes.length,nS:subs.length,cats:{},chans:{},words:{}};
+  likes.forEach(v=>{const sn=v.snippet||{};if(sn.categoryId)P.cats[sn.categoryId]=(P.cats[sn.categoryId]||0)+1;if(sn.channelId){const c=P.chans[sn.channelId]||{n:0,name:sn.channelTitle||''};c.n+=1;P.chans[sn.channelId]=c}
+    norm(sn.title).split(' ').forEach(t=>{if(t.length>3&&!STOP.has(t)&&!/^\d+$/.test(t))P.words[t]=(P.words[t]||0)+1})});
+  subs.forEach(x=>{const sn=x.snippet||{},id=sn.resourceId&&sn.resourceId.channelId;if(id){const c=P.chans[id]||{n:0,name:sn.title||''};c.n+=2;P.chans[id]=c}});
+  P.words=Object.fromEntries(Object.entries(P.words).sort((a,b)=>b[1]-a[1]).slice(0,60));
+  ls.set('ytp',P);rerenderVids();toast(`Connected. Deeper Dive now learns from ${likes.length} liked videos and ${subs.length} channels you follow.`)}
+function ytDisconnect(){ls.set('ytp',null);rerenderVids();toast('YouTube disconnected. Your summary was deleted from this device.')}
+function vidPrefs(){const vp=getVP(),P=ls.get('ytp',null),cid=D.yt.client_id;const hv=Object.entries(vp.hideV),hc=Object.entries(vp.hideC);
+  return `<section class="panel sec" id="vprefs"><h2>Videos and Deeper Dive</h2><p class="mut" style="margin:6px 0 4px">Choose what can appear in video results and Deeper Dive. A search about a topic always includes it, so searching “minecraft” still shows game videos.</p>
+  ${Object.keys(TYPES).map(k=>`<label class="sw">${TYPES[k].l}<input type="checkbox" role="switch" data-c="vp" value="${k}" ${vp[k]?'checked':''}></label>`).join('')}
+  <h3 style="margin:16px 0 6px">Your YouTube</h3>
+  ${P?`<p class="mut">Connected on this device. Deeper Dive learns from ${P.nL} liked videos and ${P.nS} channels you follow. Updated ${ago(P.at).toLowerCase()}.</p><div class="acts" style="margin-top:8px"><button class="btn ln" data-a="ytconnect">Refresh</button><button class="btn ln" data-a="ytdisc">Disconnect</button></div>`
+   :cid?`<p class="mut">Connect your YouTube account so Deeper Dive puts videos you’ll like first. We read your liked videos and subscriptions once, keep only a short summary on this device, and don’t keep access to your account. YouTube doesn’t share watch history with apps.</p><div class="acts" style="margin-top:8px"><button class="btn" data-a="ytconnect">${ic('play')}Connect YouTube</button></div>`
+   :`<p class="mut">${isAdmin()?'Add a Google sign-in client ID in the <a href="#admin" data-a="adapi">Admin dashboard under Integration</a> to turn this on.':'Connecting a YouTube account isn’t available yet.'}</p>`}
+  <h3 style="margin:16px 0 6px">Hidden</h3>
+  ${hv.length||hc.length?`<div class="ul">${hc.map(([id,n])=>`<div class="li hidr"><span><b>${esc(n)}</b><small>Channel</small></span><button class="btn sm ln" data-a="vshow" data-id="c:${esc(id)}">Show again</button></div>`).join('')}${hv.map(([id,n])=>`<div class="li hidr"><span><b>${esc(n)}</b><small>Video</small></span><button class="btn sm ln" data-a="vshow" data-id="v:${esc(id)}">Show again</button></div>`).join('')}</div><p style="margin-top:8px"><button class="lkb" data-a="vclear">Show everything again</button></p>`:'<p class="mut">Nothing hidden. Tap × on a video to hide it.</p>'}
+  </section>`}
 
 // ---------- views ----------
 function vSetup(){
@@ -1195,61 +1441,90 @@ function vSetup(){
   <div id="cfgout" hidden><label class="f">Your config.js text<textarea id="cfgtext" readonly style="min-height:90px;font-family:ui-monospace,monospace;font-size:14px"></textarea></label><div class="acts"><button type="button" class="btn" data-a="copycfg">${ic('copy')}Copy config.js text</button></div><p class="mut">Now in GitHub: Add file → Create new file → name it <b>config.js</b> → paste → Commit changes. Wait one minute, then reload this page.</p></div></form>
   <p class="mut sec">This publishable key is meant to be public. The database’s security rules protect your data. Never paste your secret key or your GNews key into a file.</p></div>`}`}
 
+const SORTS=[['latest','Latest','clock'],['local','Local','pin'],['oldest','Oldest','old'],['foryou','For You','spark']];
+function sortList(L){const loc=getLoc(),srt=U.exSort,isLoc=x=>!!loc&&((x.ctrys||[]).includes(loc)||x.region===loc);
+  if(srt==='oldest')return L.sort((a,b)=>a.at-b.at);
+  if(srt==='local')return L.sort((a,b)=>(isLoc(b)-isLoc(a))||(b.at-a.at));
+  if(srt==='foryou'){const h=hist(),pc=me()?D.prefs.cats:[],wt=x=>1+(h.cat[x.world?x.wcat:x.cat]||0)+3*(pc.includes(x.cat)?1:0)+((x.ctrys||[x.region]).reduce((n,c)=>n+(h.ctry[c]||0),0));
+    return L.map(x=>[x,wt(x)/Math.pow((now()-x.at)/DAY+3,.5)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+  return L.sort((a,b)=>b.at-a.at)}
 function vHome(){
+  const u=me(),qq=norm(U.q),res=!!qq||U.exCat!=='All';
+  if(qq||!res)loadWorld();
+  return `<section class="hero${res?' sm':''}"><div class="wrap"><div class="brand">${mark()}My Signal</div>${res?'':`<div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div>
+  <h1>${u?'Hello, '+esc(u.name.split(' ')[0])+'. ':''}News, announcements and discussions in one place.</h1>
+  <p>${u&&D.prefs.cats.length?'Your feed shows '+D.prefs.cats.join(', ')+' news.':'Search news, World News, videos and discussions. No account needed to browse.'}</p>`}
+  <form class="srch" data-f="search" role="search">${ic('search')}<label class="sr" for="eq">Search</label><input id="eq" name="q" value="${esc(U.q)}" placeholder="Search news, countries, topics or videos" autocomplete="off" enterkeyhint="search" data-c="q">${U.q?'<button type="button" class="ib" data-a="clearq" aria-label="Clear search">'+ic('x')+'</button>':''}<button class="go" aria-label="Search">${ic('arrow')}</button></form>
+  ${res?`<div class="sortc" role="group" aria-label="Sort results">${SORTS.map(([k,l,i])=>`<button aria-pressed="${U.exSort===k}" data-a="exsort" data-id="${k}">${ic(i)}${l}</button>`).join('')}</div>`:''}
+  </div></section>${res?homeResults():homeFeed()}`}
+function homeResults(){
+  const qq=norm(U.q),loc=getLoc();
+  let a=live().filter(x=>(U.exCat==='All'||x.cat===U.exCat)&&(U.exSrc==='all'||(U.exSrc==='team')===(x.origin==='team')));
+  if(U.exCat==='Local'&&loc)a=a.filter(x=>!x.region||x.region===loc);
+  if(qq)a=a.filter(x=>norm(x.title+' '+x.summary+' '+x.source+' '+x.region).includes(qq));
+  const words=qq.split(' ').filter(Boolean);
+  const wn=qq&&U.exSrc!=='team'&&U.exCat==='All'&&D.wn?D.wn.filter(x=>words.every(t=>x.txt.includes(t))):[];
+  const L=sortList([...a,...wn]);
+  const th=qq?D.ths.filter(t=>norm(t.title+' '+t.body).includes(qq)):[];
+  const h=hist(),noHist=!Object.keys(h.cat).length&&!(me()&&D.prefs.cats.length);
+  return `<div class="wrap"><div class="rh"><h2>${qq?'Results for “'+esc(U.q)+'”':esc(U.exCat)+' news'}</h2><button class="lkb" data-a="clearq">${qq?'Clear search':'Back to Home'}</button></div>
+  ${U.exSort==='local'&&loc&&qq&&!L.some(x=>(x.ctrys||[]).includes(loc)||x.region===loc)?`<p class="mut">No results from ${esc(loc)} for this search, so these are the latest from everywhere.</p>`:''}
+  ${U.exSort==='local'&&!loc?`<p class="mut">Choose your country to put local stories first: ${locSel('exloc2')}</p>`:''}
+  ${U.exSort==='foryou'&&noHist?'<p class="mut">Read a few stories and For You will learn what you like. It uses what you open on this device.</p>':''}
+  <div class="tabs" style="margin-top:10px" role="group" aria-label="Category">${['All',...CATS].map(c=>`<button aria-pressed="${U.exCat===c}" data-a="excat" data-id="${c}">${c}</button>`).join('')}</div>
+  <div class="two" style="margin-top:8px"><div class="seg" role="group" aria-label="Source">${[['all','All sources'],['ext','External'],['team','Team']].map(([k,l])=>`<button aria-pressed="${U.exSrc===k}" data-a="exsrc" data-id="${k}">${l}</button>`).join('')}</div>${locSel('exloc')}</div>
+  ${errBox()}${liveNote()}
+  ${qq?ytSection():''}
+  <section class="sec"><div class="sh"><h2>${qq?'News and stories':'Articles'}</h2><span class="mut">${L.length} ${L.length===1?'result':'results'}</span></div>
+  <div class="grid">${!D.loaded?skel(3):L.map(x=>x.world?wCard(x):card(x)).join('')||'<p class="empty">Nothing found. Try another word, category or sort.</p>'}</div></section>
+  ${qq?toolsFor(U.q):''}
+  ${qq?`<section class="sec"><div class="sh"><h2>Forum discussions</h2><span class="mut">${th.length}</span></div><div class="ul">${th.map(tRow).join('')||'<p class="empty">No discussions match.</p>'}</div></section>`:''}</div>`}
+function worldSection(){
+  if(!D.wn)return `<section class="sec" id="world"><div class="sh"><h2>World News</h2></div><div class="grid">${skel(3)}</div></section>`;
+  const W=D.wn.filter(x=>(!U.wc||x.cont===U.wc)&&(!U.wn||x.ctrys.includes(U.wn))&&(!U.wk||x.wcat===U.wk));
+  const conts=[...new Set(D.wn.map(x=>x.cont))].sort(),ctr=[...new Set(D.wn.filter(x=>!U.wc||x.cont===U.wc).flatMap(x=>x.ctrys))].sort(),cats=[...new Set(D.wn.map(x=>x.wcat))].sort();
+  const sel=(id,lab,list,val)=>`<label class="sr" for="wf-${id}">${lab}</label><select id="wf-${id}" data-c="wfil" data-k="${id}"><option value="">${lab}</option>${list.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  const show=U.wnAll?W:W.slice(0,6);
+  return `<section class="sec" id="world"><div class="sh"><h2>World News</h2><span class="mut">${D.wn.length} stories, explained simply</span></div>
+  <div class="wfil">${sel('wc','All continents',conts,U.wc)}${sel('wn','All countries',ctr,U.wn)}${sel('wk','All topics',cats,U.wk)}</div>
+  <div class="grid">${show.map(wCard).join('')||'<p class="empty">No stories match these filters.</p>'}</div>
+  ${W.length>6?`<p style="margin-top:14px"><button class="btn gh" data-a="wall">${U.wnAll?'Show fewer':'Show all '+W.length+' stories'}</button></p>`:''}</section>`}
+function homeFeed(){
   const u=me(),loc=getLoc(),arts=live();
   let feed=arts.filter(a=>a.type!=='announcement'&&(a.cat!=='Local'||!loc||!a.region||a.region===loc));
   if(u&&D.prefs.cats.length)feed=feed.filter(a=>D.prefs.cats.includes(a.cat));
   const ann=arts.filter(a=>a.pinned||a.type==='announcement').sort((a,b)=>(b.pinned-a.pinned)||(b.at-a.at)).slice(0,3);
   const tr=[...D.ths].sort((a,b)=>score(b)-score(a)).slice(0,4);
-  return `<section class="hero"><div class="wrap"><div class="brand">${mark()}My Signal</div><div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div>
-  <h1>${u?'Hello, '+esc(u.name.split(' ')[0])+'. ':''}News, announcements and discussions in one place.</h1>
-  <p>${u&&D.prefs.cats.length?'Your feed shows '+D.prefs.cats.join(', ')+' news.':'Read, search and join the conversation. No account needed to browse.'}</p>
-  <form class="srch" data-f="search" role="search">${ic('search')}<label class="sr" for="hq">Search news and forums</label><input id="hq" name="q" placeholder="Search news and discussions" autocomplete="off"><button class="btn">Search</button></form></div></section>
-  <div class="wrap"><div class="cats">${CATS.map(c=>`<button class="ct" data-a="cat" data-id="${c}"><i>${ic(CINFO[c][1])}</i><b>${c}</b><span>${CINFO[c][0]}</span></button>`).join('')}</div>
-  <a class="wnb" href="world/"><span class="wg" aria-hidden="true">🌍</span><span class="wt"><b>World News</b><span>45 stories from around the world, explained simply</span></span><span class="wo" aria-hidden="true">Read →</span></a>
+  return `<div class="wrap"><div class="cats">${CATS.map(c=>`<button class="ct" data-a="cat" data-id="${c}"><i>${ic(CINFO[c][1])}</i><b>${c}</b><span>${CINFO[c][0]}</span></button>`).join('')}</div>
   ${errBox()}${liveNote()}
   ${ann.length?`<section class="sec"><div class="sh"><h2>Important announcements</h2></div><div class="ann">${ann.map(a=>`<button class="an" data-a="art" data-id="${a.id}"><span class="pi">${ic(a.pinned?'pinned':'bell')}</span><span><b>${esc(a.title)}</b><span>${esc(srcName(a))} · ${ago(a.at)}</span></span></button>`).join('')}</div></section>`:''}
+  ${worldSection()}
   <section class="sec"><div class="sh"><h2>Latest news</h2><div class="rf"><span>${U.loading?'Checking for new articles…':D.loaded?'Updated '+ago(U.last).toLowerCase():'Loading…'}</span><button class="ib" data-a="refresh" aria-label="Check for new articles">${U.loading?'<span class="spin"></span>':ic('refresh')}</button></div></div>
   ${loc?`<p class="mut" style="margin:-6px 0 12px">Local news for ${esc(loc)} · <a href="#profile">Change</a></p>`:''}
-  <div class="grid">${!D.loaded?skel(4):feed.slice(0,7).map((a,i)=>card(a,i===0)).join('')||'<p class="empty">No articles yet.</p>'}</div>
-  <p style="margin-top:14px"><a class="btn gh" href="#explore">Explore all news</a></p></section>
+  <div class="grid">${!D.loaded?skel(4):(U.moreNews?feed:feed.slice(0,7)).map((a,i)=>card(a,i===0)).join('')||'<p class="empty">No articles yet.</p>'}</div>
+  ${feed.length>7?`<p style="margin-top:14px"><button class="btn gh" data-a="morenews">${U.moreNews?'Show fewer':'Show all '+feed.length+' articles'}</button></p>`:''}</section>
   <div class="cols sec"><section><div class="sh"><h2>Recent updates</h2><a href="#updates">See all</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':updates().slice(0,4).map(uRow).join('')||'<p class="empty">Nothing yet.</p>'}</div></section>
   <section><div class="sh"><h2>Trending discussions</h2><a href="#forums">Forums</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':tr.map(tRow).join('')||'<p class="empty">No discussions yet. Start the first one in Forums.</p>'}</div></section></div></div>`}
-
-function wCard(w){const href='world/#/a/'+encodeURIComponent(w.wid);return `<article class="card"><a class="cimg" href="${href}" data-a="wopen" data-id="${esc(w.wid)}" tabindex="-1" aria-hidden="true">${art({id:w.id,cat:'Global'})}</a><div class="cb"><div class="meta"><span class="tag wtag">World News</span><span class="tag">${esc(w.wcat)}</span></div><h3><a href="${href}" data-a="wopen" data-id="${esc(w.wid)}" style="color:inherit;text-decoration:none">${esc(w.title)}</a></h3><p class="sum">${esc(w.summary)}</p><div class="cf"><span>${esc(w.region)} · <time datetime="${new Date(w.at).toISOString().slice(0,10)}">${w.month?new Date(w.at).toLocaleDateString(undefined,{month:'long',year:'numeric'}):new Date(w.at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></span><a class="rdb" href="${href}" data-a="wopen" data-id="${esc(w.wid)}" aria-label="Read: ${esc(w.title)}">Read ${ic('arrow')}</a></div></div></article>`}
-const SORTS=[['latest','Latest','clock'],['local','Local','pin'],['oldest','Oldest','old'],['foryou','For You','spark']];
-function sortList(L){const loc=getLoc(),srt=U.exSort,isLoc=x=>!!loc&&((x.ctrys||[]).includes(loc)||x.region===loc);
-  if(srt==='oldest')return L.sort((a,b)=>a.at-b.at);
-  if(srt==='local')return L.sort((a,b)=>(isLoc(b)-isLoc(a))||(b.at-a.at));
-  if(srt==='foryou'){const h=hist(),pc=me()?D.prefs.cats:[],w=x=>1+(h.cat[x.world?x.wcat:x.cat]||0)+3*(pc.includes(x.cat)?1:0)+((x.ctrys||[x.region]).reduce((n,c)=>n+(h.ctry[c]||0),0));
-    return L.map(x=>[x,w(x)/Math.pow((now()-x.at)/DAY+3,.5)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
-  return L.sort((a,b)=>b.at-a.at)}
-function vExplore(){
-  const qq=norm(U.q),loc=getLoc();
-  if(qq)loadWorld();
-  let a=live().filter(x=>(U.exCat==='All'||x.cat===U.exCat)&&(U.exSrc==='all'||(U.exSrc==='team')===(x.origin==='team')));
-  if(U.exCat==='Local'&&loc)a=a.filter(x=>!x.region||x.region===loc);
-  if(qq)a=a.filter(x=>norm(x.title+' '+x.summary+' '+x.source+' '+x.region).includes(qq));
-  const words=qq.split(' ').filter(Boolean);
-  const wn=qq&&U.exSrc!=='team'&&(U.exCat==='All')&&D.wn?D.wn.filter(w=>words.every(t=>w.txt.includes(t))):[];
-  const L=sortList([...a,...wn]);
-  const th=qq?D.ths.filter(t=>norm(t.title+' '+t.body).includes(qq)):[];
-  const h=hist(),noHist=!Object.keys(h.cat).length&&!(me()&&D.prefs.cats.length);
-  return `<div class="wrap"><div class="ph"><h1>Explore</h1><p class="mut">Search news, World News stories, videos and discussions.</p></div>
-  <form class="srch" data-f="search" role="search" style="background:var(--card);border:1px solid var(--line);color:var(--ink);max-width:none;margin-top:12px">${ic('search')}<label class="sr" for="eq">Search</label><input id="eq" name="q" value="${esc(U.q)}" placeholder="Search news, countries, topics or videos" style="color:var(--ink)" data-c="q" autocomplete="off" enterkeyhint="search">${U.q?'<button type="button" class="ib" data-a="clearq" aria-label="Clear search">'+ic('x')+'</button>':''}<button class="go" aria-label="Search">${ic('arrow')}</button></form>
-  <div class="sortc" role="group" aria-label="Sort results">${SORTS.map(([k,l,i])=>`<button aria-pressed="${U.exSort===k}" data-a="exsort" data-id="${k}">${ic(i)}${l}</button>`).join('')}</div>
-  ${U.exSort==='local'&&loc&&qq&&!L.some(x=>(x.ctrys||[]).includes(loc)||x.region===loc)?`<p class="mut" style="margin-top:8px">No results from ${esc(loc)} for this search, so these are the latest from everywhere.</p>`:''}
-  ${U.exSort==='local'&&!loc?`<p class="mut" style="margin-top:8px">Choose your country to put local stories first: ${locSel('exloc2')}</p>`:''}
-  ${U.exSort==='foryou'&&noHist?'<p class="mut" style="margin-top:8px">Read a few stories and For You will learn what you like. It uses what you open on this device.</p>':''}
-  <div class="tabs" style="margin-top:10px" role="group" aria-label="Category">${['All',...CATS].map(c=>`<button aria-pressed="${U.exCat===c}" data-a="excat" data-id="${c}">${c}</button>`).join('')}</div>
-  <div class="two" style="margin-top:8px"><div class="seg" role="group" aria-label="Source">${[['all','All sources'],['ext','External'],['team','Team']].map(([k,l])=>`<button aria-pressed="${U.exSrc===k}" data-a="exsrc" data-id="${k}">${l}</button>`).join('')}</div>${locSel('exloc')}</div>
-  ${U.exCat==='Local'&&!loc?'<p class="mut" style="margin-top:10px">Choose a country to see news for your area.</p>':''}
-  ${errBox()}${liveNote()}
-  ${qq?ytSection():''}
-  <section class="sec"><div class="sh"><h2>${qq?'Results for “'+esc(U.q)+'”':U.exCat==='All'?'All news':U.exCat+' news'}</h2><span class="mut">${L.length} ${L.length===1?'result':'results'}</span></div>
-  <div class="grid">${!D.loaded?skel(3):L.map(x=>x.world?wCard(x):card(x)).join('')||'<p class="empty">Nothing found. Try another word, category or sort.</p>'}</div></section>
-  ${qq?toolsFor(U.q):''}
-  ${qq?`<section class="sec"><div class="sh"><h2>Forum discussions</h2><span class="mut">${th.length}</span></div><div class="ul">${th.map(tRow).join('')||'<p class="empty">No discussions match.</p>'}</div></section>`:''}</div>`}
+function vStory(){const id=decodeURIComponent(location.hash.slice(7));
+  const back=`<button class="sback" data-a="sback">${ic('left')}Back</button>`;
+  if(!D.wn){loadWorld();return `<div class="wrap story">${back}<div class="empty"><span class="spin"></span><p>Loading story…</p></div></div>`}
+  const ix=D.wn.findIndex(x=>x.wid===id),x=D.wn[ix];
+  if(!x)return `<div class="wrap story">${back}<h1 class="sh1" tabindex="-1">Story not found</h1><p class="slead">This link doesn’t match any story.</p></div>`;
+  const a=x.raw,mode=ls.get('wmode','sum'),nx=D.wn[ix+1],pv=D.wn[ix-1];
+  const wc=a.det.body.reduce((n,p)=>n+p[1].split(/\s+/).length,0);
+  const sum=a.sum.map((r,i)=>{if(!r[2]){const t=r[0].split(':');return `<section class="wtk"><h2><span>${esc(t[0])}:</span>${esc(t.slice(1).join(':'))}</h2><p>${esc(r[1])}</p></section>`}
+    return `<section class="wrow"><div class="wpic">${wArt(a.id+'|s'+i,r[2],a.category,100,100)}<span class="wil">Illustration</span></div><div><h2>${esc(r[0])}</h2><p>${esc(r[1])}</p></div></section>`}).join('');
+  const p=wPhoto(x),fig=p?`<img src="${esc(p.src)}" alt="${esc(p.alt||'')}">`:wArt(a.id+'|det',a.det.pic,a.category,320,180)+'<span class="wil">Illustration</span>',capt=p?(p.credit?'Photo: '+esc(p.credit):''):'Illustration, not a photo of the event.';
+  const det=`<figure class="wfig"><div class="wpic">${fig}</div>${capt?`<figcaption>${capt}</figcaption>`:''}</figure>`+a.det.body.map(b=>(b[0]?`<h2>${esc(b[0])}</h2>`:'')+`<p>${esc(b[1])}</p>`).join('');
+  return `<div class="wrap story">${back}
+  <header class="sah"><div class="meta"><span class="wcty"><b aria-hidden="true">${wFlags(x)}</b>${esc(x.region)}</span><span class="tag">${esc(a.category)}</span><span class="tag">${esc(a.continent)}</span></div>
+  <h1 class="sh1" tabindex="-1">${esc(a.headline)}</h1><p class="slead">${esc(a.sub)}</p><p class="mut">Published <time datetime="${esc(a.date)}">${wDate(a.date,true)}</time> · Detailed version about ${Math.max(1,Math.round(wc/200))} min read</p></header>
+  <div class="stabs" role="tablist" aria-label="Reading mode"><button role="tab" class="stab" id="t-sum" aria-controls="p-sum" aria-selected="${mode==='sum'}" tabindex="${mode==='sum'?0:-1}" data-a="wmode" data-id="sum">Summarized</button><button role="tab" class="stab" id="t-det" aria-controls="p-det" aria-selected="${mode==='det'}" tabindex="${mode==='det'?0:-1}" data-a="wmode" data-id="det">Detailed</button></div>
+  <div class="spn" role="tabpanel" id="p-sum" aria-labelledby="t-sum" ${mode==='sum'?'':'hidden'}>${sum}</div>
+  <div class="spn wdet" role="tabpanel" id="p-det" aria-labelledby="t-det" ${mode==='det'?'':'hidden'}>${det}</div>
+  <section class="wsrc"><h2>Original reporting</h2><ul>${a.src.map(r=>`<li><a href="${esc(r[1])}" target="_blank" rel="noopener noreferrer">${esc(r[0])}</a></li>`).join('')}</ul><p>Both reading modes describe the same facts, taken from the reports above. Pictures are illustrations unless a photo credit is shown.</p></section>
+  <nav class="wnav" aria-label="More stories">${nx?`<button data-a="wopen" data-id="${esc(nx.wid)}" data-rep="1"><small>← Older</small><b>${esc(nx.title)}</b></button>`:''}${pv?`<button class="nx" data-a="wopen" data-id="${esc(pv.wid)}" data-rep="1"><small>Newer →</small><b>${esc(pv.title)}</b></button>`:''}</nav></div>`}
+function vExplore(){return vHome()}
 
 function vForums(){
   let t=D.ths.filter(x=>U.fCat==='All'||x.cat===U.fCat);
@@ -1268,7 +1543,7 @@ function vUpdates(){const F=['All','Report','Announcement','Community','App chan
 function vProfile(){const u=me();
   if(!u)return `<div class="wrap"><div class="ph"><h1>Profile</h1></div>
   <div class="panel" style="margin-top:12px"><h2>You’re browsing as a guest</h2><p class="mut" style="margin:8px 0 14px">You can read news, browse forums, search and view updates without an account. Create a free account to post and reply in forums, like posts, save articles, personalise your feed and manage notifications.</p><div class="acts"><button class="btn" data-a="auth" data-id="register">Create account</button><button class="btn ln" data-a="auth">Sign in</button></div></div>
-  <div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div></div>`;
+  <div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div>${vidPrefs()}</div>`;
   if(D.savedArts===null&&!U.savLoad){U.savLoad=true;loadSaved().finally(()=>{U.savLoad=false})}
   const n=D.prefs.notif;
   return `<div class="wrap"><div class="ph" style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px;font-size:22px">${esc(u.name[0]||'?')}</span><div><h1 style="font-size:28px">${esc(u.name)}</h1><p class="mut">${esc(u.email)} · ${u.role==='admin'?'Administrator':'Member'}</p></div></div>
@@ -1281,6 +1556,7 @@ function vProfile(){const u=me();
   ${[['breaking','New articles in my categories'],['ann','Team announcements'],['replies','Replies to my discussions'],['digest','Weekly summary']].map(([k,l])=>`<label class="sw">${l}<input type="checkbox" role="switch" data-c="notif" value="${k}" ${n[k]?'checked':''}></label>`).join('')}</section></div>
   <form class="panel sec fm" data-f="name" style="max-width:520px"><h2>Display name</h2><label class="f">Name shown on your posts<input name="name" maxlength="40" value="${esc(u.name)}" required></label><button class="btn ln" style="justify-self:start">Save name</button></form>
   <section class="sec"><div class="sh"><h2>Saved articles</h2><span class="mut">${D.savedArts?D.savedArts.length:''}</span></div><div class="grid">${D.savedArts===null?skel(2):D.savedArts.map(a=>card(a)).join('')||'<p class="empty">Tap the bookmark on any article to save it here.</p>'}</div></section>
+  ${vidPrefs()}
   <p class="sec"><button class="btn ln" data-a="logout">Sign out</button></p></div>`}
 
 // ---------- admin ----------
@@ -1323,14 +1599,18 @@ function vAdmin(){
     ${ytAdmin()}<section class="panel sec"><h2>Status</h2><div class="row"><div class="t"><b>Last check</b><small class="mut">${s.last_fetch?full(Date.parse(s.last_fetch)):'Not yet'}</small></div></div><div class="row"><div class="t"><b>Last new articles</b><small class="mut">${esc(s.last_added||'None yet')}</small></div></div>${s.last_error?`<div class="row"><div class="t"><b>Last problem</b><small class="mut">${esc(s.last_error)}</small></div></div>`:''}</section>`}
   return bar+`<div class="wrap"><div class="tabs" style="margin:16px 0" role="group" aria-label="Admin sections">${ADT.map(([k,l])=>`<button aria-pressed="${U.ad===k}" data-a="ad" data-id="${k}">${l}</button>`).join('')}<button data-a="adreload" aria-label="Reload dashboard">${U.busy?'<span class="spin"></span>':'Reload'}</button></div>${body}</div>`}
 
-function ytAdmin(){const y=D.yt||{};const pill=y.missing?'<span class="pill off">Update needed</span>':y.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>';
-  return `<form class="fm panel sec" data-f="yt"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>YouTube videos and Deeper Dive</h2>${pill}</div>
+function ytAdmin(){const y=D.yt||{},old=!y.missing&&(y.v||1)<2;const pill=y.missing||old?'<span class="pill off">Update needed</span>':y.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>';
+  const upd=`<div class="acts" style="margin:0"><button type="button" class="btn${y.missing||old?'':' gh'}" data-a="copyyt">${ic('copy')}Copy database update</button>${y.missing||old?'<a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a>':''}</div>`;
+  return `<section class="panel sec"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>YouTube videos and Deeper Dive</h2>${pill}</div>
   <p class="mut">Shows videos in search results and powers Deeper Dive. Your key is stored in the private part of the database.</p>
-  ${y.missing?`<p><b>Step 1.</b> Your database needs a one-time update. Copy it, then in Supabase open SQL Editor → New query → paste → Run.</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="copyyt">${ic('copy')}Copy database update</button><a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a></div><p class="mut">When it says Success, come back and tap Reload at the top.</p>`:`
-  <label class="f">YouTube Data API key<input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${y.configured?'A key is saved. Paste a new one to replace it.':'Paste your key from Google Cloud'}"></label>
-  <p class="err" id="yerr" role="alert"></p>
-  <div class="acts" style="margin:0"><button class="btn">Save key</button>${y.configured?'<button type="button" class="btn ln" data-a="ytrm">Remove key</button>':''}<button type="button" class="btn gh" data-a="copyyt">${ic('copy')}Copy database update</button></div>
-  <p class="mut">Searches today: ${y.searches_today??0} of ${y.daily_limit||90}. A normal search uses 1 and a Deeper Dive uses 3. Results are saved for 24 hours, so repeated searches are free. The count resets each day.</p>`}</form>`}
+  ${y.missing||old?`<p><b>Step 1.</b> Your database needs ${old?'a new':'a one-time'} update. Copy it, then in Supabase open SQL Editor → New query → paste → Run. Then tap Reload at the top.</p>${upd}`:`
+  <form class="fm" data-f="yt" style="margin-top:6px"><label class="f">YouTube Data API key<input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${y.configured?'A key is saved. Paste a new one to replace it.':'Paste your key from Google Cloud'}"></label>
+  <p class="err" id="yerr" role="alert"></p><div class="acts" style="margin:0"><button class="btn">Save key</button>${y.configured?'<button type="button" class="btn ln" data-a="ytrm">Remove key</button>':''}</div></form>
+  <p class="mut">Searches today: ${y.searches_today??0} of ${y.daily_limit||90}. A normal search uses 1 and a Deeper Dive uses 3. Results are saved for 24 hours, so repeated searches are free.</p>
+  <form class="fm" data-f="gcid" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><h3>Connect YouTube for visitors</h3><p class="mut">Lets people connect their own YouTube so Deeper Dive learns from their liked videos and subscriptions. Paste a Google OAuth client ID (Web application) here. It’s public by design.</p>
+  <label class="f">Google client ID<input name="cid" value="${esc(y.client_id||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234567890-abc123.apps.googleusercontent.com"></label>
+  <p class="err" role="alert"></p><div class="acts" style="margin:0"><button class="btn">${y.client_id?'Update client ID':'Save client ID'}</button></div></form>
+  <div style="margin-top:12px">${upd}</div>`}</section>`}
 
 // ---------- sheets ----------
 function openSheet(h,keep){const s=$('#sheet'),y=keep?s.querySelector('.pn')?.scrollTop:0;s.innerHTML=`<div class="pn" role="dialog" aria-modal="true">${h}</div>`;s.hidden=false;document.body.style.overflow='hidden';if(keep&&y)s.querySelector('.pn').scrollTop=y;else setTimeout(()=>(s.querySelector('[autofocus]')||s.querySelector('.pn button'))?.focus(),30)}
@@ -1374,7 +1654,7 @@ function sNewPw(){U.sheet=['pw'];openSheet(`${hd('Account')}<h2 style="margin-bo
 // ---------- render ----------
 function render(){const r=READY&&window.supabase?route():'setup';document.body.classList.toggle('adm',r==='admin'||r==='setup');
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const v={setup:vSetup,home:vHome,explore:vExplore,forums:vForums,updates:vUpdates,profile:vProfile,admin:vAdmin}[r];
+  const v={setup:vSetup,home:vHome,story:vStory,forums:vForums,updates:vUpdates,profile:vProfile,admin:vAdmin}[r];
   try{$('#main').innerHTML=v()}catch(e){console.error(e);$('#main').innerHTML='<div class="wrap empty"><h2>Something went wrong</h2><p>Please reload the page.</p></div>'}
   document.title=(r==='home'||r==='setup'?'':r[0].toUpperCase()+r.slice(1)+' · ')+'My Signal';shdSize()}
 function rerenderSheet(){if(!U.sheet)return;const[k,id]=U.sheet;if(k==='art'&&findArt(id))sArt(id,true);else if(k==='th'){const t=curThread(id);if(t&&t.replies)drawThread(t,true)}}
@@ -1385,12 +1665,21 @@ async function adminDo(p,ok){try{await q(p);if(ok)toast(ok);U.confirm=null;await
 const ACT={
   close:closeSheet,reload:()=>reloadAll(false),
   art:id=>{const a=findArt(id);if(a)bump(a.cat,[a.region]);sArt(id)},th:id=>sThread(id),
-  cat:id=>{U.exCat=id;U.q='';if(route()==='explore')render();else location.hash='explore'},
+  cat:id=>{U.exCat=id;U.q='';U.ytq='';if(route()!=='home')location.hash='home';else{render();scrollTo(0,0)}},
   excat:id=>{U.exCat=id;render()},exsrc:id=>{U.exSrc=id;render()},fcat:id=>{U.fCat=id;render()},fsort:id=>{U.fSort=id;render()},upf:id=>{U.upF=id;render()},
-  clearq:()=>{U.q='';U.ytq='';ss.set('exp',{q:'',ytq:'',srt:U.exSort});render()},
+  clearq:()=>{U.q='';U.ytq='';U.exCat='All';ss.set('exp',{q:'',ytq:'',srt:U.exSort});render();scrollTo(0,0)},
   exsort:id=>{U.exSort=id;ss.set('exp',{q:U.q,ytq:U.ytq,srt:id});render()},
-  wopen:id=>{ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort,y:scrollY});location.href='world/#/a/'+encodeURIComponent(id)},
-  dive:id=>sDive(id),
+  wopen:(id,b)=>{const x=(D.wn||[]).find(w=>w.wid===id);if(x)bump(x.wcat,x.ctrys);const h='story/'+encodeURIComponent(id);if(b&&b.dataset.rep){location.replace('#'+h);return}if(route()==='home'){U.homeY=scrollY;U.fromHome=true}else U.fromHome=false;location.hash=h},
+  sback:()=>{if(U.fromHome){U.fromHome=false;history.back()}else location.hash='home'},
+  wmode:id=>{ls.set('wmode',id);['sum','det'].forEach(k=>{const t=$('#t-'+k),p=$('#p-'+k);if(!t||!p)return;const on=k===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.hidden=!on;if(on){p.style.animation='none';p.offsetHeight;p.style.animation=''}})},
+  wall:()=>{U.wnAll=!U.wnAll;render()},morenews:()=>{U.moreNews=!U.moreNews;render()},
+  dive:id=>ddOpen(id),ddclose:()=>ddClose(),
+  vtog:id=>{const v=getVP();v[id]=!v[id];setVP(v,true);ddRender();if(!typing())render()},
+  vhide:(id,b)=>{const v=getVP();v.hideV[id]=b.dataset.t||'Video';setVP(v,true);const ch=b.dataset.ch,cn=b.dataset.cn;rerenderVids();
+    toastAct('Hidden. You’ll see fewer videos like this.',[['Undo',()=>{const x=getVP();delete x.hideV[id];setVP(x,true);rerenderVids()}],...(ch?[['Hide channel',()=>{const x=getVP();x.hideC[ch]=cn||'Channel';setVP(x,true);rerenderVids();toast('Channel hidden. You can show it again in Profile.')}]]:[])])},
+  vshow:id=>{const t=id[0],k=id.slice(2),v=getVP();delete (t==='c'?v.hideC:v.hideV)[k];setVP(v,true);toast('It can appear again');render()},
+  vclear:()=>{const v=getVP();v.hideV={};v.hideC={};setVP(v,true);toast('Everything can appear again');render()},
+  ytconnect:()=>ytConnect(),ytdisc:()=>ytDisconnect(),
   ytretry:id=>{delete D.ytRes[id.toLowerCase()];ytFetch(id)},
   copyyt:()=>copyText($('#sqlyt').textContent.trim()),
   ytrm:async()=>{try{await q(sb.rpc('set_youtube_key',{new_key:''}));toast('YouTube key removed')}catch(e){toast(ferr(e),1)}await loadYt();D.ytRes={};render()},
@@ -1430,10 +1719,12 @@ const ACT={
   copycfg:()=>copyText($('#cfgtext').value)
 };
 document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(!f)return;if(b.tagName!=='A'||b.dataset.a!=='adapi')e.preventDefault();f(b.dataset.id,b,e)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#dd'))return ddClose();if(!$('#sheet').hidden)closeSheet()}const t=e.target;if(t.classList&&t.classList.contains('stab')&&/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)){e.preventDefault();const m=t.dataset.id==='sum'?'det':'sum';ACT.wmode(m);const n=$('#t-'+m);n&&n.focus()}});
 document.addEventListener('input',e=>{if(e.target.dataset.c==='q'){U.q=e.target.value;ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort});const p=e.target.selectionStart;render();const i=$('#eq');if(i){i.focus();i.setSelectionRange(p,p)}}});
-async function savePrefs(msg){try{await q(sb.from('user_settings').upsert({user_id:D.me.id,prefs:D.prefs}));toast(msg)}catch(e){toast(ferr(e),1)}}
+async function savePrefs(msg){try{await q(sb.from('user_settings').upsert({user_id:D.me.id,prefs:D.prefs}));if(msg)toast(msg)}catch(e){toast(ferr(e),1)}}
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
+  if(c==='wfil'){const k=t.dataset.k;U[k]=t.value;if(k==='wc'&&U.wn&&!(D.wn||[]).some(x=>(!U.wc||x.cont===U.wc)&&x.ctrys.includes(U.wn)))U.wn='';U.wnAll=false;render();return}
+  if(c==='vp'){const v=getVP();v[t.value]=t.checked;setVP(v);return}
   if(c==='loc'){if(D.me){D.prefs.loc=t.value;savePrefs(t.value?'Country set to '+t.value:'Showing all countries')}else{ls.set('loc',t.value);toast(t.value?'Country set to '+t.value:'Showing all countries')}render()}
   if(c==='pcat'){const i=D.prefs.cats.indexOf(t.value);t.checked?i<0&&D.prefs.cats.push(t.value):D.prefs.cats.splice(i,1);savePrefs('Feed preferences saved')}
   if(c==='notif'){D.prefs.notif[t.value]=t.checked;savePrefs('Notification preferences saved')}
@@ -1441,7 +1732,8 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
 const pwOk=p=>p&&p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
 const busy=(f,on)=>{const b=f.querySelector('button.btn:not([type=button])');if(b){b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='<span class="spin"></span> Please wait…'}else if(b.dataset.t)b.innerHTML=b.dataset.t}};
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));const err=m=>{const el=f.querySelector('.err');if(el)el.textContent=m;else toast(m,1)};
-  if(k==='search'){U.q=(v.q||'').trim();U.ytq=U.q;U.exCat='All';ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort});if(route()==='explore')render();else location.hash='explore';ytFetch(U.q);const i=$('#eq');if(i)i.blur();return}
+  if(k==='search'){U.q=(v.q||'').trim();U.ytq=U.q;U.exCat=U.q?'All':U.exCat;ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort});if(route()!=='home')location.hash='home';else{render();scrollTo(0,0)}ytFetch(U.q);const i=$('#eq');if(i)i.blur();return}
+  if(k==='gcid'){const id=(v.cid||'').trim();try{await q(sb.rpc('set_google_client',{new_id:id}));toast(id?'Google sign-in saved':'Google sign-in removed');await loadYt();render()}catch(e){err(ferr(e))}return}
   if(k==='yt'){const key=(v.key||'').trim();if(key.length<20)return err('Please paste the whole API key from Google Cloud.');
     try{await q(sb.rpc('set_youtube_key',{new_key:key}));toast('YouTube connected');D.ytRes={};await loadYt();render()}catch(e){err(ferr(e))}return}
   if(k==='cfg'){const url=(v.url||'').trim().replace(/\/+$/,''),key=(v.key||'').trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url))return err('That doesn’t look like a Supabase Project URL. It should look like https://abcd1234.supabase.co');if(key.length<20)return err('Please paste the whole publishable or anon key.');if(/^sb_secret_/i.test(key)||/service_role/i.test(key))return err('That is a secret key. Never put it in your website. Use the publishable or anon key instead.');
@@ -1509,7 +1801,7 @@ function shdSize(){const c=$('#shd');if(!c)return;const hero=$('#main .hero'),h=
 function shdDraw(){const g=SH.gl;if(!g)return;g.uniform2f(SH.ur,SH.c.width,SH.c.height);g.uniform1f(SH.ut,(performance.now()-SH.t0)/1000);g.uniform1f(SH.ud,isDark()?1:0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 
 // ---------- start ----------
-addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;scrollTo(0,0);if(route()!=='admin')D.admin=null;render()});
+addEventListener('hashchange',()=>{if(/access_token|error_description/.test(location.hash))return;if(route()!=='admin')D.admin=null;ddClose();render();const r=route();if(r==='home'&&U.homeY!=null){const y=U.homeY;U.homeY=null;scrollTo(0,y)}else scrollTo(0,0);if(r==='story'){const h=$('.sh1');h&&h.focus({preventScroll:true});const x=(D.wn||[]).find(w=>'story/'+encodeURIComponent(w.wid)===location.hash.slice(1));if(x)document.title=x.title+' · My Signal'}});
 async function init(){
   if(!READY||!window.supabase){render();return}
   const h=location.hash;
@@ -1517,9 +1809,10 @@ async function init(){
   try{sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){$('#main').innerHTML='<div class="wrap empty"><h2>Your config.js has a problem</h2><p>Check the Project URL and key, then reload.</p></div>';return}
   sb.auth.onAuthStateChange(ev=>{setTimeout(async()=>{if(ev==='PASSWORD_RECOVERY')sNewPw();if(['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(ev)&&D.loaded){try{await loadUser()}catch(e){}D.admin=null;render();if(ev==='SIGNED_IN'&&U.after&&D.me){const a=U.after;U.after=null;a()}}},0)});
   const ex=ss.get('exp',null);if(ex){U.q=ex.q||'';U.ytq=ex.ytq||'';U.exSort=ex.srt||'latest'}
-  render();
+  if(location.hash==='#explore'||location.hash==='#world')history.replaceState(null,'',location.pathname+location.search+'#home');
+  loadWorld();render();
   try{await Promise.all([loadPublic(),loadUser(),loadYt()]);D.err=''}catch(e){D.err=ferr(e)}
-  D.loaded=true;if(U.ytq&&route()==='explore')ytFetch(U.ytq);
+  D.loaded=true;if(U.ytq&&route()==='home')ytFetch(U.ytq);
   if(/type=signup/.test(h)&&D.me)setTimeout(()=>toast('Your email is confirmed. Welcome!'),300);
   if(/access_token|error_description|type=recovery|type=signup/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#home');
   render();
