@@ -149,7 +149,7 @@ footer{color:var(--mut);font-size:13.5px;text-align:center;padding:10px 18px 36p
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="../" aria-label="My Signal home"><img src="../logo.png" alt="" width="38" height="38">My Signal</a>
-      <a class="home" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to app</a>
+      <a class="home" id="homeLink" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to app</a>
     </div>
     <div class="intro" id="intro">
       <span class="kick"><i></i>International news</span>
@@ -350,7 +350,8 @@ $('#clear').addEventListener('click',clearAll);
 
 /* ---------- Article view ---------- */
 var MODE='sum';try{MODE=sessionStorage.getItem('msWorldMode')||'sum'}catch(e){}
-var listY=0,lastId=null,cameFromList=false,pend='';
+var listY=0,lastId=null,cameFromList=false,pend='',lastBump=null;
+try{var ex=JSON.parse(sessionStorage.getItem('er_exp')||'null');if(ex&&ex.q){var hl=document.getElementById('homeLink');hl.href='../#explore';hl.lastChild.textContent='Back to search'}}catch(e){}
 function wc(a){var n=0;a.det.body.forEach(function(p){n+=p[1].split(/\s+/).length});return n}
 function sumHTML(a){
   return a.sum.map(function(s,i){
@@ -395,6 +396,7 @@ function route(){
     var el=$('#art');el.hidden=false;el.classList.remove('view');el.offsetHeight;el.classList.add('view');
     renderArticle(m[1]);
     var a=A.filter(function(x){return x.id===m[1]})[0];
+    if(a&&a.id!==lastBump){lastBump=a.id;try{var hh=JSON.parse(localStorage.getItem('er_hist')||'{}');hh.cat=hh.cat||{};hh.ctry=hh.ctry||{};hh.cat[a.category]=(hh.cat[a.category]||0)+1;ctys(a).forEach(function(c){hh.ctry[c]=(hh.ctry[c]||0)+1});localStorage.setItem('er_hist',JSON.stringify(hh))}catch(e){}}
     document.title=(a?a.headline+' · ':'')+'World News · My Signal';
     window.scrollTo(0,0);
     var h=$('#art h1');h&&h.focus({preventScroll:true});

@@ -173,6 +173,38 @@ body{background:radial-gradient(1100px 620px at 105% 28%,light-dark(#EBE1FF,#1F1
 @keyframes pls{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.65);opacity:0}}
 @keyframes flt{50%{transform:translateY(-9px)}}
 .hero{overflow-x:clip}
+.sortc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin-top:12px}
+.sortc button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.sortc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.sortc .ic{width:16px;height:16px}
+@media(max-width:520px){.sortc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sortc button{justify-content:center;padding:0 6px;font-size:13px;gap:4px}.sortc .ic{width:14px;height:14px}}
+.go{flex:none;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(101,52,217,.8)}
+.go .ic{width:20px;height:20px;stroke:#fff}
+.rdb{display:inline-flex;align-items:center;gap:4px;background:#F58B36;color:#20232B;font-weight:700;font-size:14px;padding:6px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.rdb:hover{filter:brightness(1.05)}
+.wtag{background:#20232B!important;color:#fff!important;border-color:#20232B!important}
+.vrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.vc{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);min-width:0}
+.vc img,.vc .ph0{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--soft)}
+.vc b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc small{color:var(--mut);font-size:12.5px}
+.ddb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:var(--ink);color:var(--card);font-weight:700;cursor:pointer}
+.ddb .ic{width:18px;height:18px;stroke:currentColor}
+.dv{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.dv li{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:600}
+.dv li i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px}
+.dv li.run{color:var(--ink)}.dv li.run i{border-color:var(--p);border-top-color:transparent;animation:sp .8s linear infinite}
+.dv li.ok{color:var(--ink)}.dv li.ok i{background:var(--ink);border-color:var(--ink);color:var(--card)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dvr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.dvr img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.dvr b{display:block;font-size:15px;line-height:1.35}.dvr small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.tc{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.tc b{font-size:16px}.tc span{font-size:14px;color:var(--mut)}
+.tc em{font-style:normal;align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--lk)}
+.tc em.fr{background:#DDF6EA;color:#11643F}
+@media (prefers-color-scheme:dark){.tc em.fr{background:#123826;color:#9BE7C1}}
 .wnb{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:14px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#3B1F93,#6534D9 55%,#AA91EF);box-shadow:0 12px 30px -10px rgba(101,52,217,.6)}
 .wnb:before{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);pointer-events:none}
 .wnb .wg{font-size:30px;line-height:1;flex:none}
@@ -633,6 +665,309 @@ select 'Online', 'announcement', 'Welcome to My Signal',
 where not exists (select 1 from public.articles);
 
 select 'Setup complete. Go back to your website and follow the next step.' as result;
+
+-- My Signal update: YouTube videos and Deeper Dive
+-- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+
+create extension if not exists http with schema extensions;
+
+create table if not exists private.yt_cache (k text primary key, data jsonb not null, at timestamptz not null default now());
+create table if not exists private.yt_usage (day date primary key, searches int not null default 0, units int not null default 0);
+
+-- Save or remove the YouTube key (administrators only). The key stays in the private schema.
+create or replace function public.set_youtube_key(new_key text) returns void
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if coalesce(trim(new_key), '') = '' then delete from private.config where k = 'youtube_key';
+  else insert into private.config (k, v) values ('youtube_key', trim(new_key)) on conflict (k) do update set v = excluded.v;
+  end if;
+  delete from private.yt_cache;
+end $$;
+
+-- Is YouTube connected? Administrators also see today's usage.
+create or replace function public.yt_status() returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare u private.yt_usage;
+begin
+  select * into u from private.yt_usage where day = (now() at time zone 'America/Los_Angeles')::date;
+  return jsonb_build_object(
+    'configured', exists (select 1 from private.config where k = 'youtube_key'),
+    'searches_today', case when public.is_admin() then coalesce(u.searches, 0) end,
+    'daily_limit', 90);
+end $$;
+
+-- One call to the YouTube Data API, with a daily cap (search calls have their own limit of 100 a day).
+create or replace function private.yt_get(p_path text, p_params text, p_search boolean) returns jsonb
+language plpgsql security definer set search_path = public, private, extensions as $$
+declare
+  v_key text;
+  v_day date := (now() at time zone 'America/Los_Angeles')::date;
+  u private.yt_usage;
+  r extensions.http_response;
+begin
+  select v into v_key from private.config where k = 'youtube_key';
+  if v_key is null then raise exception 'YouTube is not connected yet'; end if;
+  insert into private.yt_usage (day) values (v_day) on conflict (day) do nothing;
+  select * into u from private.yt_usage where day = v_day for update;
+  if (p_search and u.searches >= 90) or u.units >= 9000 then
+    raise exception 'Video search has reached today''s limit. Please try again tomorrow.';
+  end if;
+  update private.yt_usage
+     set searches = searches + case when p_search then 1 else 0 end,
+         units = units + case when p_search then 0 else 1 end
+   where day = v_day;
+  r := extensions.http_get('https://www.googleapis.com/youtube/v3/' || p_path || '?' || p_params || '&key=' || extensions.urlencode(v_key));
+  if r.status <> 200 then raise exception 'YouTube could not answer right now (error %)', r.status; end if;
+  return r.content::jsonb;
+end $$;
+
+-- Quick video results for a search (cached for 24 hours so the daily limit lasts)
+create or replace function public.yt_search(q text) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare v_q text; v_k text; v_hit jsonb; j jsonb; v_items jsonb;
+begin
+  v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
+  if length(v_q) < 2 then return '[]'::jsonb; end if;
+  v_k := 's:' || lower(v_q);
+  select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
+  if v_hit is not null then return v_hit; end if;
+  j := private.yt_get('search', 'part=snippet&type=video&maxResults=8&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', it -> 'id' ->> 'videoId',
+           'title', it -> 'snippet' ->> 'title',
+           'channel', it -> 'snippet' ->> 'channelTitle',
+           'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
+           'published', it -> 'snippet' ->> 'publishedAt')), '[]'::jsonb)
+    into v_items
+    from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+   where it -> 'id' ->> 'videoId' is not null;
+  insert into private.yt_cache (k, data) values (v_k, v_items)
+  on conflict (k) do update set data = excluded.data, at = now();
+  return v_items;
+end $$;
+
+-- Deeper Dive: search a few related questions, then rank every video found by audience and quality
+create or replace function public.yt_dive(q text) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare
+  v_q text; v_k text; v_hit jsonb; v_topic text; v_queries text[]; v_one text;
+  j jsonb; v_ids text[] := '{}'; v_out jsonb;
+begin
+  v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
+  if length(v_q) < 2 then raise exception 'Please type at least 2 letters'; end if;
+  v_k := 'd:' || lower(v_q);
+  select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
+  if v_hit is not null then return v_hit; end if;
+
+  if v_q ~* '(youtube|channel)' then
+    v_topic := trim(regexp_replace(v_q, '(youtube|channels?|videos?)', '', 'gi'));
+    v_queries := array[
+      'how to grow a ' || case when v_topic = '' then '' else v_topic || ' ' end || 'youtube channel',
+      case when v_topic = '' then 'youtube' else v_topic || ' youtube' end || ' tips for beginners',
+      v_q];
+  else
+    v_queries := array[v_q, v_q || ' explained', v_q || ' tutorial'];
+  end if;
+
+  foreach v_one in array v_queries loop
+    j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
+    v_ids := v_ids || array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+                            where it -> 'id' ->> 'videoId' is not null);
+  end loop;
+  v_ids := array(select distinct x from unnest(v_ids) x limit 50);
+
+  if coalesce(array_length(v_ids, 1), 0) = 0 then
+    v_out := jsonb_build_object('checked', 0, 'top', '[]'::jsonb, 'tips', '[]'::jsonb, 'queries', to_jsonb(v_queries));
+  else
+    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(v_ids, ','), false);
+    with v as (
+      select it ->> 'id' as id,
+             it -> 'snippet' ->> 'title' as title,
+             it -> 'snippet' ->> 'channelTitle' as channel,
+             it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url' as thumb,
+             it -> 'snippet' ->> 'publishedAt' as published,
+             coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0) as views,
+             (it -> 'statistics' ->> 'likeCount')::bigint as likes
+        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it),
+    s as (
+      select v.*,
+             (ln(views + 10)::float8
+               * (1 + 25 * coalesce(likes, 0)::float8 / greatest(views, 1)::float8)
+               / power(greatest(extract(epoch from now() - coalesce(published::timestamptz, now()))::float8, 0) / 31557600 + 1, 0.35)) as score,
+             title ~* '(how to|tips?|tutorial|guide|beginner|grow|explained|learn)' as is_tip
+        from v),
+    t as (select * from s order by score desc limit 6)
+    select jsonb_build_object(
+      'checked', (select count(*) from s),
+      'queries', to_jsonb(v_queries),
+      'top',  coalesce((select jsonb_agg(to_jsonb(t) - 'score' - 'is_tip' order by t.score desc) from t), '[]'::jsonb),
+      'tips', coalesce((select jsonb_agg(to_jsonb(x) - 'score' - 'is_tip' order by x.score desc)
+                          from (select * from s where is_tip and id not in (select id from t) order by score desc limit 6) x), '[]'::jsonb))
+      into v_out;
+  end if;
+
+  insert into private.yt_cache (k, data) values (v_k, v_out)
+  on conflict (k) do update set data = excluded.data, at = now();
+  return v_out;
+end $$;
+
+revoke all on function public.set_youtube_key(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
+revoke all on function private.yt_get(text, text, boolean) from public, anon, authenticated;
+grant execute on function public.set_youtube_key(text) to authenticated;
+grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;
+</script>
+<script type="text/plain" id="sqlyt">
+-- My Signal update: YouTube videos and Deeper Dive
+-- Run once in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
+
+create extension if not exists http with schema extensions;
+
+create table if not exists private.yt_cache (k text primary key, data jsonb not null, at timestamptz not null default now());
+create table if not exists private.yt_usage (day date primary key, searches int not null default 0, units int not null default 0);
+
+-- Save or remove the YouTube key (administrators only). The key stays in the private schema.
+create or replace function public.set_youtube_key(new_key text) returns void
+language plpgsql security definer set search_path = public, private as $$
+begin
+  if not public.is_admin() then raise exception 'Administrator permission required'; end if;
+  if coalesce(trim(new_key), '') = '' then delete from private.config where k = 'youtube_key';
+  else insert into private.config (k, v) values ('youtube_key', trim(new_key)) on conflict (k) do update set v = excluded.v;
+  end if;
+  delete from private.yt_cache;
+end $$;
+
+-- Is YouTube connected? Administrators also see today's usage.
+create or replace function public.yt_status() returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare u private.yt_usage;
+begin
+  select * into u from private.yt_usage where day = (now() at time zone 'America/Los_Angeles')::date;
+  return jsonb_build_object(
+    'configured', exists (select 1 from private.config where k = 'youtube_key'),
+    'searches_today', case when public.is_admin() then coalesce(u.searches, 0) end,
+    'daily_limit', 90);
+end $$;
+
+-- One call to the YouTube Data API, with a daily cap (search calls have their own limit of 100 a day).
+create or replace function private.yt_get(p_path text, p_params text, p_search boolean) returns jsonb
+language plpgsql security definer set search_path = public, private, extensions as $$
+declare
+  v_key text;
+  v_day date := (now() at time zone 'America/Los_Angeles')::date;
+  u private.yt_usage;
+  r extensions.http_response;
+begin
+  select v into v_key from private.config where k = 'youtube_key';
+  if v_key is null then raise exception 'YouTube is not connected yet'; end if;
+  insert into private.yt_usage (day) values (v_day) on conflict (day) do nothing;
+  select * into u from private.yt_usage where day = v_day for update;
+  if (p_search and u.searches >= 90) or u.units >= 9000 then
+    raise exception 'Video search has reached today''s limit. Please try again tomorrow.';
+  end if;
+  update private.yt_usage
+     set searches = searches + case when p_search then 1 else 0 end,
+         units = units + case when p_search then 0 else 1 end
+   where day = v_day;
+  r := extensions.http_get('https://www.googleapis.com/youtube/v3/' || p_path || '?' || p_params || '&key=' || extensions.urlencode(v_key));
+  if r.status <> 200 then raise exception 'YouTube could not answer right now (error %)', r.status; end if;
+  return r.content::jsonb;
+end $$;
+
+-- Quick video results for a search (cached for 24 hours so the daily limit lasts)
+create or replace function public.yt_search(q text) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare v_q text; v_k text; v_hit jsonb; j jsonb; v_items jsonb;
+begin
+  v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
+  if length(v_q) < 2 then return '[]'::jsonb; end if;
+  v_k := 's:' || lower(v_q);
+  select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
+  if v_hit is not null then return v_hit; end if;
+  j := private.yt_get('search', 'part=snippet&type=video&maxResults=8&safeSearch=strict&q=' || extensions.urlencode(v_q), true);
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', it -> 'id' ->> 'videoId',
+           'title', it -> 'snippet' ->> 'title',
+           'channel', it -> 'snippet' ->> 'channelTitle',
+           'thumb', it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url',
+           'published', it -> 'snippet' ->> 'publishedAt')), '[]'::jsonb)
+    into v_items
+    from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+   where it -> 'id' ->> 'videoId' is not null;
+  insert into private.yt_cache (k, data) values (v_k, v_items)
+  on conflict (k) do update set data = excluded.data, at = now();
+  return v_items;
+end $$;
+
+-- Deeper Dive: search a few related questions, then rank every video found by audience and quality
+create or replace function public.yt_dive(q text) returns jsonb
+language plpgsql security definer set search_path = public, private as $$
+declare
+  v_q text; v_k text; v_hit jsonb; v_topic text; v_queries text[]; v_one text;
+  j jsonb; v_ids text[] := '{}'; v_out jsonb;
+begin
+  v_q := left(regexp_replace(trim(coalesce(q, '')), '\s+', ' ', 'g'), 80);
+  if length(v_q) < 2 then raise exception 'Please type at least 2 letters'; end if;
+  v_k := 'd:' || lower(v_q);
+  select c.data into v_hit from private.yt_cache c where c.k = v_k and c.at > now() - interval '24 hours';
+  if v_hit is not null then return v_hit; end if;
+
+  if v_q ~* '(youtube|channel)' then
+    v_topic := trim(regexp_replace(v_q, '(youtube|channels?|videos?)', '', 'gi'));
+    v_queries := array[
+      'how to grow a ' || case when v_topic = '' then '' else v_topic || ' ' end || 'youtube channel',
+      case when v_topic = '' then 'youtube' else v_topic || ' youtube' end || ' tips for beginners',
+      v_q];
+  else
+    v_queries := array[v_q, v_q || ' explained', v_q || ' tutorial'];
+  end if;
+
+  foreach v_one in array v_queries loop
+    j := private.yt_get('search', 'part=id&type=video&maxResults=15&safeSearch=strict&q=' || extensions.urlencode(v_one), true);
+    v_ids := v_ids || array(select it -> 'id' ->> 'videoId' from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it
+                            where it -> 'id' ->> 'videoId' is not null);
+  end loop;
+  v_ids := array(select distinct x from unnest(v_ids) x limit 50);
+
+  if coalesce(array_length(v_ids, 1), 0) = 0 then
+    v_out := jsonb_build_object('checked', 0, 'top', '[]'::jsonb, 'tips', '[]'::jsonb, 'queries', to_jsonb(v_queries));
+  else
+    j := private.yt_get('videos', 'part=snippet,statistics&maxResults=50&id=' || array_to_string(v_ids, ','), false);
+    with v as (
+      select it ->> 'id' as id,
+             it -> 'snippet' ->> 'title' as title,
+             it -> 'snippet' ->> 'channelTitle' as channel,
+             it -> 'snippet' -> 'thumbnails' -> 'medium' ->> 'url' as thumb,
+             it -> 'snippet' ->> 'publishedAt' as published,
+             coalesce((it -> 'statistics' ->> 'viewCount')::bigint, 0) as views,
+             (it -> 'statistics' ->> 'likeCount')::bigint as likes
+        from jsonb_array_elements(coalesce(j -> 'items', '[]'::jsonb)) it),
+    s as (
+      select v.*,
+             (ln(views + 10)::float8
+               * (1 + 25 * coalesce(likes, 0)::float8 / greatest(views, 1)::float8)
+               / power(greatest(extract(epoch from now() - coalesce(published::timestamptz, now()))::float8, 0) / 31557600 + 1, 0.35)) as score,
+             title ~* '(how to|tips?|tutorial|guide|beginner|grow|explained|learn)' as is_tip
+        from v),
+    t as (select * from s order by score desc limit 6)
+    select jsonb_build_object(
+      'checked', (select count(*) from s),
+      'queries', to_jsonb(v_queries),
+      'top',  coalesce((select jsonb_agg(to_jsonb(t) - 'score' - 'is_tip' order by t.score desc) from t), '[]'::jsonb),
+      'tips', coalesce((select jsonb_agg(to_jsonb(x) - 'score' - 'is_tip' order by x.score desc)
+                          from (select * from s where is_tip and id not in (select id from t) order by score desc limit 6) x), '[]'::jsonb))
+      into v_out;
+  end if;
+
+  insert into private.yt_cache (k, data) values (v_k, v_out)
+  on conflict (k) do update set data = excluded.data, at = now();
+  return v_out;
+end $$;
+
+revoke all on function public.set_youtube_key(text), public.yt_status(), public.yt_search(text), public.yt_dive(text) from public;
+revoke all on function private.yt_get(text, text, boolean) from public, anon, authenticated;
+grant execute on function public.set_youtube_key(text) to authenticated;
+grant execute on function public.yt_status(), public.yt_search(text), public.yt_dive(text) to anon, authenticated;
 </script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -645,7 +980,7 @@ const now=()=>Date.now(),H=36e5,DAY=24*H;
 const CATS=['Global','Local','Online','Work'];
 const CINFO={Global:['International news and major world events','globe'],Local:['News for your chosen country','pin'],Online:['Technology, social media and digital trends','screen'],Work:['Workplace, industry news and reminders','case']};
 const LOCS=['Australia','Saudi Arabia','United Kingdom','United States'];
-const IC={search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',flag:'M5 21V4h12l-2.5 4L17 12H5',mark:'M6 3h12v18l-6-4-6 4z',pinned:'M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z',refresh:'M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',chat:'M4 5h16v11H9l-5 4z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',mail:'M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',screen:'M3 5h18v11H3zM8 20h8M12 16v4',case:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',q:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',tool:'M14 7l3-3 3 3-3 3M17 4l-9 9M4 20l4-1 9-9-3-3-9 9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',copy:'M8 8h12v12H8zM4 16V4h12'};
+const IC={search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5',heart:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',flag:'M5 21V4h12l-2.5 4L17 12H5',mark:'M6 3h12v18l-6-4-6 4z',pinned:'M9 3h6l-1 6 4 3v2h-5v7l-1 1-1-1v-7H6v-2l4-3z',refresh:'M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5',plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',chat:'M4 5h16v11H9l-5 4z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0',mail:'M3 6h18v12H3zM3.5 6.5l8.5 6 8.5-6',globe:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',screen:'M3 5h18v11H3zM8 20h8M12 16v4',case:'M3 8h18v11H3zM8 8V5h8v3M3 13h18',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',q:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',tool:'M14 7l3-3 3 3-3 3M17 4l-9 9M4 20l4-1 9-9-3-3-9 9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cog:'M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',copy:'M8 8h12v12H8zM4 16V4h12',arrow:'M5 12h14M13 6l6 6-6 6',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',play:'M8 5v14l11-7z',old:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l-3 2'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 let mkN=0;
 const mark=(c='logo')=>{const i='mk'+(++mkN);return `<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><radialGradient id="${i}l" cx=".5" cy=".56" r=".5"><stop offset="0" stop-color="#6D3FE0" stop-opacity=".5"/><stop offset="1" stop-color="#6D3FE0" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="24" fill="url(#${i})"/><rect width="100" height="100" rx="24" fill="url(#${i}l)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`};
@@ -653,11 +988,20 @@ const CFG=window.ER_CONFIG||null;
 const READY=!!(CFG&&/^https:\/\/[^\s]+$/.test(CFG.url||'')&&CFG.key&&!/PASTE/i.test(CFG.url+CFG.key));
 const SITE=location.origin+location.pathname;
 let sb=null;
+const ss={get(k,d){try{const v=sessionStorage.getItem('er_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem('er_'+k,JSON.stringify(v))}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value};
+const num=n=>{n=+n||0;return n>=1e9?(n/1e9).toFixed(1).replace(/\.0$/,'')+'B':n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n)};
+const ytThumb=u=>/^https:\/\/i\d?\.ytimg\.com\//.test(u||'')?u:'';
+const ytId=v=>/^[\w-]{6,20}$/.test(v||'')?v:'';
+// Reading history on this device, used for the For You sort
+const hist=()=>{const h=ls.get('hist',{});return {cat:h.cat||{},ctry:h.ctry||{}}};
+function bump(cat,ctrys){const h=hist();if(cat)h.cat[cat]=(h.cat[cat]||0)+1;(ctrys||[]).forEach(c=>{if(c)h.ctry[c]=(h.ctry[c]||0)+1});ls.set('hist',h)}
 
 // ---------- state ----------
 const DEFPREFS={cats:[],loc:'',notif:{breaking:true,ann:true,replies:true,digest:false}};
-const D={arts:[],ths:[],log:[],me:null,prefs:JSON.parse(JSON.stringify(DEFPREFS)),liked:new Set(),saved:new Set(),reported:new Set(),savedArts:null,admin:null,loaded:false,err:''};
-const U={exCat:'All',exSrc:'all',q:'',fCat:'All',fSort:'trend',upF:'All',ad:'publish',rf:'all',edit:null,confirm:null,loading:false,after:null,sheet:null,busy:false,last:0};
+const D={yt:{configured:false},ytRes:{},wn:null,arts:[],ths:[],log:[],me:null,prefs:JSON.parse(JSON.stringify(DEFPREFS)),liked:new Set(),saved:new Set(),reported:new Set(),savedArts:null,admin:null,loaded:false,err:''};
+const U={exCat:'All',exSrc:'all',exSort:'latest',ytq:'',q:'',fCat:'All',fSort:'trend',upF:'All',ad:'publish',rf:'all',edit:null,confirm:null,loading:false,after:null,sheet:null,busy:false,last:0};
 
 // ---------- helpers ----------
 const me=()=>D.me;
@@ -750,6 +1094,52 @@ async function loadAdmin(){
 async function adminLoad(){U.busy=true;render();try{await loadAdmin()}catch(e){toast(ferr(e),1);D.admin=D.admin||{arts:[],ths:[],users:[],reps:[],replies:[],status:null}}U.busy=false;if(!typing())render()}
 async function reloadAll(quiet){try{await loadPublic();D.err=''}catch(e){D.err=ferr(e);if(!quiet)toast(D.err,1)}if(isAdmin()&&route()==='admin')try{await loadAdmin()}catch(e){}if(!typing())render();rerenderSheet()}
 
+// ---------- world news + youtube ----------
+let wnLoading=false;
+function loadWorld(){if(D.wn||wnLoading)return;wnLoading=true;const sc=document.createElement('script');sc.src='world/articles.js';
+  sc.onload=()=>{D.wn=(window.MS_ARTICLES||[]).map(w=>{const c=w.countries||[w.country];return {id:'w-'+w.id,wid:w.id,world:true,title:w.headline,summary:w.sub,cat:'World',wcat:w.category,cont:w.continent,ctrys:c,region:c.length>2?c.slice(0,-1).join(', ')+' & '+c[c.length-1]:c.join(' & '),month:w.date.length===7,at:Date.parse(w.date.length===7?w.date+'-15':w.date),txt:norm([w.headline,w.sub,c.join(' '),w.category,w.continent,w.sum.map(x=>x[1]).join(' ')].join(' '))}});if(route()==='explore'&&!typing())render()};
+  sc.onerror=()=>{D.wn=[];wnLoading=false};document.head.append(sc)}
+async function loadYt(){try{const {data,error}=await sb.rpc('yt_status');D.yt=error?{configured:false,missing:true}:data||{configured:false}}catch(e){D.yt={configured:false,missing:true}}}
+async function ytFetch(qs){if(!D.yt.configured||!qs)return;const k=qs.toLowerCase();if(D.ytRes[k]&&!D.ytRes[k].error)return;D.ytRes[k]={loading:true};render();
+  try{const r=await q(sb.rpc('yt_search',{q:qs}));D.ytRes[k]={items:(r||[]).filter(v=>ytId(v.id))}}catch(e){D.ytRes[k]={error:ferr(e)}}if(route()==='explore'&&!typing())render()}
+const TOOLS=[{m:/youtube|channel|vlog|stream|creator|subscriber|thumbnail|shorts|video edit|editing|content creat/i,title:'Tools for creators',items:[
+  ['YouTube Studio','Free','See your channel’s views, audience and comments, and upload videos.','https://studio.youtube.com'],
+  ['Canva','Free plan · paid upgrades','Design thumbnails and channel art from ready-made templates.','https://www.canva.com'],
+  ['CapCut','Free plan · paid upgrades','Edit videos and Shorts on your phone, computer or browser.','https://www.capcut.com'],
+  ['DaVinci Resolve','Free · paid Studio version','Professional video editing and colour correction.','https://www.blackmagicdesign.com/products/davinciresolve'],
+  ['OBS Studio','Free','Record your screen or gameplay and stream live.','https://obsproject.com'],
+  ['vidIQ','Free plan · paid upgrades','Keyword research and video ideas for YouTube.','https://vidiq.com'],
+  ['TubeBuddy','Free plan · paid upgrades','Tag suggestions and SEO scores while you work in YouTube.','https://www.tubebuddy.com'],
+  ['Google Trends','Free','See what people are searching for right now.','https://trends.google.com']]}];
+function toolsFor(qs){const t=TOOLS.find(x=>x.m.test(qs||''));if(!t)return '';
+  return `<section class="sec"><div class="sh"><h2>${t.title}</h2><span class="mut">Free and paid</span></div><div class="tl">${t.items.map(([n,p,d,u])=>`<a class="tc" href="${u}" target="_blank" rel="noopener noreferrer"><em class="${/^Free$/.test(p)?'fr':''}">${p}</em><b>${n}</b><span>${d}</span></a>`).join('')}</div><p class="mut" style="margin-top:8px;font-size:13px">Links open the tool’s own website. Plans and prices can change, so check there before paying.</p></section>`}
+function ytSection(){const qs=U.ytq;
+  if(!D.yt.configured){return isAdmin()&&qs?`<section class="sec"><div class="demo" role="note">${ic('play')}<span><b>Videos are off.</b> Connect YouTube in the <a href="#admin" data-a="adapi">Admin dashboard under Integration</a> to show videos and Deeper Dive here.</span></div></section>`:''}
+  if(!qs)return '';
+  if(norm(qs)!==norm(U.q))return `<section class="sec"><div class="sh"><h2>Videos</h2></div><p class="mut">Press Enter or the search button to see videos for “${esc(U.q)}”.</p></section>`;
+  const r=D.ytRes[qs.toLowerCase()];
+  const head=`<div class="sh"><h2>Videos <span class="mut" style="font-size:14px;font-weight:600">from YouTube</span></h2><button class="ddb" data-a="dive" data-id="${esc(qs)}">${ic('spark')}Deeper Dive</button></div>`;
+  let body;
+  if(!r||r.loading)body=`<div class="vrow">${Array.from({length:4},()=>'<div class="vc"><div class="ph0 sk" style="height:auto"></div></div>').join('')}</div>`;
+  else if(r.error)body=`<p class="mut">${esc(r.error)} <button class="lkb" data-a="ytretry" data-id="${esc(qs)}">Try again</button></p>`;
+  else if(!r.items.length)body='<p class="empty">No videos found for this search.</p>';
+  else body=`<div class="vrow">${r.items.map(v=>`<a class="vc" href="https://www.youtube.com/watch?v=${ytId(v.id)}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<div class="ph0"></div>'}<b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small></a>`).join('')}</div>`;
+  return `<section class="sec">${head}${body}</section>`}
+const DIVE_STEPS=['Searching YouTube for related videos','Checking each video’s audience','Comparing likes with views','Finding tips and tutorials','Picking the best for you'];
+async function sDive(qs){const tok=Symbol();U.sheet=['dive',tok];let done=0,res=null,err=null;
+  const row=v=>{const id=ytId(v.id);if(!id)return '';const yrs=v.published?ago(Date.parse(v.published)):'';return `<a class="dvr" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">${ytThumb(v.thumb)?`<img src="${ytThumb(v.thumb)}" alt="" loading="lazy">`:'<span></span>'}<span><b>${esc(dec(v.title))}</b><small>${esc(dec(v.channel))}</small><small>${num(v.views)} views${v.likes!=null?' · '+num(v.likes)+' likes':''}${yrs?' · '+yrs:''}</small></span></a>`};
+  const draw=keep=>{if(!U.sheet||U.sheet[1]!==tok)return;openSheet(`${hd('Deeper Dive')}<div style="display:flex;gap:10px;align-items:center">${ic('spark')}<h2 style="font-size:24px">“${esc(qs)}”</h2></div>
+    <ol class="dv">${DIVE_STEPS.map((t,i)=>`<li class="${i<done?'ok':i===done&&!err?'run':''}"><i>${i<done?'✓':''}</i>${t}</li>`).join('')}</ol>
+    ${err?`<p class="err">${esc(err)}</p>`:''}
+    ${res?`<p class="mut">We checked ${res.checked} videos and ranked them by how many people watched, how many liked them compared with views, and how recent they are.</p>
+      <h3 style="margin:16px 0 4px">Most watched and best rated</h3>${res.top.map(row).join('')||'<p class="empty">Nothing found.</p>'}
+      ${res.tips.length?`<h3 style="margin:18px 0 4px">Tips and tutorials</h3>${res.tips.map(row).join('')}`:''}
+      <p class="mut" style="margin-top:12px;font-size:13px">Results from YouTube. Videos open on YouTube.</p>`:''}`,keep)};
+  draw(false);
+  const p=sb.rpc('yt_dive',{q:qs}).then(r=>{if(r.error)err=ferr(r.error);else res=r.data},e=>{err=ferr(e)});
+  for(let i=0;i<DIVE_STEPS.length-1&&!err;i++){await sleep(700);done=i+1;draw(true)}
+  await p;if(!err){await sleep(400);done=DIVE_STEPS.length}draw(true)}
+
 // ---------- views ----------
 function vSetup(){
   const libMissing=READY&&!window.supabase;
@@ -783,20 +1173,39 @@ function vHome(){
   <div class="cols sec"><section><div class="sh"><h2>Recent updates</h2><a href="#updates">See all</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':updates().slice(0,4).map(uRow).join('')||'<p class="empty">Nothing yet.</p>'}</div></section>
   <section><div class="sh"><h2>Trending discussions</h2><a href="#forums">Forums</a></div><div class="ul">${!D.loaded?'<p class="empty"><span class="spin"></span></p>':tr.map(tRow).join('')||'<p class="empty">No discussions yet. Start the first one in Forums.</p>'}</div></section></div></div>`}
 
+function wCard(w){const href='world/#/a/'+encodeURIComponent(w.wid);return `<article class="card"><a class="cimg" href="${href}" data-a="wopen" data-id="${esc(w.wid)}" tabindex="-1" aria-hidden="true">${art({id:w.id,cat:'Global'})}</a><div class="cb"><div class="meta"><span class="tag wtag">World News</span><span class="tag">${esc(w.wcat)}</span></div><h3><a href="${href}" data-a="wopen" data-id="${esc(w.wid)}" style="color:inherit;text-decoration:none">${esc(w.title)}</a></h3><p class="sum">${esc(w.summary)}</p><div class="cf"><span>${esc(w.region)} · <time datetime="${new Date(w.at).toISOString().slice(0,10)}">${w.month?new Date(w.at).toLocaleDateString(undefined,{month:'long',year:'numeric'}):new Date(w.at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></span><a class="rdb" href="${href}" data-a="wopen" data-id="${esc(w.wid)}" aria-label="Read: ${esc(w.title)}">Read ${ic('arrow')}</a></div></div></article>`}
+const SORTS=[['latest','Latest','clock'],['local','Local','pin'],['oldest','Oldest','old'],['foryou','For You','spark']];
+function sortList(L){const loc=getLoc(),srt=U.exSort,isLoc=x=>!!loc&&((x.ctrys||[]).includes(loc)||x.region===loc);
+  if(srt==='oldest')return L.sort((a,b)=>a.at-b.at);
+  if(srt==='local')return L.sort((a,b)=>(isLoc(b)-isLoc(a))||(b.at-a.at));
+  if(srt==='foryou'){const h=hist(),pc=me()?D.prefs.cats:[],w=x=>1+(h.cat[x.world?x.wcat:x.cat]||0)+3*(pc.includes(x.cat)?1:0)+((x.ctrys||[x.region]).reduce((n,c)=>n+(h.ctry[c]||0),0));
+    return L.map(x=>[x,w(x)/Math.pow((now()-x.at)/DAY+3,.5)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+  return L.sort((a,b)=>b.at-a.at)}
 function vExplore(){
   const qq=norm(U.q),loc=getLoc();
+  if(qq)loadWorld();
   let a=live().filter(x=>(U.exCat==='All'||x.cat===U.exCat)&&(U.exSrc==='all'||(U.exSrc==='team')===(x.origin==='team')));
   if(U.exCat==='Local'&&loc)a=a.filter(x=>!x.region||x.region===loc);
   if(qq)a=a.filter(x=>norm(x.title+' '+x.summary+' '+x.source+' '+x.region).includes(qq));
+  const words=qq.split(' ').filter(Boolean);
+  const wn=qq&&U.exSrc!=='team'&&(U.exCat==='All')&&D.wn?D.wn.filter(w=>words.every(t=>w.txt.includes(t))):[];
+  const L=sortList([...a,...wn]);
   const th=qq?D.ths.filter(t=>norm(t.title+' '+t.body).includes(qq)):[];
-  return `<div class="wrap"><div class="ph"><h1>Explore</h1><p class="mut">Browse by category, source and country.</p></div>
-  <form class="srch" data-f="search" role="search" style="background:var(--card);border:1px solid var(--line);color:var(--ink);max-width:none;margin-top:12px">${ic('search')}<label class="sr" for="eq">Search</label><input id="eq" name="q" value="${esc(U.q)}" placeholder="Search reports and discussions" style="color:var(--ink)" data-c="q" autocomplete="off">${U.q?'<button type="button" class="ib" data-a="clearq" aria-label="Clear search">'+ic('x')+'</button>':''}</form>
-  <div class="tabs" style="margin-top:14px" role="group" aria-label="Category">${['All',...CATS].map(c=>`<button aria-pressed="${U.exCat===c}" data-a="excat" data-id="${c}">${c}</button>`).join('')}</div>
+  const h=hist(),noHist=!Object.keys(h.cat).length&&!(me()&&D.prefs.cats.length);
+  return `<div class="wrap"><div class="ph"><h1>Explore</h1><p class="mut">Search news, World News stories, videos and discussions.</p></div>
+  <form class="srch" data-f="search" role="search" style="background:var(--card);border:1px solid var(--line);color:var(--ink);max-width:none;margin-top:12px">${ic('search')}<label class="sr" for="eq">Search</label><input id="eq" name="q" value="${esc(U.q)}" placeholder="Search news, countries, topics or videos" style="color:var(--ink)" data-c="q" autocomplete="off" enterkeyhint="search">${U.q?'<button type="button" class="ib" data-a="clearq" aria-label="Clear search">'+ic('x')+'</button>':''}<button class="go" aria-label="Search">${ic('arrow')}</button></form>
+  <div class="sortc" role="group" aria-label="Sort results">${SORTS.map(([k,l,i])=>`<button aria-pressed="${U.exSort===k}" data-a="exsort" data-id="${k}">${ic(i)}${l}</button>`).join('')}</div>
+  ${U.exSort==='local'&&loc&&qq&&!L.some(x=>(x.ctrys||[]).includes(loc)||x.region===loc)?`<p class="mut" style="margin-top:8px">No results from ${esc(loc)} for this search, so these are the latest from everywhere.</p>`:''}
+  ${U.exSort==='local'&&!loc?`<p class="mut" style="margin-top:8px">Choose your country to put local stories first: ${locSel('exloc2')}</p>`:''}
+  ${U.exSort==='foryou'&&noHist?'<p class="mut" style="margin-top:8px">Read a few stories and For You will learn what you like. It uses what you open on this device.</p>':''}
+  <div class="tabs" style="margin-top:10px" role="group" aria-label="Category">${['All',...CATS].map(c=>`<button aria-pressed="${U.exCat===c}" data-a="excat" data-id="${c}">${c}</button>`).join('')}</div>
   <div class="two" style="margin-top:8px"><div class="seg" role="group" aria-label="Source">${[['all','All sources'],['ext','External'],['team','Team']].map(([k,l])=>`<button aria-pressed="${U.exSrc===k}" data-a="exsrc" data-id="${k}">${l}</button>`).join('')}</div>${locSel('exloc')}</div>
   ${U.exCat==='Local'&&!loc?'<p class="mut" style="margin-top:10px">Choose a country to see news for your area.</p>':''}
   ${errBox()}${liveNote()}
-  <section class="sec"><div class="sh"><h2>${qq?'Reports matching “'+esc(U.q)+'”':U.exCat==='All'?'All news':U.exCat+' news'}</h2><span class="mut">${a.length} ${a.length===1?'article':'articles'}</span></div>
-  <div class="grid">${!D.loaded?skel(3):a.map(x=>card(x)).join('')||'<p class="empty">No articles found. Try another category or search term.</p>'}</div></section>
+  ${qq?ytSection():''}
+  <section class="sec"><div class="sh"><h2>${qq?'Results for “'+esc(U.q)+'”':U.exCat==='All'?'All news':U.exCat+' news'}</h2><span class="mut">${L.length} ${L.length===1?'result':'results'}</span></div>
+  <div class="grid">${!D.loaded?skel(3):L.map(x=>x.world?wCard(x):card(x)).join('')||'<p class="empty">Nothing found. Try another word, category or sort.</p>'}</div></section>
+  ${qq?toolsFor(U.q):''}
   ${qq?`<section class="sec"><div class="sh"><h2>Forum discussions</h2><span class="mut">${th.length}</span></div><div class="ul">${th.map(tRow).join('')||'<p class="empty">No discussions match.</p>'}</div></section>`:''}</div>`}
 
 function vForums(){
@@ -868,8 +1277,17 @@ function vAdmin(){
     <p class="err" id="aerr" role="alert"></p>
     <div class="acts" style="margin:0"><button class="btn">Save key</button><button type="button" class="btn gh" data-a="fetchnow" ${s.configured?'':'disabled'}>Fetch news now</button>${s.configured?'<button type="button" class="btn ln" data-a="rmkey">Remove key</button>':''}</div>
     <p class="mut">Each “Fetch news now” uses 7 of your 100 free daily requests. The automatic schedule uses 84.</p></form>
-    <section class="panel sec"><h2>Status</h2><div class="row"><div class="t"><b>Last check</b><small class="mut">${s.last_fetch?full(Date.parse(s.last_fetch)):'Not yet'}</small></div></div><div class="row"><div class="t"><b>Last new articles</b><small class="mut">${esc(s.last_added||'None yet')}</small></div></div>${s.last_error?`<div class="row"><div class="t"><b>Last problem</b><small class="mut">${esc(s.last_error)}</small></div></div>`:''}</section>`}
+    ${ytAdmin()}<section class="panel sec"><h2>Status</h2><div class="row"><div class="t"><b>Last check</b><small class="mut">${s.last_fetch?full(Date.parse(s.last_fetch)):'Not yet'}</small></div></div><div class="row"><div class="t"><b>Last new articles</b><small class="mut">${esc(s.last_added||'None yet')}</small></div></div>${s.last_error?`<div class="row"><div class="t"><b>Last problem</b><small class="mut">${esc(s.last_error)}</small></div></div>`:''}</section>`}
   return bar+`<div class="wrap"><div class="tabs" style="margin:16px 0" role="group" aria-label="Admin sections">${ADT.map(([k,l])=>`<button aria-pressed="${U.ad===k}" data-a="ad" data-id="${k}">${l}</button>`).join('')}<button data-a="adreload" aria-label="Reload dashboard">${U.busy?'<span class="spin"></span>':'Reload'}</button></div>${body}</div>`}
+
+function ytAdmin(){const y=D.yt||{};const pill=y.missing?'<span class="pill off">Update needed</span>':y.configured?'<span class="pill ok">Connected</span>':'<span class="pill off">Not connected</span>';
+  return `<form class="fm panel sec" data-f="yt"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>YouTube videos and Deeper Dive</h2>${pill}</div>
+  <p class="mut">Shows videos in search results and powers Deeper Dive. Your key is stored in the private part of the database.</p>
+  ${y.missing?`<p><b>Step 1.</b> Your database needs a one-time update. Copy it, then in Supabase open SQL Editor → New query → paste → Run.</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="copyyt">${ic('copy')}Copy database update</button><a class="btn ln" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase</a></div><p class="mut">When it says Success, come back and tap Reload at the top.</p>`:`
+  <label class="f">YouTube Data API key<input name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${y.configured?'A key is saved. Paste a new one to replace it.':'Paste your key from Google Cloud'}"></label>
+  <p class="err" id="yerr" role="alert"></p>
+  <div class="acts" style="margin:0"><button class="btn">Save key</button>${y.configured?'<button type="button" class="btn ln" data-a="ytrm">Remove key</button>':''}<button type="button" class="btn gh" data-a="copyyt">${ic('copy')}Copy database update</button></div>
+  <p class="mut">Searches today: ${y.searches_today??0} of ${y.daily_limit||90}. A normal search uses 1 and a Deeper Dive uses 3. Results are saved for 24 hours, so repeated searches are free. The count resets each day.</p>`}</form>`}
 
 // ---------- sheets ----------
 function openSheet(h,keep){const s=$('#sheet'),y=keep?s.querySelector('.pn')?.scrollTop:0;s.innerHTML=`<div class="pn" role="dialog" aria-modal="true">${h}</div>`;s.hidden=false;document.body.style.overflow='hidden';if(keep&&y)s.querySelector('.pn').scrollTop=y;else setTimeout(()=>(s.querySelector('[autofocus]')||s.querySelector('.pn button'))?.focus(),30)}
@@ -923,10 +1341,16 @@ async function adminDo(p,ok){try{await q(p);if(ok)toast(ok);U.confirm=null;await
 // ---------- events ----------
 const ACT={
   close:closeSheet,reload:()=>reloadAll(false),
-  art:id=>sArt(id),th:id=>sThread(id),
+  art:id=>{const a=findArt(id);if(a)bump(a.cat,[a.region]);sArt(id)},th:id=>sThread(id),
   cat:id=>{U.exCat=id;U.q='';if(route()==='explore')render();else location.hash='explore'},
   excat:id=>{U.exCat=id;render()},exsrc:id=>{U.exSrc=id;render()},fcat:id=>{U.fCat=id;render()},fsort:id=>{U.fSort=id;render()},upf:id=>{U.upF=id;render()},
-  clearq:()=>{U.q='';render()},
+  clearq:()=>{U.q='';U.ytq='';ss.set('exp',{q:'',ytq:'',srt:U.exSort});render()},
+  exsort:id=>{U.exSort=id;ss.set('exp',{q:U.q,ytq:U.ytq,srt:id});render()},
+  wopen:id=>{ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort,y:scrollY});location.href='world/#/a/'+encodeURIComponent(id)},
+  dive:id=>sDive(id),
+  ytretry:id=>{delete D.ytRes[id.toLowerCase()];ytFetch(id)},
+  copyyt:()=>copyText($('#sqlyt').textContent.trim()),
+  ytrm:async()=>{try{await q(sb.rpc('set_youtube_key',{new_key:''}));toast('YouTube key removed')}catch(e){toast(ferr(e),1)}await loadYt();D.ytRes={};render()},
   refresh:async()=>{if(U.loading)return;U.loading=true;render();const n=D.arts.length;await reloadAll(false);U.loading=false;render();if(!D.err&&D.arts.length===n)toast('You’re up to date.')},
   save:id=>needAuth('Sign in to save articles for later.',async()=>{const has=D.saved.has(id);has?D.saved.delete(id):D.saved.add(id);render();rerenderSheet();
     try{if(has)await q(sb.from('saved').delete().eq('user_id',D.me.id).eq('article_id',id));else await q(sb.from('saved').insert({article_id:id}));toast(has?'Removed from saved':'Saved to your profile');D.savedArts=null}
@@ -945,7 +1369,7 @@ const ACT={
   auth:id=>sAuth(id||'login'),
   logout:async()=>{await sb.auth.signOut();toast('Signed out');location.hash='home'},
   adapi:()=>{U.ad='api'},
-  ad:id=>{U.ad=id;U.edit=null;U.confirm=null;render()},rf:id=>{U.rf=id;render()},adreload:()=>adminLoad(),
+  ad:id=>{U.ad=id;U.edit=null;U.confirm=null;render()},rf:id=>{U.rf=id;render()},adreload:async()=>{await loadYt();adminLoad()},
   edit:id=>{U.edit=id;U.ad=D.admin.arts.find(a=>a.id===id).type==='announcement'?'ann':'publish';render();scrollTo(0,0)},
   canceledit:()=>{U.edit=null;render()},
   pin:id=>{const a=D.admin.arts.find(x=>x.id===id);adminDo(sb.from('articles').update({pinned:!a.pinned}).eq('id',id),a.pinned?'Unpinned':'Pinned to Home')},
@@ -964,7 +1388,7 @@ const ACT={
 };
 document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(!f)return;if(b.tagName!=='A'||b.dataset.a!=='adapi')e.preventDefault();f(b.dataset.id,b,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-document.addEventListener('input',e=>{if(e.target.dataset.c==='q'){U.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#eq');if(i){i.focus();i.setSelectionRange(p,p)}}});
+document.addEventListener('input',e=>{if(e.target.dataset.c==='q'){U.q=e.target.value;ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort});const p=e.target.selectionStart;render();const i=$('#eq');if(i){i.focus();i.setSelectionRange(p,p)}}});
 async function savePrefs(msg){try{await q(sb.from('user_settings').upsert({user_id:D.me.id,prefs:D.prefs}));toast(msg)}catch(e){toast(ferr(e),1)}}
 document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
   if(c==='loc'){if(D.me){D.prefs.loc=t.value;savePrefs(t.value?'Country set to '+t.value:'Showing all countries')}else{ls.set('loc',t.value);toast(t.value?'Country set to '+t.value:'Showing all countries')}render()}
@@ -974,7 +1398,9 @@ document.addEventListener('change',e=>{const t=e.target,c=t.dataset.c;
 const pwOk=p=>p&&p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
 const busy=(f,on)=>{const b=f.querySelector('button.btn:not([type=button])');if(b){b.disabled=on;if(on){b.dataset.t=b.innerHTML;b.innerHTML='<span class="spin"></span> Please wait…'}else if(b.dataset.t)b.innerHTML=b.dataset.t}};
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f));const err=m=>{const el=f.querySelector('.err');if(el)el.textContent=m;else toast(m,1)};
-  if(k==='search'){U.q=(v.q||'').trim();U.exCat='All';if(route()==='explore')render();else location.hash='explore';return}
+  if(k==='search'){U.q=(v.q||'').trim();U.ytq=U.q;U.exCat='All';ss.set('exp',{q:U.q,ytq:U.ytq,srt:U.exSort});if(route()==='explore')render();else location.hash='explore';ytFetch(U.q);const i=$('#eq');if(i)i.blur();return}
+  if(k==='yt'){const key=(v.key||'').trim();if(key.length<20)return err('Please paste the whole API key from Google Cloud.');
+    try{await q(sb.rpc('set_youtube_key',{new_key:key}));toast('YouTube connected');D.ytRes={};await loadYt();render()}catch(e){err(ferr(e))}return}
   if(k==='cfg'){const url=(v.url||'').trim().replace(/\/+$/,''),key=(v.key||'').trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url))return err('That doesn’t look like a Supabase Project URL. It should look like https://abcd1234.supabase.co');if(key.length<20)return err('Please paste the whole publishable or anon key.');if(/^sb_secret_/i.test(key)||/service_role/i.test(key))return err('That is a secret key. Never put it in your website. Use the publishable or anon key instead.');
     err('');$('#cfgtext').value=`window.ER_CONFIG = {\n  url: "${url}",\n  key: "${key}"\n};\n`;$('#cfgout').hidden=false;return}
   if(f.dataset.locked)return;f.dataset.locked=1;busy(f,true);
@@ -1047,12 +1473,14 @@ async function init(){
   if(/error_description=/.test(h)){const m=decodeURIComponent(((h.match(/error_description=([^&]+)/)||[])[1]||'').replace(/\+/g,' '));setTimeout(()=>toast(m?'That link didn’t work: '+m:'That link didn’t work. Please try again.',1),400)}
   try{sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){$('#main').innerHTML='<div class="wrap empty"><h2>Your config.js has a problem</h2><p>Check the Project URL and key, then reload.</p></div>';return}
   sb.auth.onAuthStateChange(ev=>{setTimeout(async()=>{if(ev==='PASSWORD_RECOVERY')sNewPw();if(['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(ev)&&D.loaded){try{await loadUser()}catch(e){}D.admin=null;render();if(ev==='SIGNED_IN'&&U.after&&D.me){const a=U.after;U.after=null;a()}}},0)});
+  const ex=ss.get('exp',null);if(ex){U.q=ex.q||'';U.ytq=ex.ytq||'';U.exSort=ex.srt||'latest'}
   render();
-  try{await Promise.all([loadPublic(),loadUser()]);D.err=''}catch(e){D.err=ferr(e)}
-  D.loaded=true;
+  try{await Promise.all([loadPublic(),loadUser(),loadYt()]);D.err=''}catch(e){D.err=ferr(e)}
+  D.loaded=true;if(U.ytq&&route()==='explore')ytFetch(U.ytq);
   if(/type=signup/.test(h)&&D.me)setTimeout(()=>toast('Your email is confirmed. Welcome!'),300);
   if(/access_token|error_description|type=recovery|type=signup/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#home');
   render();
+  if(ex&&ex.y&&route()==='explore'){const y=ex.y;ss.set('exp',{...ex,y:0});const go=(n)=>{if(D.wn||n>20){render();scrollTo(0,y)}else setTimeout(()=>go(n+1),100)};go(0)}
   setInterval(()=>{if(document.visibilityState==='visible'&&!U.loading)reloadAll(true)},3*60e3);
 }
 shdInit();
