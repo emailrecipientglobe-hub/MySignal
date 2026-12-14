@@ -66,6 +66,114 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 .fbc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fbc h2{margin-bottom:4px}
 #fbp h2 .ic{vertical-align:-3px}
 </style>
+<style>
+/* ---------- welcome page ---------- */
+body.wel #nav,body.wel #shd{display:none}
+body.wel #main{padding-bottom:0}
+.wl{--wl:#AA91EF;--wl2:#CDBDF8;overflow-x:clip}
+.wlw{max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
+.wlhero{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding-bottom:clamp(56px,8vw,96px);background:radial-gradient(900px 560px at 88% 8%,rgba(170,145,239,.36),transparent 62%),radial-gradient(760px 520px at -4% 100%,rgba(116,72,230,.34),transparent 62%),linear-gradient(165deg,#1C1042,#130A2D 58%,#0D0721)}
+.wlbg{position:absolute;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:center;gap:1.2vw;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.wlbg div{display:flex;white-space:nowrap;width:max-content;animation:wdrift 70s linear infinite}
+.wlbg div:nth-child(2){animation-direction:reverse;animation-duration:84s}
+.wlbg span{padding-right:4vw;font-size:clamp(64px,11vw,168px);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1.02;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.075)}
+@keyframes wdrift{to{transform:translateX(-50%)}}
+.wlbar{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.wlbrand{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font-weight:800;font-size:19px;letter-spacing:-.01em;padding:0;cursor:pointer;min-height:44px}
+.wlbrand .logo{width:38px;height:38px;filter:drop-shadow(0 6px 16px rgba(170,145,239,.45))}
+.wllinks{display:none;gap:2px;margin-left:auto}
+.wllinks button,.wlsi,.wlfoot nav button{background:none;border:0;color:inherit;font-weight:600;font-size:15px;cursor:pointer;min-height:44px;padding:0 14px;border-radius:999px;opacity:.86;transition:background .2s,opacity .2s}
+.wllinks button:hover,.wlsi:hover{opacity:1;background:rgba(255,255,255,.09)}
+.wlacts{display:flex;align-items:center;gap:4px;margin-left:auto}
+@media(min-width:760px){.wllinks{display:flex}.wlacts{margin-left:10px}}
+.wlpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--wl);color:#170C38;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 12px 30px -12px rgba(170,145,239,.85);transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s,box-shadow .3s}
+.wlpill:hover{transform:translateY(-2px);background:#BBA6F4}.wlpill:active{transform:scale(.97)}
+.wlpill .ic{width:18px;height:18px}
+.wlpill.ol{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.wlpill.ol:hover{background:rgba(255,255,255,.09)}
+.wlpill.ol.dk{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.wlpill.ol.dk:hover{background:var(--soft)}
+.wlpill.sm{min-height:40px;padding:0 16px;font-size:14px;box-shadow:none}
+.wlgrid{display:grid;gap:40px;padding-top:clamp(24px,6vw,76px)}
+@media(min-width:1000px){.wlgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}.wlgrid .wlt{font-size:min(6.5vw,88px)}}
+.wleye{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wl2);padding:8px 14px;border-radius:999px;background:rgba(170,145,239,.13);box-shadow:inset 0 0 0 1px rgba(170,145,239,.32);animation:up .6s .05s both}
+.wl .dot{width:8px;height:8px;border-radius:50%;background:var(--wl);flex:none;animation:wping 2.2s ease-out infinite}
+@keyframes wping{0%{box-shadow:0 0 0 0 rgba(170,145,239,.7)}80%,100%{box-shadow:0 0 0 9px rgba(170,145,239,0)}}
+.wlt{display:grid;font-size:clamp(46px,10.4vw,116px);font-weight:800;line-height:.92;letter-spacing:-.045em;text-transform:uppercase;margin:22px 0}
+.wlt .l2{color:var(--wl)}
+.wlt .ww{display:inline-block;white-space:nowrap}
+.wlt .ch{display:inline-block;animation:wrise .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes wrise{from{transform:translateY(.55em) rotate(5deg);opacity:0}}
+.wlsub{font-size:clamp(17px,2.1vw,20px);line-height:1.5;color:rgba(255,255,255,.8);max-width:36ch;animation:up .7s .75s both}
+.wlhero .wlcta{animation:up .7s .9s both}
+.wlcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.wlalt{margin-top:16px;font-size:15px;color:rgba(255,255,255,.72);animation:up .7s 1.02s both}
+.wlalt button{background:none;border:0;color:#fff;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.wlprev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:26px;padding:8px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 40px 90px -40px rgba(0,0,0,.75);animation:up .9s .95s both}
+.wlph{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--wl2);padding:12px 14px 6px;text-transform:uppercase;letter-spacing:.12em}
+.wlpi{display:grid;gap:5px;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:14px;border-radius:18px;cursor:pointer;transition:background .25s}
+.wlpi:hover{background:rgba(255,255,255,.08)}
+.wlpt{font-size:12.5px;color:rgba(255,255,255,.62);font-weight:600}
+.wlpi b{font-size:16.5px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.wlsec{padding-top:clamp(64px,9vw,112px)}
+.wlk{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lk);margin-bottom:12px}
+.wlh2{font-size:clamp(32px,5.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1;max-width:17ch;margin-bottom:30px}
+.wllead{color:var(--mut);font-size:18px;margin:-14px 0 30px}
+.wlfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.wlf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s}
+.wlf:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 24px 50px -30px rgba(106,79,201,.55)}
+.wlf i{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--soft);color:var(--lk);margin-bottom:20px}
+.wlf i .ic{width:24px;height:24px}
+.wlf h3{font-size:19px;margin-bottom:6px;letter-spacing:-.015em}.wlf p{color:var(--mut);font-size:15.5px}
+@media(max-width:639px){.wlf{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px}.wlf i{grid-row:span 2;margin:0;width:46px;height:46px}.wlf h3{font-size:18px;margin-bottom:4px}.wlf p{font-size:15px}}
+.wlsteps{list-style:none;margin:0;padding:0;display:grid;gap:28px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.wlsteps li{border-top:2px solid var(--ink);padding-top:18px}
+.wlsteps b{font-size:14px;font-weight:800;color:var(--lk);letter-spacing:.08em}
+.wlsteps h3{font-size:25px;margin:10px 0 8px;letter-spacing:-.025em}.wlsteps p{color:var(--mut)}
+.wlrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:30px}.wlrow .wlh2{margin-bottom:0}
+.wlpr{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px}
+.wlpc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:20px}
+.wlpc.hot{background:radial-gradient(500px 300px at 100% 0%,rgba(170,145,239,.35),transparent 60%),linear-gradient(165deg,#1E1145,#110A28);color:#fff;border-color:transparent;box-shadow:0 34px 70px -34px rgba(80,40,180,.75)}
+.wlpc h3{font-size:22px;letter-spacing:-.02em}
+.wlamt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wlamt b{font-size:60px;font-weight:800;letter-spacing:-.05em;line-height:1}.wlamt span{color:var(--mut);font-size:15px;font-weight:600}
+.wlpc.hot .wlamt span{color:rgba(255,255,255,.72)}
+.wlpc ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;flex:1;align-content:start}
+.wlpc li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4}
+.wlpc li .ic{width:20px;height:20px;color:var(--lk);margin-top:1px;stroke-width:2.6}.wlpc.hot li .ic{color:var(--wl)}
+.wlpc .wlpill{align-self:flex-start}
+.wlbadge{position:absolute;top:26px;right:26px;font-size:12px;font-weight:800;background:var(--wl);color:#170C38;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.wlfaq{max-width:840px;border-top:1px solid var(--line)}
+.wlfaq details{border-bottom:1px solid var(--line)}
+.wlfaq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;padding:22px 0;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.wlfaq summary::-webkit-details-marker{display:none}
+.wlfaq summary span{font-size:28px;font-weight:400;line-height:1;color:var(--lk);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wlfaq details[open] summary span{transform:rotate(45deg)}
+.wlfaq details p{color:var(--mut);padding:0 0 24px;max-width:62ch;font-size:16.5px;animation:up .35s both}
+.wlend{margin-top:clamp(64px,9vw,112px);color:#fff;text-align:center;padding:clamp(60px,9vw,104px) 0;background:radial-gradient(700px 420px at 82% 0%,rgba(170,145,239,.36),transparent 62%),radial-gradient(600px 400px at 0% 100%,rgba(116,72,230,.3),transparent 62%),linear-gradient(165deg,#1C1042,#0D0721)}
+.wlend h2{font-size:clamp(38px,7vw,76px);font-weight:800;letter-spacing:-.045em;text-transform:uppercase;line-height:.94}
+.wlend p{color:rgba(255,255,255,.76);margin-top:16px;font-size:18px}
+.wlend .wlcta{justify-content:center}
+.wlfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:26px;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.wlfoot .wlbrand{cursor:default;font-size:17px}.wlfoot .wlbrand .logo{width:32px;height:32px}
+.wlfoot nav{display:flex;flex-wrap:wrap;margin-left:auto}
+.wlfoot nav button{color:var(--mut);font-size:14px;padding:0 10px}
+.wlfoot p{width:100%;color:var(--mut);font-size:13px}
+.wl.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.wl.js .rv.in{opacity:1;transform:none}
+.wl.js .rv .rv:nth-child(2){transition-delay:.07s}.wl.js .rv .rv:nth-child(3){transition-delay:.14s}.wl.js .rv .rv:nth-child(4){transition-delay:.21s}.wl.js .rv .rv:nth-child(5){transition-delay:.28s}.wl.js .rv .rv:nth-child(6){transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.wlbg div{animation:none}.wl.js .rv{opacity:1;transform:none}}
+/* name / guest badge on Home */
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.achip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;border:0;background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.1));color:var(--hink,var(--ink));font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 1px light-dark(rgba(106,79,201,.22),rgba(255,255,255,.18));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;z-index:2;transition:transform .25s cubic-bezier(.16,1,.3,1);animation:up .4s both}
+.achip:hover{transform:translateY(-1px)}
+.achip .acv{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:var(--on);font-weight:800;font-size:16px;flex:none}
+.achip .acv .ic{width:18px;height:18px}
+.achip .acn{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achip .acs{font-weight:650;color:var(--lk);padding-left:9px;border-left:1px solid light-dark(rgba(106,79,201,.25),rgba(255,255,255,.22))}
+/* password field */
+.pwf{display:grid;gap:6px;font-weight:600;font-size:14px}
+.pwr{position:relative}.pwr input{padding-right:78px}
+.pwv{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:36px;min-width:58px;padding:0 12px;border:0;border-radius:10px;background:var(--soft);color:var(--lk);font-weight:700;font-size:13px;cursor:pointer}
+</style>
 <div id="app">
 <nav id="nav" aria-label="Main">
 <div class="nb"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="mk0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DEFE"/><stop offset=".5" stop-color="#B89CF6"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#mk0)"/><path d="M31 36A25 25 0 0 0 31 68M69 36A25 25 0 0 1 69 68M24 26A37 37 0 0 0 24 78M76 26A37 37 0 0 1 76 78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 33L65 47H61V67Q61 69 59 69H54V61Q54 59 52 59H48Q46 59 46 61V69H41Q39 69 39 67V47H35Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>My Signal</div>
@@ -1294,7 +1402,10 @@ const U={exCat:'All',exSrc:'all',exSort:'latest',ytq:'',q:'',fCat:'All',fSort:'t
 const me=()=>D.me;
 const isAdmin=()=>!!(D.me&&D.me.role==='admin'&&!D.me.banned);
 const getLoc=()=>D.me?D.prefs.loc||'':ls.get('loc','');
-const route=()=>{const r=location.hash.slice(1);if(/^story\//.test(r))return 'story';return ['home','forums','updates','profile','admin'].includes(r)?r:'home'};
+const route=()=>{const r=location.hash.slice(1);if(/^story\//.test(r))return 'story';if(r==='welcome')return 'welcome';const k=['home','forums','updates','profile','admin'].includes(r)?r:'home';return k==='home'&&wantWel()?'welcome':k};
+// Welcome page: shown when someone opens the site and isn't signed in, until they choose "Continue as guest" (remembered for this visit).
+const hasTok=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))||/access_token=/.test(location.hash)}catch(e){return false}};
+function wantWel(){if(!READY||D.me||ss.get('guest',false))return false;return D.loaded?true:!hasTok()}
 const live=()=>D.arts.filter(a=>a.at<=now());
 function ago(t){const s=(now()-t)/1e3;if(s<60)return 'Just now';const m=s/60;if(m<60)return Math.floor(m)+' min ago';const h=m/60;if(h<24)return Math.floor(h)+' h ago';const d=h/24;if(d<7)return Math.floor(d)+(Math.floor(d)===1?' day ago':' days ago');return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
 const full=t=>new Date(t).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
@@ -1654,9 +1765,9 @@ function sortList(L){const loc=getLoc(),srt=U.exSort,isLoc=x=>!!loc&&((x.ctrys||
 function vHome(){
   const u=me(),qq=norm(U.q),res=!!qq||U.exCat!=='All';
   if(qq||!res)loadWorld();
-  return `<section class="hero${res?' sm':''}"><div class="wrap"><div class="brand">${mark()}My Signal</div>${res?'':`<div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div>
+  return `<section class="hero${res?' sm':''}"><div class="wrap"><div class="hbar"><div class="brand">${mark()}My Signal</div>${acctChip()}</div>${res?'':`<div class="orb" aria-hidden="true">${mark('big')}<span></span><span></span></div>
   <h1>${u?'Hello, '+esc(u.name.split(' ')[0])+'. ':''}News, announcements and discussions in one place.</h1>
-  <p>${u&&D.prefs.cats.length?'Your feed shows '+D.prefs.cats.join(', ')+' news.':'Search news, World News, videos and discussions. No account needed to browse.'}</p>`}
+  <p>${u&&D.prefs.cats.length?'Your feed shows '+D.prefs.cats.join(', ')+' news.':(u?'Search news, World News, videos and discussions.':'Search news, World News, videos and discussions. No account needed to browse.')}</p>`}
   <form class="srch" data-f="search" role="search">${ic('search')}<label class="sr" for="eq">Search</label><input id="eq" name="q" value="${esc(U.q)}" placeholder="Search news, countries, topics or videos" autocomplete="off" enterkeyhint="search" data-c="q">${U.q?'<button type="button" class="ib" data-a="clearq" aria-label="Clear search">'+ic('x')+'</button>':''}<button class="go" aria-label="Search">${ic('arrow')}</button></form>
   ${res?`<div class="sortc" role="group" aria-label="Sort results">${SORTS.map(([k,l,i])=>`<button aria-pressed="${U.exSort===k}" data-a="exsort" data-id="${k}">${ic(i)}${l}</button>`).join('')}</div>`:''}
   </div></section>${res?homeResults():homeFeed()}`}
@@ -1830,6 +1941,19 @@ function ytAdmin(){const y=D.yt||{},old=!y.missing&&(y.v||1)<2;const pill=y.miss
 
 // ---------- sheets ----------
 function openSheet(h,keep){const s=$('#sheet'),y=keep?s.querySelector('.pn')?.scrollTop:0;s.innerHTML=`<div class="pn" role="dialog" aria-modal="true">${h}</div>`;s.hidden=false;document.body.style.overflow='hidden';if(keep&&y)s.querySelector('.pn').scrollTop=y;else setTimeout(()=>(s.querySelector('[autofocus]')||s.querySelector('.pn button'))?.focus(),30)}
+function authErr(e){const m=String((e&&(e.message||e.code))||'');
+  if(/not.?confirmed/i.test(m))return 'This account isn’t confirmed yet. An administrator needs to switch off email confirmation for My Signal.';
+  if(/invalid.*(login|credentials)|invalid_credentials/i.test(m))return 'Email or password is incorrect.';
+  if(/already.*registered|already exists|user_already_exists/i.test(m))return 'An account with this email already exists. Try signing in.';
+  if(/not.?authori[sz]ed/i.test(m))return 'Sign-up emails can’t be sent for this site yet. An administrator needs to switch off email confirmation.';
+  if(/rate.?limit|too many|over_email_send_rate_limit|429/i.test(m))return 'Too many tries in a short time. Please wait a few minutes and try again.';
+  if(/signups? not allowed|signup_disabled/i.test(m))return 'New sign-ups are switched off for this site right now.';
+  if(/weak|password should/i.test(m))return 'Please choose a stronger password: at least 8 characters, with a letter and a number.';
+  return ferr(e)}
+async function signedIn(greet,pend){try{await loadUser()}catch(e){}D.admin=null;closeSheet();
+  const nm=D.me&&D.me.name?D.me.name.split(' ')[0]:'';toast(greet+(nm?', '+nm:'')+'!');
+  if(pend){render();return}
+  U.homeY=null;if(location.hash==='#home')render();else location.hash='home';scrollTo(0,0)}
 function closeSheet(){const s=$('#sheet');s.hidden=true;s.innerHTML='';document.body.style.overflow='';U.sheet=null}
 const hd=t=>`<div class="pt"><span class="mut">${t}</span><button class="ib" data-a="close" aria-label="Close">${ic('x')}</button></div>`;
 const findArt=id=>D.arts.find(x=>x.id===id)||D.savedArts?.find(x=>x.id===id)||D.admin?.arts.find(x=>x.id===id);
@@ -1859,20 +1983,93 @@ function sCompose(){U.sheet=['new'];openSheet(`${hd('New post')}<form class="fm"
   <label class="f">Title<input name="title" maxlength="120" autofocus required></label><label class="f">Details<textarea name="body" maxlength="4000" required></textarea></label>
   <p class="mut">Be kind and stay on topic. Posts can be reported and reviewed by moderators.</p><p class="err" id="nerr" role="alert"></p><button class="btn" style="justify-self:start">Post</button></form>`)}
 function sAuth(mode='login',msg=''){U.sheet=['auth'];const r=mode==='register',f=mode==='forgot';
-  openSheet(`${hd('Account')}<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">${mark()}<h2>${r?'Create your account':f?'Reset your password':'Sign in'}</h2></div>${msg?`<p class="mut" style="margin-bottom:12px">${esc(msg)}</p>`:''}
-  <form class="fm" data-f="${mode}" novalidate>${r?'<label class="f">Display name<input name="name" maxlength="40" autocomplete="name" autofocus required></label>':''}
+  openSheet(`${hd('Account')}<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">${mark()}<h2>${r?'Create your account':f?'Reset your password':'Sign in'}</h2></div>${!msg&&r?'<p class="mut" style="margin-bottom:12px">Free, and it takes a few seconds.</p>':''}${msg?`<p class="mut" style="margin-bottom:12px">${esc(msg)}</p>`:''}
+  <form class="fm" data-f="${mode}" novalidate>${r?'<label class="f">Your name<input name="name" maxlength="40" autocomplete="name" autocapitalize="words" autofocus required><span class="mut" style="font-weight:400">This is how you’ll appear in My Signal.</span></label>':''}
   <label class="f">Email<input name="email" type="email" autocomplete="email" autocapitalize="off" ${r?'':'autofocus'} required></label>
-  ${f?'':`<label class="f">Password<input name="pw" type="password" autocomplete="${r?'new-password':'current-password'}" required>${r?'<span class="mut" style="font-weight:400">At least 8 characters, with a letter and a number.</span>':''}</label>`}
+  ${f?'':`<div class="f pwf"><label for="apw">Password</label><div class="pwr"><input id="apw" name="pw" type="password" autocomplete="${r?'new-password':'current-password'}" required><button type="button" class="pwv" data-a="pwv" aria-pressed="false" aria-label="Show password">Show</button></div>${r?'<span class="mut" style="font-weight:400">At least 8 characters, with a letter and a number.</span>':''}</div>`}
   <p class="err" id="aerr2" role="alert"></p><p class="mut" id="aok" role="status"></p><button class="btn">${r?'Create account':f?'Send reset link':'Sign in'}</button></form>
   <p class="mut" style="margin-top:14px">${r?'Already have an account? <button class="lkb" data-a="auth">Sign in</button>':f?'<button class="lkb" data-a="auth">Back to sign in</button>':'New here? <button class="lkb" data-a="auth" data-id="register">Create an account</button> · <button class="lkb" data-a="auth" data-id="forgot">Forgot password?</button>'}</p>`)}
 function sNewPw(){U.sheet=['pw'];openSheet(`${hd('Account')}<h2 style="margin-bottom:12px">Choose a new password</h2><form class="fm" data-f="newpw" novalidate><label class="f">New password<input name="pw" type="password" autocomplete="new-password" autofocus required><span class="mut" style="font-weight:400">At least 8 characters, with a letter and a number.</span></label><p class="err" id="aerr2" role="alert"></p><button class="btn">Save new password</button></form>`)}
 
+// ---------- welcome page ----------
+Object.assign(IC,{user:'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',check:'M5 12.5l4.5 4.5L19 7.5',book:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',eye:'M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z'});
+const WFEAT=[['clock','Latest news every hour','World, Technology, Business and Local headlines, refreshed automatically.'],
+ ['search','Search any topic','Type a country, a topic or a name and get the stories and videos that match.'],
+ ['book','Read it your way','Switch between a quick summary and the detailed story, with the original reports linked.'],
+ ['play','Videos for you','Deeper Dive finds YouTube videos about the topics you follow.'],
+ ['chat','Talk it through','Ask questions, start discussions and reply to others in Forums.'],
+ ['spark','Help shape it','Send an idea or report a problem with Feedback. We read every message.']];
+const WFAQ=[['Is My Signal free?','Yes. Everything is free, for guests and members. There are no paid plans and no hidden fees.'],
+ ['Do I need an account?','No. As a guest you can read the news, search, watch videos and browse Forums. A free account lets you post and reply, save stories and personalise your feed.'],
+ ['What do I need to sign up?','Just your name, your email and a password. You’re signed in straight away and your name appears on Home.'],
+ ['Where does the news come from?','World News stories are written in plain language from original reports, and each story links to them. Latest headlines come from news publishers and link to the full article.'],
+ ['Can I change my name later?','Yes. Open Profile, change your name and tap Save.']];
+const splitRise=(t,d0)=>{let i=0;return t.split(' ').map(w=>`<span class="ww">${[...w].map(ch=>`<span class="ch" style="animation-delay:${(d0+(i++)*.028).toFixed(3)}s">${esc(ch)}</span>`).join('')}</span>`).join(' ')};
+function vWelcome(){
+  if(!D.wn)loadWorld();
+  const all=(D.wn||[]).slice().sort((a,b)=>b.at-a.at),st=all.slice(0,3),st2=all.slice(3,6);
+  const nav=`<button data-a="wto" data-id="wfeat">Features</button><button data-a="wto" data-id="wprice">Pricing</button><button data-a="wto" data-id="wfaq">FAQ</button>`;
+  return `<div class="wl">
+<section class="wlhero" id="wtop">
+  <div class="wlbg" aria-hidden="true"><div><span>World</span><span>Technology</span><span>Local</span><span>Business</span><span>World</span><span>Technology</span><span>Local</span><span>Business</span></div><div><span>Videos</span><span>Forums</span><span>Search</span><span>Deeper Dive</span><span>Videos</span><span>Forums</span><span>Search</span><span>Deeper Dive</span></div><div><span>Summarized</span><span>Detailed</span><span>For You</span><span>Feedback</span><span>Summarized</span><span>Detailed</span><span>For You</span><span>Feedback</span></div></div>
+  <header class="wlw wlbar"><button class="wlbrand" data-a="wto" data-id="wtop" aria-label="My Signal, back to top">${mark()}<span>My Signal</span></button>
+    <nav class="wllinks" aria-label="On this page">${nav}</nav>
+    <div class="wlacts"><button class="wlsi" data-a="auth">Sign in</button><button class="wlpill sm" data-a="auth" data-id="register">Sign up</button></div></header>
+  <div class="wlw wlgrid">
+    <div class="wlin">
+      <p class="wleye"><span class="dot"></span>News · Videos · Discussion</p>
+      <h1 class="wlt" aria-label="The news, tuned to you."><span aria-hidden="true" class="l1">${splitRise('The news,',.15)}</span><span aria-hidden="true" class="l2">${splitRise('tuned to you.',.45)}</span></h1>
+      <p class="wlsub">Fresh headlines every hour, videos picked for what you like, and a friendly place to talk it all through.</p>
+      <div class="wlcta"><button class="wlpill" data-a="auth" data-id="register">Sign up free ${ic('arrow')}</button><button class="wlpill ol" data-a="guest">Continue as guest</button></div>
+      <p class="wlalt">Already have an account? <button data-a="auth">Sign in</button></p>
+    </div>
+    <div class="wlprev" aria-label="Latest from World News">
+      <div class="wlph"><span class="dot"></span>Latest from World News</div>
+      ${st.length?st.map(x=>`<button class="wlpi" data-a="wopen" data-id="${esc(x.wid)}"><span class="wlpt">${esc(x.wcat)} · ${esc(x.region)}</span><b>${esc(x.title)}</b></button>`).join(''):'<div class="wlpi"><span class="spin"></span></div>'}
+    </div>
+  </div>
+</section>
+<section class="wlsec wlw rv" id="wfeat" aria-labelledby="wfh">
+  <p class="wlk">Features</p><h2 id="wfh" class="wlh2">Everything you need to stay in tune.</h2>
+  <div class="wlfg">${WFEAT.map(([i,t,d])=>`<div class="wlf rv"><i>${ic(i)}</i><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+</section>
+<section class="wlsec wlw rv" aria-labelledby="whh">
+  <p class="wlk">How it works</p><h2 id="whh" class="wlh2">Three steps. No fuss.</h2>
+  <ol class="wlsteps">
+    <li class="rv"><b>01</b><h3>Open My Signal</h3><p>Browse as a guest, or sign up in seconds with your name, email and password.</p></li>
+    <li class="rv"><b>02</b><h3>Read and watch</h3><p>Skim the summary, open the detailed story, or watch videos on the topic.</p></li>
+    <li class="rv"><b>03</b><h3>Join in</h3><p>Save the stories you like and talk them through with others in Forums.</p></li>
+  </ol>
+</section>
+${st2.length?`<section class="wlsec wlw rv" aria-labelledby="wsh"><div class="wlrow"><div><p class="wlk">Latest stories</p><h2 id="wsh" class="wlh2">What’s happening now.</h2></div><button class="wlpill ol dk" data-a="guest">See all stories ${ic('arrow')}</button></div><div class="grid">${st2.map(wCard).join('')}</div></section>`:''}
+<section class="wlsec wlw rv" id="wprice" aria-labelledby="wph">
+  <p class="wlk">Pricing</p><h2 id="wph" class="wlh2">Free. Really.</h2><p class="wllead">My Signal costs nothing to use. Pick how you want to start.</p>
+  <div class="wlpr">
+    <div class="wlpc rv"><h3>Guest</h3><p class="wlamt"><b>$0</b><span>No account needed</span></p>
+      <ul>${['Read all the news','Search news, countries and topics','Watch videos in Deeper Dive','Browse Forums'].map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul>
+      <button class="wlpill ol dk" data-a="guest">Continue as guest</button></div>
+    <div class="wlpc hot rv"><span class="wlbadge">Recommended</span><h3>Member</h3><p class="wlamt"><b>$0</b><span>Free account</span></p>
+      <ul>${['Everything in Guest','Post and reply in Forums','Save stories to read later','Personalise your feed and videos','Your name on Home'].map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul>
+      <button class="wlpill" data-a="auth" data-id="register">Sign up free</button></div>
+  </div>
+</section>
+<section class="wlsec wlw rv" id="wfaq" aria-labelledby="wqh">
+  <p class="wlk">FAQ</p><h2 id="wqh" class="wlh2">Questions? Answers.</h2>
+  <div class="wlfaq">${WFAQ.map(([q2,a])=>`<details><summary>${q2}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join('')}</div>
+</section>
+<section class="wlend rv"><div class="wlw"><h2>Ready to tune in?</h2><p>Join free in seconds, or take a look around first.</p>
+  <div class="wlcta"><button class="wlpill" data-a="auth" data-id="register">Sign up free ${ic('arrow')}</button><button class="wlpill ol" data-a="guest">Continue as guest</button></div></div></section>
+<footer class="wlw wlfoot"><div class="wlbrand">${mark()}<span>My Signal</span></div><nav aria-label="Footer">${nav}<button data-a="auth">Sign in</button></nav><p>© ${new Date().getFullYear()} My Signal</p></footer>
+</div>`}
+function welAnim(){const els=document.querySelectorAll('.wl .rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+  document.querySelector('.wl').classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+function acctChip(){const u=me();return u?`<a class="achip" href="#profile" aria-label="Signed in as ${esc(u.name)}. Open your profile"><span class="acv">${esc((u.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="acn">${esc(u.name.split(' ')[0])}</span></a>`:`<button class="achip" data-a="auth" aria-label="You are browsing as a guest. Sign in"><span class="acv">${ic('user')}</span><span class="acn">Guest</span><span class="acs">Sign in</span></button>`}
 // ---------- render ----------
-function render(){const r=READY&&window.supabase?route():'setup';document.body.classList.toggle('adm',r==='admin'||r==='setup');
+function render(){const r=READY&&window.supabase?route():'setup';document.body.classList.toggle('adm',r==='admin'||r==='setup');document.body.classList.toggle('wel',r==='welcome');
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const v={setup:vSetup,home:vHome,story:vStory,forums:vForums,updates:vUpdates,profile:vProfile,admin:vAdmin}[r];
+  const v={setup:vSetup,welcome:vWelcome,home:vHome,story:vStory,forums:vForums,updates:vUpdates,profile:vProfile,admin:vAdmin}[r];
   try{$('#main').innerHTML=v()}catch(e){console.error(e);$('#main').innerHTML='<div class="wrap empty"><h2>Something went wrong</h2><p>Please reload the page.</p></div>'}
-  document.title=(r==='home'||r==='setup'?'':r[0].toUpperCase()+r.slice(1)+' · ')+'My Signal';shdSize()}
+  document.title=(r==='home'||r==='setup'?'':r==='welcome'?'Welcome · ':r[0].toUpperCase()+r.slice(1)+' · ')+'My Signal';if(r==='welcome')welAnim();shdSize()}
 function rerenderSheet(){if(!U.sheet)return;const[k,id]=U.sheet;if(k==='art'&&findArt(id))sArt(id,true);else if(k==='th'){const t=curThread(id);if(t&&t.replies)drawThread(t,true)}}
 function needAuth(msg,fn){const u=me();if(!u){U.after=fn;sAuth('login',msg);return}if(u.banned)return toast('Your account is restricted from posting.',1);fn()}
 async function adminDo(p,ok){try{await q(p);if(ok)toast(ok);U.confirm=null;await loadAdmin();await loadPublic()}catch(e){toast(e.code==='23505'?'An article with this headline already exists.':ferr(e),1)}if(!typing())render()}
@@ -1923,7 +2120,10 @@ const ACT={
   mydel:async id=>{if(U.confirm!=='my'+id){U.confirm='my'+id;rerenderSheet();return}U.confirm=null;try{await q(sb.from('threads').delete().eq('id',id));closeSheet();toast('Discussion deleted');D.admin=null;await reloadAll(true)}catch(e){toast(ferr(e),1)}},
   delmyrep:async id=>{const[tid,rid]=id.split(':');try{await q(sb.from('replies').delete().eq('id',rid));toast('Reply deleted');const t=curThread(tid);if(t)t.reply_count=Math.max(0,t.reply_count-1);sThread(tid,true);render()}catch(e){toast(ferr(e),1)}},
   auth:id=>sAuth(id||'login'),
-  logout:async()=>{await sb.auth.signOut();toast('Signed out');location.hash='home'},
+  guest:()=>{ss.set('guest',true);if(location.hash==='#home')render();else location.hash='home';scrollTo(0,0)},
+  wto:id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},
+  pwv:()=>{const i=$('#sheet input[name=pw]'),b=$('#sheet .pwv');if(!i)return;const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'Hide':'Show';b.setAttribute('aria-pressed',sh)},
+  logout:async()=>{await sb.auth.signOut();ss.set('guest',false);toast('Signed out');if(location.hash==='#home')render();else location.hash='home';scrollTo(0,0)},
   adapi:()=>{U.ad='api'},
   ad:id=>{U.ad=id;U.edit=null;U.confirm=null;render()},rf:id=>{U.rf=id;render()},adreload:async()=>{await loadYt();adminLoad()},
   edit:id=>{U.edit=id;U.ad=D.admin.arts.find(a=>a.id===id).type==='announcement'?'ann':'publish';render();scrollTo(0,0)},
@@ -1968,18 +2168,22 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.f;if(!
     finally{delete f.dataset.locked;if(document.body.contains(f))busy(f,false)}return}
   if(f.dataset.locked)return;f.dataset.locked=1;busy(f,true);
   try{
-  if(k==='login'){const {error}=await sb.auth.signInWithPassword({email:(v.email||'').trim(),password:v.pw||''});
-    if(error)return err(/confirm/i.test(error.message)?'Please confirm your email first. Check your inbox for the link.':/invalid/i.test(error.message)?'Email or password is incorrect.':ferr(error));
-    closeSheet();toast('Welcome back');return}
-  if(k==='register'){const nm=(v.name||'').trim(),em=(v.email||'').trim();
-    if(nm.length<2)return err('Please enter a display name of at least 2 characters.');
+  if(k==='login'){const pend=U.after,em=(v.email||'').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err('Please enter the email you signed up with.');if(!v.pw)return err('Please enter your password.');
+    const {error}=await sb.auth.signInWithPassword({email:em,password:v.pw});
+    if(error)return err(authErr(error));
+    await signedIn('Welcome back',pend);return}
+  if(k==='register'){const pend=U.after,nm=(v.name||'').trim().replace(/\s+/g,' '),em=(v.email||'').trim();
+    if(nm.length<2)return err('Please enter your name (at least 2 characters).');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err('Please enter a valid email address.');
     if(!pwOk(v.pw))return err('Password needs at least 8 characters, including a letter and a number.');
     const {data,error}=await sb.auth.signUp({email:em,password:v.pw,options:{data:{name:nm},emailRedirectTo:SITE}});
-    if(error)return err(/registered|exists/i.test(error.message)?'An account with this email already exists. Try signing in.':ferr(error));
+    if(error)return err(authErr(error));
     if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)return err('An account with this email already exists. Try signing in.');
-    if(data.session){closeSheet();toast('Welcome to My Signal, '+nm.split(' ')[0]);return}
-    f.querySelector('#aok').textContent='Almost done! We sent a link to '+em+'. Open it on this device to confirm your account.';f.reset();return}
+    let ok=!!data.session;
+    if(!ok){const r=await sb.auth.signInWithPassword({email:em,password:v.pw});ok=!r.error}
+    if(ok){await signedIn('Welcome to My Signal',pend);return}
+    f.querySelector('#aok').textContent='Your account was created. Email confirmation is still switched on for this site, so you can sign in once an administrator turns it off.';f.reset();return}
   if(k==='forgot'){const em=(v.email||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return err('Please enter a valid email address.');
     const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:SITE});if(error)return err(ferr(error));f.querySelector('#aok').textContent='If that email has an account, a reset link is on its way.';return}
   if(k==='newpw'){if(!pwOk(v.pw))return err('Password needs at least 8 characters, including a letter and a number.');const {error}=await sb.auth.updateUser({password:v.pw});if(error)return err(ferr(error));closeSheet();toast('Password updated');return}
