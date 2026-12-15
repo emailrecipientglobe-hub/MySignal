@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Signal</title>
 <meta name="description" content="My Signal: news, workplace announcements and community discussions in one place.">
 <meta name="theme-color" content="#AA91EF">
 <meta name="apple-mobile-web-app-title" content="My Signal">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +71,10 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
 #fbp h2 .ic{vertical-align:-3px}
 </style>
 <style>
+/* ---------- Home Screen app ---------- */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
+.appsteps{margin:4px 0 0;padding-left:22px;display:grid;gap:6px}
 /* ---------- welcome page ---------- */
 body.wel #nav,body.wel #shd{display:none}
 body.wel #main{padding-bottom:0}
@@ -1861,10 +1869,13 @@ function fbPanel(){if(U.fbSent)return `<section class="panel sec" id="fbp"><h2>$
   return `<section class="panel sec" id="fbp"><h2>Send feedback</h2><p class="mut" style="margin:6px 0 12px">Share an idea, report a problem or tell us what you like. Only the My Signal team can read it.</p>
   <form class="fm" data-f="fb" novalidate><div class="tabs" role="group" aria-label="Type of feedback" style="margin:0">${FBK.map(([v,l])=>`<button type="button" aria-pressed="${k===v}" data-a="fbk" data-id="${v}">${l}</button>`).join('')}</div>
   <label class="f">Your message<textarea name="body" maxlength="1000" style="min-height:100px" required placeholder="${FBP[k]}">${esc(U.fbDraft||'')}</textarea></label><p class="err" role="alert"></p><button class="btn" style="justify-self:start">${ic('chat')}Send feedback</button></form></section>`}
+const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function appPanel(){if(isApp())return '';return `<section class="panel sec"><h2>${ic('phone')} Get the app</h2><p class="mut" style="margin:6px 0 10px">Put My Signal on your Home Screen. It opens full-screen, like an app. Free, no App Store needed.</p>
+<ol class="appsteps"><li><b>iPhone or iPad:</b> open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li><b>Android:</b> in Chrome, tap <b>⋮</b>, then <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></section>`}
 function vProfile(){const u=me();
   if(!u)return `<div class="wrap"><div class="ph"><h1>Profile</h1></div>
   <div class="panel" style="margin-top:12px"><h2>You’re browsing as a guest</h2><p class="mut" style="margin:8px 0 14px">You can read news, browse forums, search and view updates without an account. Create a free account to post and reply in forums, like posts, save articles, personalise your feed and manage notifications.</p><div class="acts"><button class="btn" data-a="auth" data-id="register">Create account</button><button class="btn ln" data-a="auth">Sign in</button></div></div>
-  ${fbPanel()}<div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div>${vidPrefs()}</div>`;
+  ${appPanel()}${fbPanel()}<div class="panel sec"><h2>Your country</h2><p class="mut" style="margin:6px 0 12px">Used for Local news. Saved on this device.</p>${locSel('ploc')}</div>${vidPrefs()}</div>`;
   if(D.savedArts===null&&!U.savLoad){U.savLoad=true;loadSaved().finally(()=>{U.savLoad=false})}
   const n=D.prefs.notif;
   return `<div class="wrap"><div class="ph" style="display:flex;gap:14px;align-items:center"><span class="av" style="width:56px;height:56px;font-size:22px">${esc(u.name[0]||'?')}</span><div><h1 style="font-size:28px">${esc(u.name)}</h1><p class="mut">${esc(u.email)} · ${u.role==='admin'?'Administrator':'Member'}</p></div></div>
@@ -1875,7 +1886,7 @@ function vProfile(){const u=me();
   <label class="f" style="margin-top:10px" for="ploc">Country for Local news${locSel('ploc')}</label></section>
   <section class="panel"><h2>Notifications</h2><p class="mut" style="margin:6px 0 4px">Shown in the app while it is open.</p>
   ${[['breaking','New articles in my categories'],['ann','Team announcements'],['replies','Replies to my discussions'],['digest','Weekly summary']].map(([k,l])=>`<label class="sw">${l}<input type="checkbox" role="switch" data-c="notif" value="${k}" ${n[k]?'checked':''}></label>`).join('')}</section></div>
-  ${fbPanel()}
+  ${appPanel()}${fbPanel()}
   <form class="panel sec fm" data-f="name" style="max-width:520px"><h2>Display name</h2><label class="f">Name shown on your posts<input name="name" maxlength="40" value="${esc(u.name)}" required></label><button class="btn ln" style="justify-self:start">Save name</button></form>
   <section class="sec"><div class="sh"><h2>Saved articles</h2><span class="mut">${D.savedArts?D.savedArts.length:''}</span></div><div class="grid">${D.savedArts===null?skel(2):D.savedArts.map(a=>card(a)).join('')||'<p class="empty">Tap the bookmark on any article to save it here.</p>'}</div></section>
   ${vidPrefs()}
@@ -1992,7 +2003,7 @@ function sAuth(mode='login',msg=''){U.sheet=['auth'];const r=mode==='register',f
 function sNewPw(){U.sheet=['pw'];openSheet(`${hd('Account')}<h2 style="margin-bottom:12px">Choose a new password</h2><form class="fm" data-f="newpw" novalidate><label class="f">New password<input name="pw" type="password" autocomplete="new-password" autofocus required><span class="mut" style="font-weight:400">At least 8 characters, with a letter and a number.</span></label><p class="err" id="aerr2" role="alert"></p><button class="btn">Save new password</button></form>`)}
 
 // ---------- welcome page ----------
-Object.assign(IC,{user:'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',check:'M5 12.5l4.5 4.5L19 7.5',book:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',eye:'M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z'});
+Object.assign(IC,{phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',user:'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',check:'M5 12.5l4.5 4.5L19 7.5',book:'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z',eye:'M2 12s3.6-7 10-7s10 7 10 7s-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z'});
 const WFEAT=[['clock','Latest news every hour','World, Technology, Business and Local headlines, refreshed automatically.'],
  ['search','Search any topic','Type a country, a topic or a name and get the stories and videos that match.'],
  ['book','Read it your way','Switch between a quick summary and the detailed story, with the original reports linked.'],
@@ -2003,6 +2014,7 @@ const WFAQ=[['Is My Signal free?','Yes. Everything is free, for guests and membe
  ['Do I need an account?','No. As a guest you can read the news, search, watch videos and browse Forums. A free account lets you post and reply, save stories and personalise your feed.'],
  ['What do I need to sign up?','Just your name, your email and a password. You’re signed in straight away and your name appears on Home.'],
  ['Where does the news come from?','World News stories are written in plain language from original reports, and each story links to them. Latest headlines come from news publishers and link to the full article.'],
+ ['Is there an app?','Yes, and it’s free. On iPhone or iPad, open My Signal in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It opens full-screen, like any other app.'],
  ['Can I change my name later?','Yes. Open Profile, change your name and tap Save.']];
 const splitRise=(t,d0)=>{let i=0;return t.split(' ').map(w=>`<span class="ww">${[...w].map(ch=>`<span class="ch" style="animation-delay:${(d0+(i++)*.028).toFixed(3)}s">${esc(ch)}</span>`).join('')}</span>`).join(' ')};
 function vWelcome(){
